@@ -320,8 +320,14 @@ This phone does not let Termux start by itself. Turn it on in the settings: Apps
 The cleaning button of this phone closes Termux, and Claude together with it. To prevent that, open the app Security, tap the gear, Boost_speed, Lock_apps, and turn Termux on there.
 这部手机的清理按钮会关闭 Termux，Claude 也会随之停止。为了避免这种情况，请打开“手机管家”，点击齿轮图标 > 优化加速 > 锁定任务，然后在那里打开 Termux。
 
-Until now this phone did not let Termux:Boot start anything. From now on, these files in the folder ~/.termux/boot also run after the phone is turned on: $others
-在此之前，这部手机不允许 Termux:Boot 启动任何东西。从现在起，~/.termux/boot 文件夹里的这些文件也会在开机后运行：$others
+This phone lets an app start by itself only when autostart is on for it. Without that, Claude may not come back by itself.
+在这部手机上，只有打开了自启动的应用才能自行启动。如果不打开，Claude 可能无法自动恢复。
+
+With autostart on, these files in the folder ~/.termux/boot also run after the phone is turned on: $others
+打开自启动后，~/.termux/boot 文件夹里的这些文件也会在开机后运行：$others
+
+Press Enter, and the list of the apps opens. Scroll down there, turn on $names, and come back here.
+按回车键，应用列表就会打开。请在列表中向下滑动，打开 $names，然后回到这里。
 
 # ---------------- step 3: Linux and Claude Code
 
