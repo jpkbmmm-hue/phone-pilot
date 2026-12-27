@@ -26,14 +26,14 @@
 </div>
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/jpkbmmm-hue/phone-pilot/main/phone-pilot.sh && bash phone-pilot.sh
+curl -fsSLO https://raw.githubusercontent.com/jpkbmmm-hue/phone-pilot/main/phone-pilot-he.sh && bash phone-pilot-he.sh
 ```
 
 <div dir="rtl">
 
-הסקריפט שואל כמה שאלות, מתקין הכול ומסביר כל שלב, בעברית או באנגלית, לפי השפה של הטלפון. בפעם הבאה כותבים רק `phone-pilot`.
+הסקריפט שואל כמה שאלות, מתקין הכול ומסביר כל שלב בעברית. בפעם הבאה כותבים רק `phone-pilot`.
 
-יש גם סקריפטים בשפה אחת, שעושים בדיוק אותו דבר: [אנגלית](phone-pilot-en.sh), [סינית](phone-pilot-zh.sh) ו[רוסית](phone-pilot-ru.sh). כדי להחליף שפה אחר כך מריצים `phone-pilot stop` ואז את הסקריפט של השפה השנייה. התשובות והשיחות נשארות.
+לכל שפה יש סקריפט משלה, וכולם עושים בדיוק אותו דבר: [עברית](phone-pilot-he.sh), [אנגלית](phone-pilot-en.sh), [סינית](phone-pilot-zh.sh) ו[רוסית](phone-pilot-ru.sh). אפשר להוריד אותם גם [מדף הגרסאות](https://github.com/jpkbmmm-hue/phone-pilot/releases/latest). כדי להחליף שפה אחר כך מריצים `phone-pilot stop` ואז את הסקריפט של השפה השנייה. התשובות והשיחות נשארות.
 
 ## השאלות בהתקנה
 

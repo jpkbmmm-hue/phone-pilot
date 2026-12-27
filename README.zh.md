@@ -27,7 +27,7 @@ curl -fsSLO https://raw.githubusercontent.com/jpkbmmm-hue/phone-pilot/main/phone
 
 脚本会问几个问题，安装所需的一切，并说明每个步骤。以后只需输入 `phone-pilot`。
 
-每种语言都有自己的脚本，功能完全相同：[中文](phone-pilot-zh.sh)、[英文](phone-pilot-en.sh)、[俄文](phone-pilot-ru.sh)和[希伯来文](phone-pilot.sh)。以后想更换语言，先运行 `phone-pilot stop`，再运行另一种语言的脚本。你的选择和对话都会保留。
+每种语言都有自己的脚本，功能完全相同：[中文](phone-pilot-zh.sh)、[英文](phone-pilot-en.sh)、[俄文](phone-pilot-ru.sh)和[希伯来文](phone-pilot-he.sh)。也可以从[发布页面](https://github.com/jpkbmmm-hue/phone-pilot/releases/latest)下载。以后想更换语言，先运行 `phone-pilot stop`，再运行另一种语言的脚本。你的选择和对话都会保留。
 
 ## 安装时的问题
 

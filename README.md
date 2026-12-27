@@ -26,7 +26,7 @@ curl -fsSLO https://raw.githubusercontent.com/jpkbmmm-hue/phone-pilot/main/phone
 
 The script asks a few questions, installs everything and explains each step. The next time you only type `phone-pilot`.
 
-There is one script for each language, and they all do the same: [English](phone-pilot-en.sh), [Chinese](phone-pilot-zh.sh), [Russian](phone-pilot-ru.sh), and [Hebrew](phone-pilot.sh), which speaks English when the phone is not in Hebrew. To change the language later, run `phone-pilot stop` and then the script of the other language. Your answers and conversations stay.
+There is one script for each language, and they all do the same: [English](phone-pilot-en.sh), [Chinese](phone-pilot-zh.sh), [Russian](phone-pilot-ru.sh) and [Hebrew](phone-pilot-he.sh). You can also download them from the [releases page](https://github.com/jpkbmmm-hue/phone-pilot/releases/latest). To change the language later, run `phone-pilot stop` and then the script of the other language. Your answers and conversations stay.
 
 ## The questions
 
