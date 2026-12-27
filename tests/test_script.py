@@ -984,6 +984,18 @@ class Translations(unittest.TestCase):
             self.assertTrue((folder / line.group(1)).exists(), page)
             self.assertEqual(sorted(set(re.findall(r"\]\((README\S*\.md)\)", text)) | {page}), pages, page)
 
+    def test_website(self):
+        """Every page of the website tells how to install the script of its own language, leads to the others, and has all its files."""
+        folder = fakes.SCRIPT.parent / "docs"
+        names = {language: "index.html" if language == "en" else language + ".html" for language in LANGUAGES + ["he"]}
+        for language, page in names.items():
+            text = (folder / page).read_text(encoding="utf-8")
+            self.assertIn('<html lang="%s"' % language, text)
+            self.assertEqual(set(re.findall(r"phone-pilot-(\w+)\.sh", text)), {language}, page)
+            self.assertEqual(set(re.findall(r'<a href="[^"]*" lang="(\w+)"', text)), set(names), page)
+            for file in re.findall(r'(?:src|href|poster)="(?!https?:|#|\./")([^"]+)"', text):
+                self.assertTrue((folder / file).exists(), "%s: %s" % (page, file))
+
 
 class Newer(Case):
     def test_from_the_old_name(self):
