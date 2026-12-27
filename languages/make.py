@@ -4,9 +4,10 @@
     python3 languages/make.py            writes them
     python3 languages/make.py --check    only says whether they are up to date
 
-phone-pilot.sh has every message in English and in Hebrew. A file such as ru.txt has the same messages in another language:
-a line of English, exactly as it is in phone-pilot.sh, and below it the translation. To add a language, copy ru.txt to the
-name of the new one, translate it, and run this. It says which messages are missing, and which are not needed any more.
+phone-pilot.sh has every message in English and in Hebrew, so phone-pilot-he.sh is the same script, but it never looks at the
+language of the phone. A file such as ru.txt has the same messages in another language: a line of English, exactly as it is in
+phone-pilot.sh, and below it the translation. To add a language, copy ru.txt to the name of the new one, translate it, and run
+this. It says which messages are missing, and which are not needed any more.
 """
 import ast, re, sys
 from pathlib import Path
@@ -95,8 +96,39 @@ def replace(code, old, new):
     return code.replace(old, new)
 
 
+def own_name(code, language, about):
+    """What every script says about itself, and where it gets its updates."""
+    name = "phone-pilot-%s.sh" % language
+    code = replace(code, "#   bash phone-pilot.sh      the first run", "#   bash %-20s the first run" % name)
+    code = replace(code, "\nset -u\nVERSION=", "\n# The messages are in %s. This file is made by languages/make.py from phone-pilot.sh, so changes belong there.\n\nset -u\nVERSION=" % about)
+    return name, replace(code, "/main/phone-pilot.sh\n", "/main/%s\n" % name)
+
+
+def make_hebrew():
+    """phone-pilot.sh, which here shows the Hebrew messages on every phone."""
+    code = SOURCE.read_text(encoding="utf-8")
+    code = replace(code, """, and the language of the phone decides which one shows.
+# PILOT_LANGUAGE=en or he decides it by hand. A _ is a space where a line may not break.
+# The scripts for one language, such as phone-pilot-ru.sh, are made from this file by languages/make.py. They have
+# languages/messages.sh in the place of this part.
+""", """. This script always shows the Hebrew one.
+# A _ is a space where a line may not break.
+""")
+    code = replace(code, """TONGUE=$(getprop persist.sys.locale 2>/dev/null)
+case ${PILOT_LANGUAGE:-${TONGUE:-$(getprop ro.product.locale 2>/dev/null)}} in he* | iw*) TONGUE=he ;; *) TONGUE=en ;; esac
+""", "TONGUE=he\n")
+    code = replace(code, """    \"\"\"What the phone itself shows to the user, in the phone's language.\"\"\"
+    return hebrew if re.match("he|iw", _prop("persist.sys.locale") or _prop("ro.product.locale")) else english
+""", """    \"\"\"What the phone itself shows to the user.\"\"\"
+    return hebrew
+""")
+    return own_name(code, "he", "Hebrew")
+
+
 def make(language):
     """The whole script in this language."""
+    if language == "he":
+        return make_hebrew()
     code = re.sub(r"^ *\[ \$TONGUE != he \] \|\|.*\n", "", SOURCE.read_text(encoding="utf-8"), flags=re.M)      # these lines are only about Hebrew
     texts, about = translations(language) if language != "en" else (None, {"name": "English"})
     section = (HERE / "messages.sh").read_text(encoding="utf-8")
@@ -130,10 +162,7 @@ def make(language):
             section = replace(section, "in %s)" % words, "in %s)" % " | ".join(words.split(" | ") + about[kind].split()))
     code = code[:begin] + section + code[end:]
 
-    name = "phone-pilot-%s.sh" % language
-    code = replace(code, "#   bash phone-pilot.sh      the first run", "#   bash %-20s the first run" % name)
-    code = replace(code, "\nset -u\nVERSION=", "\n# The messages are in %s. This file is made by languages/make.py from phone-pilot.sh, so changes belong there.\n\nset -u\nVERSION=" % about["name"])
-    code = replace(code, "/main/phone-pilot.sh\n", "/main/%s\n" % name)
+    name, code = own_name(code, language, about["name"])
     code = re.sub(r"\ndef _words\(.*?\n\n\n", "\n", code, flags=re.S)
     if texts is not None:
         wrong += ["not needed any more: " + t for t in texts if t not in used]
@@ -147,7 +176,7 @@ def make(language):
 
 if __name__ == "__main__":
     old = []
-    for language in ["en"] + sorted(p.stem for p in HERE.glob("*.txt")):
+    for language in ["en", "he"] + sorted(p.stem for p in HERE.glob("*.txt")):
         name, code = make(language)
         path = HERE.parent / name
         if path.exists() and path.read_text(encoding="utf-8") == code:
