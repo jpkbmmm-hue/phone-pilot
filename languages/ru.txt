@@ -1,0 +1,622 @@
+# The messages of phone-pilot in Russian. languages/make.py puts them into phone-pilot-ru.sh.
+# First a message in English, exactly as it is in phone-pilot.sh, and below it the translation. The values, such as $n, and
+# the commands have to be in both. A _ is a space where a line may not break.
+# "yes" and "no" are what people type here, besides y and n.
+
+name = Russian
+yes = да Да ДА д Д
+no = нет Нет НЕТ н Н
+
+# ---------------- messages
+
+No answer came.
+Ответ не получен.
+
+Type a number from 1 to $n.
+Введите число от 1 до $n.
+
+# ---------------- the questions
+
+A few short questions
+Несколько коротких вопросов
+
+Type a number and press Enter. Enter alone takes the option in bold. You can change all of it later with phone-pilot_settings
+Введите номер и нажмите Enter. Просто Enter выбирает вариант, выделенный жирным. Всё это можно потом изменить командой phone-pilot_settings
+
+This phone is rooted ($ROOT_APP). Use that?
+На этом телефоне есть root ($ROOT_APP). Использовать его?
+
+Yes. The fullest access there is, without Wi-Fi and without debugging.
+Да. Самый полный доступ, без Wi-Fi и без отладки.
+
+No. Connect like on a phone without root.
+Нет. Подключаться как на телефоне без root.
+
+How much control should Claude have?
+Насколько самостоятельно может действовать Claude?
+
+Approve every task (recommended). Before each task you get a request in the Claude app.
+Подтверждать каждую задачу (рекомендуется). Перед каждой задачей в приложении Claude появляется запрос.
+
+Always full control. Claude works without asking, and also runs commands, changes settings and installs apps.
+Всегда полный контроль. Claude работает без запросов, а также выполняет команды, меняет настройки и устанавливает приложения.
+
+Know this before you agree:
+Важно знать, прежде чем согласиться:
+
+A message or a web page on the screen can try to mislead Claude, and Claude itself can make mistakes. With full control, there is no approval request that could stop this. The side button still stops Claude at once.
+Сообщение или сайт на экране могут попытаться обмануть Claude, и сам Claude тоже может ошибиться. При полном контроле перед действием нет запроса, который бы это остановил. Боковая кнопка по-прежнему останавливает его сразу.
+
+Turn on full control? Type y to agree.
+Включить полный контроль? Введите «да», чтобы согласиться.
+
+Claude will ask before every task.
+Claude будет спрашивать перед каждой задачей.
+
+And bank, payment and password apps?
+А приложения банков, платежей и паролей?
+
+Blocked (recommended). Claude does not see them and does not touch them.
+Заблокировать (рекомендуется). Claude их не видит и не трогает.
+
+Open, like every other app.
+Открыть, как любые другие приложения.
+
+When should the phone be connected to Claude?
+Когда телефон должен быть подключён к Claude?
+
+Only on Wi-Fi (safest). When you leave the network, Android closes the connection, and it has to be turned on again.
+Только по Wi-Fi (безопаснее всего). Когда вы выходите из сети, Android закрывает подключение, и его нужно включать снова.
+
+Always, also on mobile data. The connection stays when Wi-Fi goes. For that, one port stays open on the phone.
+Всегда, в том числе через мобильный интернет. Подключение остаётся, когда Wi-Fi пропадает. Для этого на телефоне остаётся открытым один порт.
+
+This phone lets every computer in without asking, so an open port would be dangerous. It stays with Wi-Fi.
+Этот телефон пускает любой компьютер без вопроса, поэтому открытый порт был бы опасен. Остаётся подключение по Wi-Fi.
+
+When an unknown computer tries to connect, the phone asks you to allow debugging. Allow it only when it comes from this script.
+Если попробует подключиться чужой компьютер, телефон спросит, разрешить ли отладку. Разрешайте, только если запрос вызвал этот скрипт.
+
+After every restart the phone needs Wi-Fi once, and from then on it stays connected again.
+После выключения и включения телефона один раз нужен Wi-Fi, а дальше подключение снова постоянное.
+
+Start Claude automatically after the phone is turned on?
+Запускать Claude автоматически после включения телефона?
+
+No. I start it when I want to, with phone-pilot
+Нет. Запускать вручную командой phone-pilot
+
+Yes, in the background. This needs the app Termux:Boot from f-droid.org
+Да, в фоне. Для этого нужно приложение Termux:Boot с сайта f-droid.org
+
+The app Termux:Boot is not installed yet. Install it and open it once, and from then on it works by itself.
+Приложение Termux:Boot ещё не установлено. Установите его и откройте один раз, дальше всё работает само.
+
+Recommended, but not needed: the app Termux:API, from f-droid.org too. With it, Claude comes back quietly after the phone closed Termux, even while the phone is locked. Install it and open it once.
+Рекомендуется, но не обязательно: приложение Termux:API, тоже с сайта f-droid.org. С ним Claude незаметно возвращается после того, как телефон закрыл Termux, даже если телефон заблокирован. Установите его и откройте один раз.
+
+Which Linux should Claude run on?
+На каком Linux будет работать Claude?
+
+Debian (recommended). Stable and small.
+Debian (рекомендуется). Стабильный и небольшой.
+
+Ubuntu. The best known, with the most guides.
+Ubuntu. Самый известный, по нему больше всего инструкций.
+
+Kali. A large collection of security testing tools.
+Kali. Большой набор инструментов для проверки безопасности.
+
+Fedora. New versions of programs.
+Fedora. Новые версии программ.
+
+Alpine. The smallest.
+Alpine. Самый маленький.
+
+openSUSE. Updated all the time.
+openSUSE. Обновляется постоянно.
+
+Another one. You type the name of an image from Docker_Hub.
+Другой. Нужно ввести имя образа из Docker_Hub.
+
+Type the name, for example almalinux:10
+Введите имя, например almalinux:10
+
+That does not look like the name of an image. Try again.
+Это не похоже на имя образа. Попробуйте ещё раз.
+
+The answers could not be saved.
+Не удалось сохранить ответы.
+
+Your answers are saved.
+Ответы сохранены.
+
+# ---------------- checks
+
+This script runs in the Termux app, on the phone.
+Этот скрипт запускают в приложении Termux на телефоне.
+
+This is the Google Play version of Termux, and it does not work for this. Remove it, and install Termux from f-droid.org
+Это версия Termux из Google Play, она не подходит. Удалите её и установите Termux с сайта f-droid.org
+
+This phone is 32 bit, and Claude Code does not run on it.
+Это 32-битный телефон, Claude Code на нём не работает.
+
+This needs Android 11 or later.
+Нужен Android 11 или новее.
+
+There is not enough free space. This needs at least 3 GB.
+Не хватает свободного места. Нужно не меньше 3_ГБ.
+
+Please note: this phone does not have the security update of May 2026.
+Внимание: на этом телефоне нет обновления безопасности за май 2026_года.
+
+Without it, somebody on the same Wi-Fi can use wireless debugging to take over the phone. Better update first: Settings, System, Software update.
+Без него человек в той же сети Wi-Fi может через отладку по Wi-Fi захватить управление телефоном. Лучше сначала обновить: Настройки, Система, Обновление системы.
+
+Go on anyway, only on a home network that you trust? Type y to go on or n to stop.
+Всё равно продолжить, только в домашней сети, которой вы доверяете? Введите «да», чтобы продолжить, или «нет», чтобы остановиться.
+
+Stopped. You can run this again after the update.
+Остановлено. Запустите снова после обновления.
+
+That did not work, trying again.
+Не получилось, пробую ещё раз.
+
+# ---------------- step 1: Termux packages
+
+Step 1 of 5: getting Termux ready
+Шаг 1 из 5: подготовка Termux
+
+This takes a few minutes. The dots show that it goes on. Better leave the screen on.
+Это займёт несколько минут. Точки показывают, что работа идёт. Лучше не выключать экран.
+
+If Android asks whether Termux may send notifications, allow it.
+Если Android спросит, можно ли Termux отправлять уведомления, разрешите.
+
+Updating Termux failed. Check the internet connection and run this again.
+Не удалось обновить Termux. Проверьте подключение к интернету и запустите снова.
+
+The installation failed. Run this again.
+Установка не удалась. Запустите снова.
+
+Termux is ready.
+Termux готов.
+
+The typing helper could not be downloaded. Everything works except typing in languages other than English. The next start tries again.
+Не удалось скачать помощник для ввода текста. Работает всё, кроме ввода не на английском языке. При следующем запуске будет ещё одна попытка.
+
+# ---------------- coming back
+
+The phone closed Termux at %s. Claude started again by itself.
+Телефон закрыл Termux в %s. Claude снова запустился сам.
+
+The phone closed Termux. Claude started again by itself.
+Телефон закрыл Termux. Claude снова запустился сам.
+
+# ---------------- connection
+
+Settings > Developer options > Wireless debugging
+Настройки > Для разработчиков > Отладка по Wi-Fi
+
+# ---------------- commands: one task from start to end
+
+Claude is working on the phone now: %s\nTo stop it at once, press the side button
+Claude сейчас работает на телефоне: %s\nЧтобы сразу остановить его, нажмите боковую кнопку
+
+Done
+Готово
+
+# ---------------- step 2: connect the phone to itself
+
+The settings did not open. The developer options are probably still hidden. Tap Build_number 7 times (on Xiaomi: OS_version), until a message says that they are open.
+Настройки не открылись. Скорее всего, параметры разработчика ещё скрыты. Нажмите 7_раз на строку «Номер_сборки» (на Xiaomi: «Версия_ОС»), пока не появится сообщение, что они открыты.
+
+Then come back here and press Enter.
+Затем вернитесь сюда и нажмите Enter.
+
+Looking for the connection to the phone...
+Ищу подключение к телефону...
+
+The phone is connected already.
+Телефон уже подключён.
+
+Wireless debugging has to be turned on again. The phone must be on Wi-Fi.
+Нужно снова включить отладку по Wi-Fi. Телефон должен быть подключён к Wi-Fi.
+
+This is needed once after every restart of the phone.
+Это нужно один раз после каждого включения телефона.
+
+Press Enter, and the settings open. Turn on \"Wireless debugging\" there and come back here.
+Нажмите Enter, и откроются настройки. Включите там параметр «Отладка_по_Wi-Fi» и вернитесь сюда.
+
+When it is on, press Enter again.
+Когда включите, снова нажмите Enter.
+
+The phone is connected.
+Телефон подключён.
+
+Step 2 of 5: your approval on the screen
+Шаг 2 из 5: ваше разрешение на экране
+
+That was not enough, so the approval has to be given again.
+Этого не хватило, поэтому разрешение нужно дать заново.
+
+Now you allow Claude to connect to the phone. This is done once. The phone must be on your home Wi-Fi.
+Сейчас вы разрешите Claude подключаться к телефону. Это делается один раз. Телефон должен быть подключён к домашней сети Wi-Fi.
+
+First open the developer options. In the settings go to About_phone and tap Build_number 7 times. On Samsung that line is under Software_information. On Xiaomi tap OS_version (or MIUI_version) instead.
+Сначала откройте параметры разработчика. В настройках зайдите в раздел «О_телефоне» и нажмите 7_раз на строку «Номер_сборки». На Samsung она находится в разделе «Сведения_о_телефоне» > «Сведения_о_ПО». На Xiaomi вместо неё нажимайте на строку «Версия_ОС» (или «Версия_MIUI»).
+
+On Samsung you may also have to turn off Auto_Blocker (Settings, Security and privacy), because it blocks debugging.
+На Samsung может понадобиться ещё выключить функцию «Автоблокировка» (Настройки, Безопасность и конфиденциальность), потому что она блокирует отладку.
+
+When that is done, or if it was open already, come back here and press Enter. A page opens in the settings. Then come back here for the next steps.
+Когда это готово или если они уже были открыты, вернитесь сюда и нажмите Enter. Откроется страница в настройках. Потом вернитесь сюда к следующим шагам.
+
+1. Put Termux and the page that opened in a split screen: open the recent apps, tap the icon of Termux, choose split screen, and then that page.
+1. Разместите Termux и открывшуюся страницу рядом, в режиме разделения экрана: откройте список недавних приложений, нажмите на значок Termux, выберите разделение экрана, а затем эту страницу.
+
+2. On that page turn on \"Wireless debugging\". In the window that comes up, check \"Always allow on this network\" and tap Allow.
+2. На этой странице включите параметр «Отладка_по_Wi-Fi». В появившемся окне отметьте «Всегда разрешать отладку в этой сети» и нажмите «Разрешить».
+
+3. Scroll down there and tap \"Pair device with pairing code\".
+3. Прокрутите там вниз и нажмите «Подключить устройство с помощью кода подключения».
+
+4. Remember the 6 digits, tap here and type them. The keyboard may cover the window with the code, and that is fine. Just do not close it.
+4. Запомните 6 цифр, нажмите здесь и введите их. Клавиатура может закрыть окно с кодом, это нормально. Только не закрывайте само окно.
+
+If a long list opened, scroll in it and tap the name \"Wireless debugging\". Whenever you are lost, Enter without a code opens the right page again.
+Если открылся длинный список, найдите в нём «Отладка_по_Wi-Fi» и нажмите на это название. Если что-то непонятно, Enter без кода снова откроет нужную страницу.
+
+It has to be exactly 6 digits.
+Нужно ровно 6 цифр.
+
+Connecting to the phone...
+Подключаюсь к телефону...
+
+The connection did not work. Every code is good for one try.
+Подключиться не удалось. Каждый код годится только на одну попытку.
+
+If it says \"Pairing unsuccessful\", tap OK. Open the window with the code again, and type the new code.
+Если написано «Не удалось подключить устройство», нажмите «ОК». Снова откройте окно с кодом и введите новый код.
+
+Moving to a connection that also stays without Wi-Fi. If a window asks you to allow debugging, check \"Always allow\" and tap Allow.
+Перехожу на подключение, которое остаётся и без Wi-Fi. Если появится окно с вопросом об отладке, отметьте «Всегда разрешать отладку с этого компьютера» и нажмите «Разрешить».
+
+From now on the connection also stays on mobile data.
+Теперь подключение остаётся и через мобильный интернет.
+
+That did not work. For now Claude is connected through Wi-Fi, and tries again by itself.
+Не получилось. Пока Claude подключён через Wi-Fi и позже попробует снова сам.
+
+Step 2 of 5: root access
+Шаг 2 из 5: доступ root
+
+If ${ROOT_APP:-Magisk} asks whether Termux may have root, allow it for good.
+Если ${ROOT_APP:-Magisk} спросит, дать ли Termux права root, разрешите навсегда.
+
+Termux does not have root yet.
+У Termux пока нет прав root.
+
+Open the app ${ROOT_APP:-Magisk}, go to the list of apps with root (Superuser), allow Termux there and come back here.
+Откройте приложение ${ROOT_APP:-Magisk}, зайдите в список приложений с правами root (Superuser), разрешите там Termux и вернитесь сюда.
+
+Enter tries again. Type n to go on without root.
+Нажмите Enter, чтобы попробовать ещё раз, или введите «нет», чтобы продолжить без root.
+
+Termux has root. Neither Wi-Fi nor debugging is needed.
+У Termux есть права root. Ни Wi-Fi, ни отладка не нужны.
+
+The phone blocks taps. In the developer options also turn on \"USB debugging (Security settings)\".
+Телефон блокирует нажатия. В параметрах разработчика включите ещё «Отладка по USB (настройки безопасности)».
+
+When it is on, press Enter.
+Когда включите, нажмите Enter.
+
+This phone does not let Termux start by itself. Turn it on in the settings: Apps, Manage apps, Termux, Autostart. The same for Termux:Boot and Termux:API, if you have them.
+Этот телефон не даёт Termux запускаться самостоятельно. Включите это в настройках: Приложения, Управление приложениями, Termux, Автозапуск. То же самое для Termux:Boot и Termux:API, если они установлены.
+
+The cleaning button of this phone closes Termux, and Claude together with it. To prevent that, open the app Security, tap the gear, Boost_speed, Lock_apps, and turn Termux on there.
+Кнопка очистки на этом телефоне закрывает Termux, а вместе с ним и Claude. Чтобы этого не было, откройте приложение «Безопасность», нажмите на шестерёнку, «Ускорение», «Закрепленные_приложения» и включите там Termux.
+
+Until now this phone did not let Termux:Boot start anything. From now on, these files in the folder ~/.termux/boot also run after the phone is turned on: $others
+До сих пор телефон не давал Termux:Boot ничего запускать. Теперь после включения телефона будут запускаться и эти файлы из папки ~/.termux/boot: $others
+
+# ---------------- step 3: Linux and Claude Code
+
+Step 3 of 5: Linux and Claude Code
+Шаг 3 из 5: Linux и Claude Code
+
+Everything is installed already.
+Всё уже установлено.
+
+This is the long step. Better leave the screen on.
+Это долгий шаг. Лучше не выключать экран.
+
+The download of $image failed. Check the internet connection and run this again. To choose another Linux: phone-pilot_settings
+Не удалось скачать $image. Проверьте подключение к интернету и запустите снова. Выбрать другой Linux: phone-pilot_settings
+
+Installing what is needed in this Linux failed. Run this again, or choose another Linux: phone-pilot_settings
+Не удалось установить в этом Linux всё, что нужно. Запустите снова или выберите другой Linux: phone-pilot_settings
+
+Installing Claude Code failed. Run this again.
+Не удалось установить Claude Code. Запустите снова.
+
+Claude Code is installed.
+Claude Code установлен.
+
+Moving the account and the conversations from the previous Linux...
+Переношу аккаунт и чаты из прежнего Linux...
+
+That did not work, so you have to sign in again. The previous Linux stays as it was.
+Не получилось, поэтому нужно войти в аккаунт заново. Прежний Linux остаётся без изменений.
+
+The previous Linux still takes up space. Delete it with everything in it? Type y to delete it, or Enter to keep it.
+Прежний Linux всё ещё занимает место. Удалить его вместе со всем содержимым? Введите «да», чтобы удалить, или нажмите Enter, чтобы оставить.
+
+Deleting it did not work. You can do it later: proot-distro_remove_$from
+Удалить не удалось. Это можно сделать позже: proot-distro_remove_$from
+
+Writing the files for Claude failed. Run this again.
+Не удалось записать файлы для Claude. Запустите снова.
+
+# ---------------- step 4: sign in
+
+Step 4 of 5: sign in to Claude
+Шаг 4 из 5: вход в Claude
+
+The account is connected already.
+Аккаунт уже подключён.
+
+The browser will open. Sign in to the same account as in the Claude app, approve, and come back to Termux.
+Откроется браузер. Войдите в тот же аккаунт, что и в приложении Claude, подтвердите и вернитесь в Termux.
+
+If the browser shows a code, copy it, press and hold here, choose Paste and press Enter.
+Если браузер показывает код, скопируйте его, нажмите здесь и удерживайте, выберите Paste и нажмите Enter.
+
+Press Enter to go on.
+Нажмите Enter, чтобы продолжить.
+
+The sign-in was not finished. Run again: phone-pilot
+Вход не завершён. Запустите снова: phone-pilot
+
+The account is connected.
+Аккаунт подключён.
+
+# ---------------- step 5: run
+
+There is no internet. Claude comes back by itself when there is.
+Нет интернета. Claude вернётся сам, когда интернет появится.
+
+Claude ended, starting it again.
+Claude завершился, запускаю его снова.
+
+The first time there are a few opening screens, and you press Enter in each. Only at the question Trust_this_folder first go to Yes with the down arrow. It is a folder that this script made.
+В первый раз будет несколько начальных экранов, на каждом нажимайте Enter. Только на экране с вопросом Trust_this_folder сначала перейдите стрелкой вниз к Yes. Эту папку создал этот скрипт.
+
+To leave, type exit and press Enter.
+Чтобы выйти, введите exit и нажмите Enter.
+
+Step 5 of 5: start
+Шаг 5 из 5: запуск
+
+Everything is ready.
+Всё готово.
+
+To stop Claude at once, turn the screen off with the side button. It stops right then, and does not go on until you ask it to.
+Чтобы сразу остановить Claude, выключите экран боковой кнопкой. Он остановится в тот же момент и не продолжит, пока вы не попросите.
+
+If a question with y/n comes up, answer y.
+Если появится вопрос с y/n, ответьте y (латинской буквой).
+
+Then open the Claude app, go to the tab Code and choose the conversation \"${name// /_}\". There you write what to do.
+Затем откройте приложение Claude, перейдите на вкладку Code и выберите чат «${name// /_}». Там напишите, что нужно сделать.
+
+Termux has to stay open in the background. To stop everything, come back here and press CTRL and then C.
+Termux должен оставаться открытым в фоне. Чтобы всё остановить, вернитесь сюда и нажмите CTRL, а затем C.
+
+Claude ended several times in a row. The error is shown above.
+Claude завершился несколько раз подряд. Ошибка показана выше.
+
+To check everything: phone-pilot_check. You can also talk to Claude right here, without the app: phone-pilot_chat
+Проверить всё: phone-pilot_check. Можно также говорить с Claude прямо здесь, без приложения: phone-pilot_chat
+
+Claude stopped, and the connection is off. To start again: phone-pilot
+Claude остановлен, подключение выключено. Запустить снова: phone-pilot
+
+Claude stopped. To start again: phone-pilot
+Claude остановлен. Запустить снова: phone-pilot
+
+The lasting connection to the phone stays open. To close it: phone-pilot_stop
+Постоянное подключение к телефону остаётся открытым. Закрыть его: phone-pilot_stop
+
+A fixed ADB port (${port#* }) stays open on the phone. This script did not open it, so it does not close it either. It closes when the phone is turned off and on.
+На телефоне остаётся открытым постоянный порт ADB (${port#* }). Этот скрипт его не открывал, поэтому и не закрывает. Порт закроется, когда телефон выключат и включат.
+
+The connection to the phone is still on. To turn it off: phone-pilot_stop
+Подключение к телефону ещё включено. Выключить его: phone-pilot_stop
+
+Claude is already running in the background, and now you see it. To leave without stopping it, press CTRL and then b, and after that d.
+Claude уже работает в фоне, сейчас вы его увидите. Чтобы выйти, не останавливая его, нажмите CTRL, затем b, а после этого d.
+
+Claude is already running in another window of Termux.
+Claude уже работает в другом окне Termux.
+
+To stop it: phone-pilot_stop
+Остановить его: phone-pilot_stop
+
+Claude is still running, but the window that started it is gone. Stop it first, and then start again: phone-pilot_stop
+Claude ещё работает, но окно, из которого его запустили, закрыто. Сначала остановите его, а потом запустите снова: phone-pilot_stop
+
+# ---------------- coming back
+
+Claude has stopped
+Claude остановился
+
+The phone closed Termux again and again. To start Claude, open Termux and type: phone-pilot
+Телефон снова и снова закрывал Termux. Чтобы запустить Claude, откройте Termux и введите: phone-pilot
+
+The phone closed Termux 7 times within an hour, so Claude does not start again by itself. To start it: phone-pilot
+Телефон закрыл Termux 7 раз за час, поэтому Claude больше не запускается сам. Запустить его: phone-pilot
+
+Claude was cut off, and now it starts again in the background.
+Работа Claude прервалась, и сейчас он снова запускается в фоне.
+
+To see it: phone-pilot
+Посмотреть на него: phone-pilot
+
+Claude is waiting for a connection
+Claude ждёт подключения
+
+Tap here, and turn on \"Wireless debugging\" while the phone is on Wi-Fi.
+Нажмите здесь и включите параметр «Отладка по Wi-Fi», когда телефон подключён к Wi-Fi.
+
+# ---------------- the other commands
+
+Stopping Claude...
+Останавливаю Claude...
+
+Close the lasting connection to the phone too? The next start will need Wi-Fi once. Type y to close it, or Enter to keep it.
+Закрыть и постоянное подключение к телефону? При следующем запуске один раз понадобится Wi-Fi. Введите «да», чтобы закрыть, или нажмите Enter, чтобы оставить.
+
+Claude is still running with the previous settings. Restart it? Type y, or press Enter to leave that for the next time.
+Claude сейчас работает с прежними настройками. Перезапустить его? Введите «да» или нажмите Enter, чтобы оставить это до следующего раза.
+
+The new settings work from the next start: phone-pilot
+Новые настройки действуют со следующего запуска: phone-pilot
+
+Nothing is installed yet. Run first: phone-pilot
+Ещё ничего не установлено. Сначала запустите: phone-pilot
+
+Checking phone-pilot $VERSION
+Проверка phone-pilot $VERSION
+
+full control
+полный контроль
+
+approval for every task
+подтверждение каждой задачи
+
+root
+root
+
+lasting connection
+постоянное подключение
+
+connection on Wi-Fi
+подключение по Wi-Fi
+
+$control, $link, Linux: $(linux_image "$(setting LINUX)")
+$control, $link, Linux: $(linux_image "$(setting LINUX)")
+
+connection to the phone
+подключение к телефону
+
+connection that stays without Wi-Fi
+подключение, которое остаётся без Wi-Fi
+
+taps on the screen
+нажатия на экран
+
+reading the screen
+чтение экрана
+
+pictures of the screen
+снимки экрана
+
+typing in every language
+ввод текста на любом языке
+
+work in the background
+работа в фоне
+
+coming back after the phone closed Termux
+возвращение после того, как телефон закрыл Termux
+
+In the last 7 days the phone closed Termux $1 times. The last one: $2 ($3)
+Сколько раз телефон закрывал Termux за последние 7 дней: $1. Последний раз: $2 ($3)
+
+OK: $name
+Работает: $name
+
+Not OK: $name
+Не работает: $name
+
+OK: Claude Code and the account
+Работает: Claude Code и вход в аккаунт
+
+Not OK: Claude Code or the sign-in
+Не работает: Claude Code или вход в аккаунт
+
+When something is not OK, run phone-pilot again and answer what it asks.
+Если что-то не работает, снова запустите phone-pilot и ответьте на его вопросы.
+
+There is nothing to show yet.
+Пока нечего показывать.
+
+Looking for a newer version...
+Ищу новую версию...
+
+The download failed. Nothing was changed. Try again later.
+Скачать не удалось. Ничего не изменилось. Попробуйте позже.
+
+This is the newest version: $VERSION
+Это самая новая версия: $VERSION
+
+The new version could not be saved.
+Не удалось сохранить новую версию.
+
+Version $version is installed.
+Версия $version установлена.
+
+Claude runs with the previous version until you restart it: phone-pilot_stop and then phone-pilot
+Claude работает с прежней версией, пока его не перезапустят: phone-pilot_stop, а затем phone-pilot
+
+To start: phone-pilot
+Запустить: phone-pilot
+
+Remove Claude from the phone and put the settings back? Everything inside Claude's Linux will be deleted. Type y to agree.
+Удалить Claude с телефона и вернуть прежние настройки? Всё, что есть внутри Linux для Claude, будет удалено. Введите «да», чтобы согласиться.
+
+Cancelled.
+Отменено.
+
+The phone is not connected, so a few settings stay: battery saving does not apply to Termux, and Android does not limit programs in the background.
+Телефон не подключён, поэтому несколько настроек останутся: на Termux не действует экономия батареи, и Android не ограничивает программы в фоне.
+
+Deleting the files...
+Удаляю файлы...
+
+Some files were not deleted. Close all windows of Termux, open it again and run: proot-distro_remove_$(our_boxes | head -n 1)
+Некоторые файлы не удалены. Закройте все окна Termux, откройте его снова и выполните: proot-distro_remove_$(our_boxes | head -n 1)
+
+Removed.
+Удалено.
+
+You can also turn off the developer options in the settings, and uninstall Termux if you do not need it any more.
+Можно ещё выключить параметры разработчика в настройках и удалить Termux, если он больше не нужен.
+
+phone-pilot - start Claude
+phone-pilot - запустить Claude
+
+phone-pilot_settings - answer the questions again: how much control, which connection, which Linux
+phone-pilot_settings - заново ответить на вопросы: какой контроль, какое подключение, какой Linux
+
+phone-pilot_chat - talk to Claude here, without the app
+phone-pilot_chat - говорить с Claude здесь, без приложения
+
+phone-pilot_check - see whether everything works
+phone-pilot_check - проверить, всё ли работает
+
+phone-pilot_log - what Claude did on the phone, and what went wrong
+phone-pilot_log - что Claude делал на телефоне и что пошло не так
+
+phone-pilot_update - get the newest version
+phone-pilot_update - скачать самую новую версию
+
+phone-pilot_stop - stop everything
+phone-pilot_stop - всё остановить
+
+phone-pilot_uninstall - remove it and put the settings back
+phone-pilot_uninstall - удалить и вернуть прежние настройки
