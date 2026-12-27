@@ -10,7 +10,7 @@ import make
 IN_TERMUX = ("pkg apt-get dpkg-deb df proot-distro adb pgrep pkill termux-wake-lock termux-wake-unlock termux-notification "
              "termux-job-scheduler curl tmux su").split()
 IN_LINUX = "curl apt-get sleep".split()
-LANGUAGES = ["en"] + sorted(p.stem for p in make.HERE.glob("*.txt"))      # those that have a script of their own
+LANGUAGES = ["en"] + sorted(p.stem for p in make.HERE.glob("*.txt"))      # those that have a script with nothing else in it. The Hebrew one has English too
 VERSION = re.search("^VERSION=(.*)$", fakes.SCRIPT.read_text(encoding="utf-8"), re.M).group(1)
 
 
@@ -779,12 +779,23 @@ class Xiaomi(Case):
         self.assertFalse(t.shows("ירוצו אחרי שהטלפון נדלק"))
 
 
+def in_hebrew():
+    """{English: Hebrew}, as phone-pilot.sh has them."""
+    code, texts = fakes.SCRIPT.read_text(encoding="utf-8"), {}
+    for a, b, english, _ in make.messages(code):
+        if code.startswith("_words(", a):
+            texts[english] = ast.parse(code[a:b], mode="eval").body.args[1].value
+        else:
+            texts[english] = make.strings(code, a)[1][2]
+    return texts
+
+
 class Languages(Case):
     """The whole way once more, in every other language."""
 
     def whole_way(self, language, script, yes="y", no="n"):
         a = self.android
-        texts = make.translations(language)[0] if language != "en" else {}
+        texts = {} if language == "en" else in_hebrew() if language == "he" else make.translations(language)[0]
         keys = list(texts) or [m[2] for m in make.messages(fakes.SCRIPT.read_text(encoding="utf-8"))]
 
         def say(start):
@@ -821,7 +832,8 @@ class Languages(Case):
             self.windows[-1].expect(words).end()
         self.assertIn("/main/%s\n" % script.name, a.calls())        # an update stays in the same language
         for t in self.windows:
-            self.assertNotRegex(t.text, "[א-ת]")
+            if language != "he":
+                self.assertNotRegex(t.text, "[א-ת]")
             for english, other in texts.items():
                 english = re.split(r"\$|%s", english)[0].replace("_", " ")
                 if english not in other.replace("_", " ") and len(english) > 8:
@@ -831,7 +843,12 @@ class Languages(Case):
         self.android.prop("persist.sys.locale", "en-US")
         self.whole_way("en", fakes.SCRIPT)
 
-    # The scripts for one language do not look at the language of the phone, which is Hebrew here
+    # The scripts for one language do not look at the language of the phone
+    def test_script_in_hebrew(self):
+        self.android.prop("persist.sys.locale", "en-US")
+        self.whole_way("he", fakes.SCRIPT.parent / "phone-pilot-he.sh", yes="כן", no="לא")
+
+    # From here on the phone is in Hebrew
     def test_script_in_english(self):
         self.whole_way("en", fakes.SCRIPT.parent / "phone-pilot-en.sh")
 
@@ -864,13 +881,14 @@ class Translations(unittest.TestCase):
 
     def test_scripts_are_up_to_date(self):
         self.assertIn("ru", LANGUAGES)
-        for language in LANGUAGES:
+        for language in LANGUAGES + ["he"]:
             name, code = make.make(language)
             path = fakes.SCRIPT.parent / name
             self.assertEqual(path.read_text(encoding="utf-8"), code, "run: python3 languages/make.py")
             subprocess.run(["bash", "-n", str(path)], check=True, timeout=60)
             python = re.search(r"<<'PHONE_PY'\n(.*?\n)PHONE_PY\n", code, re.S).group(1)
-            self.assertNotIn("_words", python)
+            self.assertEqual("_words" in python, language == "he")
+            self.assertNotIn("persist.sys.locale" if language == "he" else "TONGUE", code)
             ast.parse(python)
             self.assertIn("\nVERSION=%s\nSOURCE=https://raw.githubusercontent.com/jpkbmmm-hue/phone-pilot/main/%s\n" % (VERSION, name), code)
 
@@ -918,7 +936,7 @@ class Translations(unittest.TestCase):
             self.assertEqual(p.stdout.split(), [answer for _, answer in words], language)
 
     def test_pages(self):
-        """Every page tells how to install a script that is there, and leads to all other pages."""
+        """Every page tells how to install the script of its own language, and leads to all other scripts and pages."""
         folder = fakes.SCRIPT.parent
         pages = sorted(p.name for p in folder.glob("README*.md"))
         self.assertGreater(len(pages), 1)
@@ -926,6 +944,9 @@ class Translations(unittest.TestCase):
             text = (folder / page).read_text(encoding="utf-8")
             line = re.search(r"^curl -fsSLO https://raw.githubusercontent.com/jpkbmmm-hue/phone-pilot/main/(\S+) && bash (\S+)$", text, re.M)
             self.assertEqual(line.group(1), line.group(2))
+            self.assertEqual(line.group(1), "phone-pilot-%s.sh" % (page.split(".")[1] if page != "README.md" else "en"))
+            self.assertEqual(set(re.findall(r"\]\((phone-pilot[\w.-]*)\)", text)), {"phone-pilot-%s.sh" % language for language in LANGUAGES + ["he"]}, page)
+            self.assertIn("](https://github.com/jpkbmmm-hue/phone-pilot/releases/latest)", text)
             self.assertTrue((folder / line.group(1)).exists(), page)
             self.assertEqual(sorted(set(re.findall(r"\]\((README\S*\.md)\)", text)) | {page}), pages, page)
 
