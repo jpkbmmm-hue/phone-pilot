@@ -85,7 +85,7 @@ Please read this before you install. This software lets an AI act on your phone.
 - **When Claude would turn off the only internet connection**, the phone turns it on again, because otherwise the conversation would end in the middle.
 - **When the internet is gone** for more than 10 minutes, Claude stops. It comes back by itself when there is internet, to the same computer in the app and the same conversations.
 - **The number of conversations** has almost no limit. To keep memory free, when too many are open (more than 9 on a phone with 4 GB, about 14 with 6 GB, 19 with 8 GB), those that nobody used for an hour are closed, the oldest first. When you write in one of them, it goes on where it was. In the window of Termux this shows as "Session failed", and that is fine.
-- **Xiaomi, Redmi and POCO:** the developer options have one more switch, "USB debugging (Security settings)". Without it the phone blocks taps. The cleaning button closes Termux unless it is locked: app Security, the gear, Boost speed, Lock apps. The script turns on the autostart of Termux, and tells you if that did not work.
+- **Xiaomi, Redmi and POCO:** the developer options have one more switch, "USB debugging (Security settings)". Without it the phone blocks taps. The cleaning button closes Termux unless it is locked: app Security, the gear, Boost speed, Lock apps. For Termux to start by itself, autostart has to be on for it. The script opens the list where you turn that on, and checks it.
 - **Typing in languages other than English** goes through the clipboard, so it replaces what you copied before.
 - **Some banking apps do not open** while debugging is on. `phone-pilot stop` turns it off.
 - **Programs that should keep running**, such as a bot, should run in Termux and not in Claude's Linux, because what runs there ends together with phone-pilot. Claude knows this.
@@ -93,7 +93,7 @@ Please read this before you install. This software lets an AI act on your phone.
 
 ## Where it was tested
 
-So far it is used on one phone, a Redmi Note 12 with Android 15 (HyperOS 2). There, Claude also came back by itself after everything of phone-pilot was cut off at once. Tested only on a pretend phone: other phones, root, and a phone that closes Termux itself. Reports from other phones are very welcome, also when everything worked.
+So far it is used on one phone, a Redmi Note 12 with Android 15 (HyperOS 2). There, Claude also came back by itself after everything of phone-pilot was cut off at once, and after the phone was turned off and on. Tested only on a pretend phone: other phones, root, and a phone that closes Termux itself. Reports from other phones are very welcome, also when everything worked.
 
 ## When something does not work
 

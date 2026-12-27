@@ -13,7 +13,7 @@
 # The messages are in Russian. This file is made by languages/make.py from phone-pilot.sh, so changes belong there.
 
 set -u
-VERSION=2.3
+VERSION=2.4
 SOURCE=https://raw.githubusercontent.com/jpkbmmm-hue/phone-pilot/main/phone-pilot-ru.sh
 PREFIX=${PREFIX:-/data/data/com.termux/files/usr}
 # Until version 2.1 everything here was called claude-phone. A phone that has it keeps its folder, its Linux and its conversations.
@@ -2362,8 +2362,18 @@ tune_phone() {
 
 # Xiaomi, Redmi and POCO stop Termux in two more ways. An app starts by itself only when "autostart" is on for it, which
 # is number 10008 in their Android. And their cleaning button closes every app that is not locked.
+# "cmd appops set" can turn autostart on too, but their own list of apps does not hear of that, and when the phone is turned
+# on again, the list decides. So the user turns it on in the list, and the command only shows whether it is on.
 is_xiaomi() { [ -n "$(getprop ro.miui.ui.version.name)$(getprop ro.mi.os.version.name)" ]; }
-starts_itself() { case $(phone _shell "cmd appops get $1 10008" 2>/dev/null) in *allow*) ;; *) return 1 ;; esac; }
+starts_itself() {  # starts_itself APP: also after the phone was turned off and on?
+  ! grep -qx "$1" "$STATE/our-autostart" 2>/dev/null || return 1      # versions 2.2 and 2.3 turned it on with the command
+  case $(phone _shell "cmd appops get $1 10008" 2>/dev/null) in *allow*) ;; *) return 1 ;; esac
+}
+forget_autostart() {  # undoes what versions 2.2 and 2.3 did with the command
+  local app
+  for app in $(cat "$STATE/our-autostart" 2>/dev/null); do phone _shell "cmd appops set $app 10008 ignore" >/dev/null 2>&1; done
+  rm -f "$STATE/our-autostart"
+}
 is_locked() { phone _shell 'settings get system locked_apps' 2>/dev/null | grep -F '"com.termux"' >/dev/null; }
 our_apps() {  # which apps have to start by themselves?
   echo com.termux
@@ -2377,17 +2387,32 @@ how_to_lock() {
   warn "Кнопка очистки на этом телефоне закрывает Termux, а вместе с ним и Claude. Чтобы этого не было, откройте приложение «Безопасность», нажмите на шестерёнку, «Ускорение», «Закрепленные_приложения» и включите там Termux."
 }
 
-tune_xiaomi() {
-  local app off='' others=''
+sleeping_apps() {  # which of our apps may not start by themselves? Their names, as the list shows them
+  local app names=''
   for app in $(our_apps); do
     ! starts_itself "$app" || continue
-    phone _shell "cmd appops set $app 10008 allow" >/dev/null 2>&1
-    starts_itself "$app" || { off=1; continue; }
-    echo "$app" >>"$STATE/our-autostart"
-    [ $app != com.termux.boot ] || others=$(ls "$HOME/.termux/boot" 2>/dev/null | grep -vx "$ID")
+    case $app in com.termux) app=Termux ;; com.termux.api) app=Termux:API ;; com.termux.boot) app=Termux:Boot ;; esac
+    names="${names:+$names, }$app"
   done
-  [ -z "$off" ] || how_to_autostart
-  [ -z "$others" ] || warn "До сих пор телефон не давал Termux:Boot ничего запускать. Теперь после включения телефона будут запускаться и эти файлы из папки ~/.termux/boot: $others"
+  echo "$names"
+}
+
+tune_xiaomi() {
+  local names others=''
+  forget_autostart
+  names=$(sleeping_apps)
+  if [ -n "$names" ] && [ "$(cat "$STATE/told-autostart" 2>/dev/null)" != "$names" ]; then      # asks once, and later only says it
+    echo "$names" >"$STATE/told-autostart"
+    case $names in *Boot*) others=$(ls "$HOME/.termux/boot" 2>/dev/null | grep -vx "$ID") ;; esac
+    info "На этом телефоне приложение запускается само, только если для него включён автозапуск. Без этого Claude может не вернуться сам."
+    [ -z "$others" ] || warn "Когда автозапуск включён, после включения телефона запускаются и эти файлы из папки ~/.termux/boot: $others"
+    pause "Нажмите Enter, и откроется список приложений. Прокрутите его вниз, включите $names и вернитесь сюда."
+    if start_settings -a miui.intent.action.OP_AUTO_START; then
+      pause "Когда включите, снова нажмите Enter."
+      names=$(sleeping_apps)
+    fi
+  fi
+  [ -z "$names" ] || how_to_autostart
   is_locked || { how_to_lock; [ -f "$STATE/told-lock" ] || { touch "$STATE/told-lock"; pause "Затем вернитесь сюда и нажмите Enter."; }; }
 }
 
@@ -2942,7 +2967,7 @@ change_settings() {
 }
 
 check() {
-  local name result control link app ours=''
+  local name result control link ours=''
   [ -f "$STATE/phone.py" ] || die "Ещё ничего не установлено. Сначала запустите: phone-pilot"
   step "Проверка phone-pilot $VERSION"
   info "$(getprop ro.product.manufacturer) $(getprop ro.product.model), Android $(getprop ro.build.version.release)"
@@ -2973,7 +2998,7 @@ check() {
     if [ "$result" = yes ]; then good "Работает: $name"; else warn "Не работает: $name"; fi
   done < <(phone _check 2>/dev/null)
   if is_xiaomi && phone _connect; then
-    for app in $(our_apps); do starts_itself "$app" || { how_to_autostart; break; }; done
+    [ -z "$(sleeping_apps)" ] || how_to_autostart
     is_locked || how_to_lock
   fi
   if signed_in; then good "Работает: Claude Code и вход в аккаунт"; else warn "Не работает: Claude Code или вход в аккаунт"; fi
@@ -3010,7 +3035,7 @@ update() {  # brings the newest version from the page of the project
 }
 
 uninstall() {
-  local name linux app
+  local name linux
   warn "Удалить Claude с телефона и вернуть прежние настройки? Всё, что есть внутри Linux для Claude, будет удалено. Введите «да», чтобы согласиться."
   ask
   yes_typed || die "Отменено."
@@ -3022,7 +3047,7 @@ uninstall() {
       phone _end
       phone _put_back settings_enable_monitor_phantom_procs
       [ ! -f "$STATE/our-whitelist" ] || phone _shell 'cmd deviceidle whitelist -com.termux' >/dev/null 2>&1
-      for app in $(cat "$STATE/our-autostart" 2>/dev/null); do phone _shell "cmd appops set $app 10008 ignore" >/dev/null 2>&1; done
+      forget_autostart
       # Reading the screen makes Android leave an empty cache folder there
       phone _shell 'cd /data/local/tmp && rm -f claude-phone-* phone-pilot-* && rmdir dalvik-cache/* dalvik-cache
         [ "$(getprop ro.build.version.sdk)" -gt 32 ] || device_config delete activity_manager max_phantom_processes' >/dev/null 2>&1
