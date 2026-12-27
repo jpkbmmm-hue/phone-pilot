@@ -45,7 +45,7 @@ case $name in
   screencap) if [ -n "${2:-}" ]; then cp "$FAKE/screen.png" "$2"; else cat "$FAKE/screen.png"; fi ;;
   am)
     say "am $*"
-    case "$*" in *no.such.app*) echo 'Error: Activity not started, unable to resolve Intent' >&2 ;; *) echo 'Starting: Intent' ;; esac
+    case "$*" in *no.such.app* | *"$(cat "$FAKE/no-page" 2>/dev/null || echo no.such.app)"*) echo 'Error: Activity not started, unable to resolve Intent' >&2 ;; *) echo 'Starting: Intent' ;; esac
     case "$*" in *com.termux/.app.TermuxActivity*) [ ! -f "$FAKE/termux-is-closed" ] || env --default-signal "$FAKE_TESTS/termux.sh" opens ;; esac ;;
   svc) say "svc $*"; [ "svc $*" != "$(cat "$FAKE/internet-ends" 2>/dev/null)" ] || touch "$FAKE/no-internet"; [ "${2:-}" != enable ] || rm -f "$FAKE/no-internet" ;;
   pm)
@@ -67,7 +67,7 @@ case $name in
       'deviceidle whitelist -'*) say "cmd $*"; grep -v "${3#-}" "$FAKE/whitelist" >"$FAKE/whitelist.new"; mv "$FAKE/whitelist.new" "$FAKE/whitelist" ;;
       media_session*--get) echo '[V] will get volume'; echo '[V] volume is 5 in range [0..15]' ;;
       'appops get '*) cat "$FAKE/appop.$3" 2>/dev/null || echo 'No operations.' ;;
-      'appops set '*) say "cmd $*"; [ -f "$FAKE/no-appops" ] || echo "MIUIOP($4): $5; time=+1s ago" >"$FAKE/appop.$3" ;;
+      'appops set '*) say "cmd $*"; echo "MIUIOP($4): $5; time=+1s ago" >"$FAKE/appop.$3" ;;
       'jobscheduler run -f com.termux.api '*) say "cmd $*"; [ -f "$FAKE/job.$5" ] || exit 1
         env --default-signal "$FAKE_TESTS/termux.sh" runs "$(cat "$FAKE/job.$5")" ;;      # an app does not get the signals of the guard
       *) say "cmd $*" ;;

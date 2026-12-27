@@ -738,23 +738,28 @@ class Xiaomi(Case):
         self.installed(BOOT="yes")
         a.prop("ro.miui.ui.version.name", "V816")
         a.write("packages", a.read("packages") + "package:com.termux.api\npackage:com.termux.boot\n")
-        for app in ("com.termux", "com.termux.boot"):
-            a.write("appop." + app, "MIUIOP(10008): ignore; rejectTime=+2d2h39m31s570ms ago\n")
-        a.write("appop.com.termux.api", "MIUIOP(10008): allow\n")
+        self.autostart("ignore; rejectTime=+2d2h39m31s570ms ago", "com.termux", "com.termux.boot")
+        self.autostart("allow", "com.termux.api")
+
+    def autostart(self, mode, *apps):
+        """The switches in Xiaomi's list of apps."""
+        for app in apps:
+            self.android.write("appop." + app, "MIUIOP(10008): %s\n" % mode)
 
     def test_autostart_and_the_cleaning_button(self):
         a = self.android
         boot = a.termux / "home/.termux/boot"
         boot.mkdir(parents=True)
         (boot / "start-sshd").write_text("sshd\n")
-        t = self.run_script().expect("start-sshd").expect("כפתור הניקוי").answer().expect("REMOTE CONTROL READY")
+        t = self.run_script().expect("start-sshd").expect("מדליקים את Termux, Termux:Boot").answer().expect("מקישים שוב Enter")
+        self.assertIn("am start -f 0x10008000 -a miui.intent.action.OP_AUTO_START", a.calls())
+        self.autostart("allow", "com.termux", "com.termux.boot")                    # now the user turns it on
+        t.answer().expect("כפתור הניקוי").answer().expect("REMOTE CONTROL READY")
         self.assertTrue(t.shows("נעילת יישומים"))
         self.assertFalse(t.shows("phone-pilot start-sshd"))                         # our own file is no news
         t.press(b"\x03")
         t.end()
         self.assertFalse(t.shows("לא נותן ל-Termux לעלות לבד"))
-        self.assertIn("allow", a.read("appop.com.termux"))
-        self.assertIn("allow", a.read("appop.com.termux.boot"))
         a.write("setting/system.locked_apps", '[{"u":0,"pkgs":["com.termux"]}]')
         a.write("setting/global.adb_wifi_enabled", "1")
         t = self.run_script("check")
@@ -763,20 +768,49 @@ class Xiaomi(Case):
         a.write("setting/system.locked_apps", '[{"u":0,"pkgs":["com.termux.other"]}]')
         self.assertTrue(self.run_script("check").expect("כפתור הניקוי").end() == 0)
         self.assertEqual(self.run_script("uninstall").answer("y").expect("הוסר").end(), 0)
-        self.assertIn("ignore", a.read("appop.com.termux"))
-        self.assertIn("ignore", a.read("appop.com.termux.boot"))
-        self.assertIn("allow", a.read("appop.com.termux.api"))                      # it was like that before
+        self.assertNotIn("appops set", a.calls())                                   # all of this is up to the user
 
-    def test_a_phone_that_refuses(self):
-        self.android.write("no-appops", "")
-        t = self.run_script().expect("לא נותן ל-Termux לעלות לבד").expect("כפתור הניקוי").answer()
-        t.expect("REMOTE CONTROL READY").press(b"\x03")
+    def test_autostart_that_an_older_version_turned_on(self):
+        """2.2 and 2.3 did it with a command, and that is gone after the phone was turned off and on."""
+        a = self.android
+        a.write("setting/system.locked_apps", '[{"u":0,"pkgs":["com.termux"]}]')
+        older = a.state / "our-autostart"
+        older.write_text("com.termux\ncom.termux.boot\n")
+        self.autostart("allow", "com.termux", "com.termux.boot")
+        t = self.run_script().expect("מדליקים את Termux, Termux:Boot").answer().expect("מקישים שוב Enter")
+        self.assertIn("ignore", a.read("appop.com.termux"))                         # or nobody could see what the user did
+        self.assertIn("ignore", a.read("appop.com.termux.boot"))
+        self.autostart("allow", "com.termux", "com.termux.boot")
+        t.answer().expect("REMOTE CONTROL READY").press(b"\x03")
         t.end()
-        self.android.write("setting/global.adb_wifi_enabled", "1")
-        t = self.run_script().expect("כפתור הניקוי").expect("REMOTE CONTROL READY")         # from now on without a stop
+        self.assertFalse(t.shows("לא נותן ל-Termux לעלות לבד") or older.exists())
+        a.write("setting/global.adb_wifi_enabled", "1")
+        older.write_text("com.termux\n")                                            # and when it was not started since the update
+        self.assertEqual(self.run_script("check").expect("לא נותן ל-Termux לעלות לבד").end(), 0)
+        self.assertEqual(self.run_script("uninstall").answer("y").expect("הוסר").end(), 0)
+        self.assertIn("ignore", a.read("appop.com.termux"))
+        self.assertIn("allow", a.read("appop.com.termux.boot"))
+
+    def test_autostart_that_stays_off(self):
+        a = self.android
+        t = self.run_script().expect("מדליקים את Termux, Termux:Boot").answer().expect("מקישים שוב Enter").answer()
+        t.expect("לא נותן ל-Termux לעלות לבד").expect("כפתור הניקוי").answer().expect("REMOTE CONTROL READY").press(b"\x03")
+        t.end()
+        self.assertIn("OP_AUTO_START", a.calls())
+        a.write("setting/global.adb_wifi_enabled", "1")
+        t = self.run_script().expect("לא נותן ל-Termux לעלות לבד").expect("כפתור הניקוי").expect("REMOTE CONTROL READY")       # from now on without a stop
         t.press(b"\x03")
         t.end()
-        self.assertFalse(t.shows("ירוצו אחרי שהטלפון נדלק"))
+        self.assertNotIn("OP_AUTO_START", a.calls())
+
+    def test_a_phone_without_that_list(self):
+        a = self.android
+        (a.state / "told-autostart").write_text("Termux, Termux:Boot\n")
+        self.autostart("allow", "com.termux")                                       # so there is something new to ask
+        a.write("no-page", "OP_AUTO_START")
+        t = self.run_script().expect("מדליקים את Termux:Boot").answer().expect("לא נותן ל-Termux לעלות לבד").expect("כפתור הניקוי")
+        t.answer().expect("REMOTE CONTROL READY").press(b"\x03")
+        t.end()
 
 
 def in_hebrew():
