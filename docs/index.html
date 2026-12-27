@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude controls your Android phone, no PC needed | phone-pilot</title>
+<meta name="description" content="Free, open-source script: write what you want in the Claude app, and Claude taps, types and changes settings on your Android phone. No computer, no root.">
+<link rel="canonical" href="https://jpkbmmm-hue.github.io/phone-pilot/">
+<link rel="alternate" hreflang="en" href="https://jpkbmmm-hue.github.io/phone-pilot/">
+<link rel="alternate" hreflang="he" href="https://jpkbmmm-hue.github.io/phone-pilot/he.html">
+<link rel="alternate" hreflang="ru" href="https://jpkbmmm-hue.github.io/phone-pilot/ru.html">
+<link rel="alternate" hreflang="zh" href="https://jpkbmmm-hue.github.io/phone-pilot/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://jpkbmmm-hue.github.io/phone-pilot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="phone-pilot">
+<meta property="og:title" content="Let Claude operate your Android phone">
+<meta property="og:description" content="Free, open-source script: write what you want in the Claude app, and Claude taps, types and changes settings on your Android phone. No computer, no root.">
+<meta property="og:url" content="https://jpkbmmm-hue.github.io/phone-pilot/">
+<meta property="og:image" content="https://jpkbmmm-hue.github.io/phone-pilot/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "phone-pilot", "description": "Free, open-source script: write what you want in the Claude app, and Claude taps, types and changes settings on your Android phone. No computer, no root.", "url": "https://jpkbmmm-hue.github.io/phone-pilot/", "inLanguage": "en", "image": "https://jpkbmmm-hue.github.io/phone-pilot/social.png", "operatingSystem": "Android 11+", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "license": "https://github.com/jpkbmmm-hue/phone-pilot/blob/main/LICENSE", "downloadUrl": "https://github.com/jpkbmmm-hue/phone-pilot/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<nav>
+  <a class="name" href="./">phone-pilot</a>
+  <div>
+    <a href="./" lang="en" hreflang="en" aria-current="page">English</a>
+    <a href="he.html" lang="he" hreflang="he">עברית</a>
+    <a href="ru.html" lang="ru" hreflang="ru">Русский</a>
+    <a href="zh.html" lang="zh" hreflang="zh">中文</a>
+  </div>
+  <a href="https://github.com/jpkbmmm-hue/phone-pilot">GitHub</a>
+</nav>
+<main>
+<section class="hero">
+  <div class="lead">
+    <h1>Let Claude operate your Android phone</h1>
+    <p>Write what you want in the Claude app. Claude opens apps, taps, types, reads the screen and changes settings. It all runs on the phone itself: no computer, and root is optional.</p>
+  </div>
+  <div class="phone">
+    <video src="screen.mp4" poster="screen.jpg" width="540" height="1200" muted loop playsinline preload="auto" aria-label="Claude turns on dark mode and starts a timer on a real phone"></video>
+    <svg viewBox="0 0 540 1200" aria-hidden="true"><g class="ruler"><path d="M-16 0h-38"/><text x="-64" y="10" text-anchor="end">0</text><path d="M-16 50h-22"/><path d="M-16 100h-22"/><path d="M-16 150h-22"/><path d="M-16 200h-38"/><text x="-64" y="210" text-anchor="end">200</text><path d="M-16 250h-22"/><path d="M-16 300h-22"/><path d="M-16 350h-22"/><path d="M-16 400h-38"/><text x="-64" y="410" text-anchor="end">400</text><path d="M-16 450h-22"/><path d="M-16 500h-22"/><path d="M-16 550h-22"/><path d="M-16 650h-22"/><path d="M-16 700h-22"/><path d="M-16 750h-22"/><path d="M-16 800h-38"/><text x="-64" y="810" text-anchor="end">800</text><path d="M-16 850h-22"/><path d="M-16 900h-22"/><path d="M-16 950h-22"/><path d="M-16 1000h-38"/><text x="-64" y="1010" text-anchor="end">1000</text><path d="M-16 1050h-22"/><path d="M-16 1100h-22"/><path d="M-16 1150h-22"/><path d="M-16 1200h-38"/><text x="-64" y="1210" text-anchor="end">1200</text><path d="M0 -54v38"/><text x="0" y="-66" text-anchor="middle">0</text><path d="M50 -38v22"/><path d="M100 -38v22"/><path d="M150 -38v22"/><path d="M200 -54v38"/><text x="200" y="-66" text-anchor="middle">200</text><path d="M250 -38v22"/><path d="M300 -38v22"/><path d="M350 -38v22"/><path d="M400 -54v38"/><text x="400" y="-66" text-anchor="middle">400</text><path d="M450 -38v22"/><path d="M500 -38v22"/></g></svg>
+    <button class="play" type="button" aria-label="Play or pause the recording"></button>
+  </div>
+  <div class="log">
+    <div>
+      <p class="says">Turn on dark mode and set a timer for 8 minutes</p>
+      <ol>
+        <li class="ok">Turns on dark mode <code>phone set dark on</code></li>
+        <li class="ok">Reads the screen <code>phone look</code></li>
+      </ol>
+    </div>
+    <div>
+      <ol start="3">
+        <li class="ok">Turns the minutes to 8 <code>phone drag 270 540 270 270</code></li>
+        <li class="ok">Starts the timer <code>phone tap &quot;Start timer&quot;</code></li>
+      </ol>
+      <p class="says claude">Done. Dark mode is on and the timer is running.</p>
+    </div>
+  </div>
+  <p class="note">Recorded on a Redmi Note 12. Waiting times are cut out.</p>
+  <div class="start">
+    <p>To start, paste this line into Termux:</p>
+    <div class="line"><code>curl -fsSLO https:/<wbr>/<wbr>raw.githubusercontent.com/<wbr>jpkbmmm-hue/<wbr>phone-pilot/<wbr>main/<wbr>phone-pilot-en.sh &amp;&amp; bash phone-pilot-en.sh</code><button type="button" data-done="Copied">Copy</button></div>
+    <p>Free and open source. <a href="#install">What you need first</a></p>
+  </div>
+</section>
+<section class="ask">
+  <h2>Ask in your own words</h2>
+  <ul>
+    <li><p class="says">Sum up my new notifications</p><p>Reads them without touching the screen</p></li>
+    <li><p class="says">Tell Dana on WhatsApp that I&#x27;ll be there in ten minutes</p><p>Finds the contact, types and sends</p></li>
+    <li><p class="says">How do I get to the central station?</p><p>Opens the route in your maps app</p></li>
+    <li><p class="says">Turn down the brightness and switch on do not disturb</p><p>Changes settings, even while the screen is off</p></li>
+    <li><p class="says">Pack last week&#x27;s photos into one ZIP file</p><p>Works with the files on the phone</p></li>
+    <li><p class="says">Build me a small bot and keep it running</p><p>Writes programs and runs them in Termux</p></li>
+  </ul>
+  <p>You can keep several conversations going. On the screen they wait for their turn, and everything else runs side by side.</p>
+</section>
+<section class="install" id="install">
+  <h2>Install</h2>
+  <div class="two">
+    <ol>
+      <li><h3>Install <a href="https://f-droid.org/packages/com.termux/">Termux from F-Droid</a></h3><p>The version from Google Play does not work. <a href="https://f-droid.org/packages/com.termux.api/">Termux:API</a> is recommended too: with it, Claude comes back quietly after the phone closed Termux. On Samsung, first turn off Auto Blocker.</p></li>
+      <li><h3>Paste this line into Termux and press Enter</h3><div class="line"><code>curl -fsSLO https:/<wbr>/<wbr>raw.githubusercontent.com/<wbr>jpkbmmm-hue/<wbr>phone-pilot/<wbr>main/<wbr>phone-pilot-en.sh &amp;&amp; bash phone-pilot-en.sh</code><button type="button" data-done="Copied">Copy</button></div></li>
+      <li><h3>Answer the questions</h3><p>The script installs everything and explains each step, also how to turn on wireless debugging and sign in to Claude. After that you only type <code>phone-pilot</code>.</p></li>
+    </ol>
+    <div>
+      <h3>What you need</h3>
+      <ul>
+        <li>A 64-bit phone with Android 11 or later and 3 GB of free space (Android 10 is enough with root)</li>
+        <li>A Claude plan that includes Claude Code, and the Claude app on the phone</li>
+        <li>A country <a href="https://www.anthropic.com/supported-countries">where Claude is available</a></li>
+        <li>No computer, no cable, no root</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="care">
+  <h2>Before you install: an AI will act on your phone</h2>
+  <ul>
+    <li><b>The side button stops it at once.</b> Turn the screen off, and Claude stops until you ask it to go on.</li>
+    <li><b>You approve every task.</b> That is the default, and an approval lasts 20 minutes at most.</li>
+    <li><b>Apps for banking, payments, passwords and codes are blocked</b> by name, unless you open them. The list cannot know every app.</li>
+    <li><b>PINs, passwords and card numbers are yours to enter.</b> Claude has a standing instruction not to.</li>
+    <li><b>Claude can make mistakes,</b> and a message or a web page can try to mislead it. Full control without approvals is your choice, and your risk.</li>
+    <li><b>What is on the screen is sent to Claude,</b> like everything that you write to it.</li>
+  </ul>
+  <p><a href="https://github.com/jpkbmmm-hue/phone-pilot/blob/main/README.md#safety">All the details about safety</a></p>
+</section>
+<section class="questions">
+  <h2>Questions</h2>
+  <dl>
+    <div><dt>Can Claude control an Android phone without a computer?</dt><dd>Yes. The phone connects to itself through Android's own wireless debugging, which you approve on the screen. Claude Code runs in a small Linux inside Termux, and you talk to it from the Claude app. There is no computer in between, and this project has no server.</dd></div>
+    <div><dt>Can I run Claude Code on Android?</dt><dd>Yes. The script installs it in Termux for you. Besides operating the phone, it can write and run programs there, like on a computer. <code>phone-pilot chat</code> opens it right inside Termux, without the app.</dd></div>
+    <div><dt>Does it need root?</dt><dd>No. With root it also works without Wi-Fi and debugging, and from Android 10.</dd></div>
+    <div><dt>What does it cost?</dt><dd>The script is free, under the MIT license. You need a Claude plan that includes Claude Code.</dd></div>
+    <div><dt>Which phones does it work on?</dt><dd>So far it is used on one phone, a Redmi Note 12 with Android 15 (HyperOS 2). There are notes for Samsung and Xiaomi, but other phones were only tested on a pretend phone. Reports are very welcome, also when everything worked.</dd></div>
+    <div><dt>Is it made by Anthropic?</dt><dd>No. phone-pilot is an independent project and is not connected to Anthropic.</dd></div>
+  </dl>
+</section>
+</main>
+<footer>
+  <a href="https://github.com/jpkbmmm-hue/phone-pilot">Code on GitHub</a>
+  <a href="https://github.com/jpkbmmm-hue/phone-pilot/releases/latest">Downloads</a>
+  <a href="https://github.com/jpkbmmm-hue/phone-pilot/issues">Report a problem</a>
+  <a href="https://github.com/jpkbmmm-hue/phone-pilot/blob/main/LICENSE">MIT license</a>
+  <p>phone-pilot is an independent project. It is not made by Anthropic or connected to it.</p>
+</footer>
+<script src="demo.js"></script>
+</body>
+</html>

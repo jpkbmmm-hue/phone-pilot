@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude מפעיל את הטלפון שלך, בלי מחשב | phone-pilot</title>
+<meta name="description" content="סקריפט חינמי לאנדרואיד: כותבים באפליקציית Claude מה לעשות, והוא פותח אפליקציות, לוחץ, מקליד ומשנה הגדרות בטלפון. בלי מחשב, ורוט הוא לא חובה.">
+<link rel="canonical" href="https://jpkbmmm-hue.github.io/phone-pilot/he.html">
+<link rel="alternate" hreflang="en" href="https://jpkbmmm-hue.github.io/phone-pilot/">
+<link rel="alternate" hreflang="he" href="https://jpkbmmm-hue.github.io/phone-pilot/he.html">
+<link rel="alternate" hreflang="ru" href="https://jpkbmmm-hue.github.io/phone-pilot/ru.html">
+<link rel="alternate" hreflang="zh" href="https://jpkbmmm-hue.github.io/phone-pilot/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://jpkbmmm-hue.github.io/phone-pilot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="phone-pilot">
+<meta property="og:title" content="Claude מפעיל את הטלפון שלך">
+<meta property="og:description" content="סקריפט חינמי לאנדרואיד: כותבים באפליקציית Claude מה לעשות, והוא פותח אפליקציות, לוחץ, מקליד ומשנה הגדרות בטלפון. בלי מחשב, ורוט הוא לא חובה.">
+<meta property="og:url" content="https://jpkbmmm-hue.github.io/phone-pilot/he.html">
+<meta property="og:image" content="https://jpkbmmm-hue.github.io/phone-pilot/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "phone-pilot", "description": "סקריפט חינמי לאנדרואיד: כותבים באפליקציית Claude מה לעשות, והוא פותח אפליקציות, לוחץ, מקליד ומשנה הגדרות בטלפון. בלי מחשב, ורוט הוא לא חובה.", "url": "https://jpkbmmm-hue.github.io/phone-pilot/he.html", "inLanguage": "he", "image": "https://jpkbmmm-hue.github.io/phone-pilot/social.png", "operatingSystem": "Android 11+", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "license": "https://github.com/jpkbmmm-hue/phone-pilot/blob/main/LICENSE", "downloadUrl": "https://github.com/jpkbmmm-hue/phone-pilot/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<nav>
+  <a class="name" href="he.html">phone-pilot</a>
+  <div>
+    <a href="./" lang="en" hreflang="en">English</a>
+    <a href="he.html" lang="he" hreflang="he" aria-current="page">עברית</a>
+    <a href="ru.html" lang="ru" hreflang="ru">Русский</a>
+    <a href="zh.html" lang="zh" hreflang="zh">中文</a>
+  </div>
+  <a href="https://github.com/jpkbmmm-hue/phone-pilot">GitHub</a>
+</nav>
+<main>
+<section class="hero">
+  <div class="lead">
+    <h1>Claude מפעיל את הטלפון שלך</h1>
+    <p>כותבים באפליקציית Claude מה לעשות, והוא פותח אפליקציות, לוחץ, מקליד, קורא את המסך ומשנה הגדרות. הכול רץ על הטלפון עצמו: בלי מחשב, ורוט הוא לא חובה.</p>
+  </div>
+  <div class="phone">
+    <video src="screen.mp4" poster="screen.jpg" width="540" height="1200" muted loop playsinline preload="auto" aria-label="Claude מפעיל מצב כהה וטיימר בטלפון אמיתי"></video>
+    <svg viewBox="0 0 540 1200" aria-hidden="true"><g class="ruler"><path d="M556 0h38"/><text x="604" y="10" text-anchor="start">0</text><path d="M556 50h22"/><path d="M556 100h22"/><path d="M556 150h22"/><path d="M556 200h38"/><text x="604" y="210" text-anchor="start">200</text><path d="M556 250h22"/><path d="M556 300h22"/><path d="M556 350h22"/><path d="M556 400h38"/><text x="604" y="410" text-anchor="start">400</text><path d="M556 450h22"/><path d="M556 500h22"/><path d="M556 550h22"/><path d="M556 650h22"/><path d="M556 700h22"/><path d="M556 750h22"/><path d="M556 800h38"/><text x="604" y="810" text-anchor="start">800</text><path d="M556 850h22"/><path d="M556 900h22"/><path d="M556 950h22"/><path d="M556 1000h38"/><text x="604" y="1010" text-anchor="start">1000</text><path d="M556 1050h22"/><path d="M556 1100h22"/><path d="M556 1150h22"/><path d="M556 1200h38"/><text x="604" y="1210" text-anchor="start">1200</text><path d="M0 -54v38"/><text x="0" y="-66" text-anchor="middle">0</text><path d="M50 -38v22"/><path d="M100 -38v22"/><path d="M150 -38v22"/><path d="M200 -54v38"/><text x="200" y="-66" text-anchor="middle">200</text><path d="M250 -38v22"/><path d="M300 -38v22"/><path d="M350 -38v22"/><path d="M400 -54v38"/><text x="400" y="-66" text-anchor="middle">400</text><path d="M450 -38v22"/><path d="M500 -38v22"/></g></svg>
+    <button class="play" type="button" aria-label="הפעלה או עצירה של הסרטון"></button>
+  </div>
+  <div class="log">
+    <div>
+      <p class="says">תפעיל מצב כהה ותשים טיימר <span class="nw">ל-8</span> דקות</p>
+      <ol>
+        <li class="ok">מפעיל מצב כהה <code>phone set dark on</code></li>
+        <li class="ok">קורא את המסך <code>phone look</code></li>
+      </ol>
+    </div>
+    <div>
+      <ol start="3">
+        <li class="ok">מסובב את הדקות <span class="nw">ל-8</span> <code>phone drag 270 540 270 270</code></li>
+        <li class="ok">מפעיל את הטיימר <code>phone tap &quot;Start timer&quot;</code></li>
+      </ol>
+      <p class="says claude">בוצע. מצב כהה פועל והטיימר רץ.</p>
+    </div>
+  </div>
+  <p class="note">צולם בטלפון Redmi Note 12. זמני ההמתנה קוצרו.</p>
+  <div class="start">
+    <p>כדי להתחיל, מדביקים את השורה הזו <span class="nw">ב-Termux:</span></p>
+    <div class="line"><code>curl -fsSLO https:/<wbr>/<wbr>raw.githubusercontent.com/<wbr>jpkbmmm-hue/<wbr>phone-pilot/<wbr>main/<wbr>phone-pilot-he.sh &amp;&amp; bash phone-pilot-he.sh</code><button type="button" data-done="הועתק">העתקה</button></div>
+    <p>חינם ובקוד פתוח. <a href="#install">מה צריך לפני זה</a></p>
+  </div>
+</section>
+<section class="ask">
+  <h2>מבקשים במילים רגילות</h2>
+  <ul>
+    <li><p class="says">תסכם לי את ההתראות החדשות</p><p>קורא אותן בלי לגעת במסך</p></li>
+    <li><p class="says">תכתוב לדנה בוואטסאפ שאגיע בעוד עשר דקות</p><p>מוצא את איש הקשר, מקליד ושולח</p></li>
+    <li><p class="says">איך מגיעים מכאן לתחנה המרכזית?</p><p>פותח את המסלול באפליקציית המפות</p></li>
+    <li><p class="says">תוריד את הבהירות ותפעיל נא לא להפריע</p><p>משנה הגדרות, גם כשהמסך כבוי</p></li>
+    <li><p class="says">תארוז את התמונות מהשבוע האחרון לקובץ ZIP אחד</p><p>עובד עם הקבצים שבטלפון</p></li>
+    <li><p class="says">תבנה לי בוט קטן ותשאיר אותו רץ</p><p>כותב תוכנות ומריץ אותן <span class="nw">ב-Termux</span></p></li>
+  </ul>
+  <p>אפשר לנהל כמה שיחות במקביל. על המסך הן מחכות בתור, וכל השאר רץ יחד.</p>
+</section>
+<section class="install" id="install">
+  <h2>התקנה</h2>
+  <div class="two">
+    <ol>
+      <li><h3>מתקינים את <a href="https://f-droid.org/packages/com.termux/">Termux <span class="nw">מ-F</span>-Droid</a></h3><p>הגרסה <span class="nw">מ-Google</span> Play לא מתאימה. מומלץ להוסיף גם את <a href="https://f-droid.org/packages/com.termux.api/">Termux:API</a>, כדי <span class="nw">ש-Claude</span> יוכל לחזור בשקט אחרי שהטלפון סגר את Termux. בסמסונג מכבים קודם את Auto Blocker.</p></li>
+      <li><h3>מדביקים את השורה הזו <span class="nw">ב-Termux</span> ומקישים Enter</h3><div class="line"><code>curl -fsSLO https:/<wbr>/<wbr>raw.githubusercontent.com/<wbr>jpkbmmm-hue/<wbr>phone-pilot/<wbr>main/<wbr>phone-pilot-he.sh &amp;&amp; bash phone-pilot-he.sh</code><button type="button" data-done="הועתק">העתקה</button></div></li>
+      <li><h3>עונים על השאלות</h3><p>הסקריפט מתקין הכול ומסביר כל שלב בעברית, גם איך מפעילים ניפוי באגים אלחוטי ואיך נכנסים לחשבון Claude. אחר כך כותבים רק <code>phone-pilot</code>.</p></li>
+    </ol>
+    <div>
+      <h3>מה צריך</h3>
+      <ul>
+        <li>טלפון 64 ביט עם אנדרואיד 11 ומעלה <span class="nw">ו-3</span> ג'יגה פנויים (עם רוט מספיק אנדרואיד 10)</li>
+        <li>מנוי Claude שכולל את Claude Code, ואפליקציית Claude בטלפון</li>
+        <li>להיות <a href="https://www.anthropic.com/supported-countries">במדינה <span class="nw">ש-Claude</span> זמין בה</a>, וישראל ביניהן</li>
+        <li>לא צריך מחשב, כבל או רוט</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="care">
+  <h2>לפני שמתקינים: בינה מלאכותית תפעל בטלפון שלך</h2>
+  <ul>
+    <li><b>כפתור הצד עוצר מיד.</b> מכבים את המסך, <span class="nw">ו-Claude</span> מפסיק עד שמבקשים ממנו להמשיך.</li>
+    <li><b>כל משימה מחכה לאישור שלך.</b> זו ברירת המחדל, וכל אישור טוב <span class="nw">ל-20</span> דקות לכל היותר.</li>
+    <li><b>אפליקציות של בנק, תשלומים, סיסמאות וקודים חסומות</b> לפי השם, אלא אם פתחת אותן. הרשימה לא יכולה להכיר כל אפליקציה.</li>
+    <li><b>קוד נעילה, סיסמה ומספר כרטיס מקלידים לבד.</b> <span class="nw">ל-Claude</span> יש הוראה קבועה לא להקליד אותם.</li>
+    <li><b>Claude יכול לטעות,</b> והודעה או אתר יכולים לנסות להטעות אותו. שליטה מלאה בלי אישורים היא בחירה שלך, ועל אחריותך.</li>
+    <li><b>מה שעל המסך נשלח <span class="nw">ל-Claude</span>,</b> כמו כל דבר שכותבים לו.</li>
+  </ul>
+  <p><a href="https://github.com/jpkbmmm-hue/phone-pilot/blob/main/README.he.md#בטיחות">כל הפרטים על הבטיחות</a></p>
+</section>
+<section class="questions">
+  <h2>שאלות</h2>
+  <dl>
+    <div><dt>האם קלוד (Claude) יכול לשלוט בטלפון אנדרואיד בלי מחשב?</dt><dd>כן. הטלפון מתחבר לעצמו דרך ניפוי הבאגים האלחוטי של אנדרואיד, שמאשרים על המסך. Claude Code רץ בלינוקס קטן בתוך Termux, ומדברים איתו מאפליקציית Claude. אין מחשב באמצע, ולפרויקט אין שרת משלו.</dd></div>
+    <div><dt>אפשר להריץ Claude Code על אנדרואיד?</dt><dd>כן. הסקריפט מתקין אותו <span class="nw">ב-Termux</span>. חוץ מלהפעיל את הטלפון, הוא יכול לכתוב ולהריץ שם תוכנות, כמו במחשב. <code>phone-pilot chat</code> פותח אותו בתוך Termux, בלי האפליקציה.</dd></div>
+    <div><dt>צריך רוט?</dt><dd>לא. עם רוט זה עובד גם בלי Wi-Fi ובלי ניפוי באגים, וכבר מאנדרואיד 10.</dd></div>
+    <div><dt>כמה זה עולה?</dt><dd>הסקריפט חינם, ברישיון MIT. צריך מנוי Claude שכולל את Claude Code.</dd></div>
+    <div><dt>באילו טלפונים זה עובד?</dt><dd>בינתיים זה בשימוש בטלפון אחד, Redmi Note 12 עם אנדרואיד 15 (HyperOS 2). יש הסברים לסמסונג ולשיאומי, אבל טלפונים אחרים נבדקו רק על טלפון מדומה. דיווחים יעזרו מאוד, גם כשהכול עבד.</dd></div>
+    <div><dt>זה של Anthropic?</dt><dd>לא. phone-pilot הוא פרויקט עצמאי, והוא לא קשור <span class="nw">ל-Anthropic</span>.</dd></div>
+  </dl>
+</section>
+</main>
+<footer>
+  <a href="https://github.com/jpkbmmm-hue/phone-pilot">הקוד <span class="nw">ב-GitHub</span></a>
+  <a href="https://github.com/jpkbmmm-hue/phone-pilot/releases/latest">הורדות</a>
+  <a href="https://github.com/jpkbmmm-hue/phone-pilot/issues">דיווח על בעיה</a>
+  <a href="https://github.com/jpkbmmm-hue/phone-pilot/blob/main/LICENSE">רישיון MIT</a>
+  <p>phone-pilot הוא פרויקט עצמאי. הוא לא של Anthropic ולא קשור אליה.</p>
+</footer>
+<script src="demo.js"></script>
+</body>
+</html>

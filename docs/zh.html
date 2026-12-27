@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让 Claude 操作你的安卓手机，不需要电脑 | phone-pilot</title>
+<meta name="description" content="免费开源脚本：在 Claude 应用里写下要做的事，Claude 就会在你的 Android（安卓）手机上打开应用、点击、输入、更改设置。不需要电脑，也不一定需要 root。">
+<link rel="canonical" href="https://jpkbmmm-hue.github.io/phone-pilot/zh.html">
+<link rel="alternate" hreflang="en" href="https://jpkbmmm-hue.github.io/phone-pilot/">
+<link rel="alternate" hreflang="he" href="https://jpkbmmm-hue.github.io/phone-pilot/he.html">
+<link rel="alternate" hreflang="ru" href="https://jpkbmmm-hue.github.io/phone-pilot/ru.html">
+<link rel="alternate" hreflang="zh" href="https://jpkbmmm-hue.github.io/phone-pilot/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://jpkbmmm-hue.github.io/phone-pilot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="phone-pilot">
+<meta property="og:title" content="让 Claude 操作你的安卓手机">
+<meta property="og:description" content="免费开源脚本：在 Claude 应用里写下要做的事，Claude 就会在你的 Android（安卓）手机上打开应用、点击、输入、更改设置。不需要电脑，也不一定需要 root。">
+<meta property="og:url" content="https://jpkbmmm-hue.github.io/phone-pilot/zh.html">
+<meta property="og:image" content="https://jpkbmmm-hue.github.io/phone-pilot/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "phone-pilot", "description": "免费开源脚本：在 Claude 应用里写下要做的事，Claude 就会在你的 Android（安卓）手机上打开应用、点击、输入、更改设置。不需要电脑，也不一定需要 root。", "url": "https://jpkbmmm-hue.github.io/phone-pilot/zh.html", "inLanguage": "zh", "image": "https://jpkbmmm-hue.github.io/phone-pilot/social.png", "operatingSystem": "Android 11+", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "license": "https://github.com/jpkbmmm-hue/phone-pilot/blob/main/LICENSE", "downloadUrl": "https://github.com/jpkbmmm-hue/phone-pilot/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<nav>
+  <a class="name" href="zh.html">phone-pilot</a>
+  <div>
+    <a href="./" lang="en" hreflang="en">English</a>
+    <a href="he.html" lang="he" hreflang="he">עברית</a>
+    <a href="ru.html" lang="ru" hreflang="ru">Русский</a>
+    <a href="zh.html" lang="zh" hreflang="zh" aria-current="page">中文</a>
+  </div>
+  <a href="https://github.com/jpkbmmm-hue/phone-pilot">GitHub</a>
+</nav>
+<main>
+<section class="hero">
+  <div class="lead">
+    <h1>让 Claude 操作你的安卓手机</h1>
+    <p>在 Claude 应用里写下要做的事，Claude 就会打开应用、点击、输入文字、读取屏幕、更改设置。一切都在手机本身运行：不需要电脑，也不一定需要 root。</p>
+  </div>
+  <div class="phone">
+    <video src="screen.mp4" poster="screen.jpg" width="540" height="1200" muted loop playsinline preload="auto" aria-label="Claude 在真实的手机上打开深色模式并启动计时器"></video>
+    <svg viewBox="0 0 540 1200" aria-hidden="true"><g class="ruler"><path d="M-16 0h-38"/><text x="-64" y="10" text-anchor="end">0</text><path d="M-16 50h-22"/><path d="M-16 100h-22"/><path d="M-16 150h-22"/><path d="M-16 200h-38"/><text x="-64" y="210" text-anchor="end">200</text><path d="M-16 250h-22"/><path d="M-16 300h-22"/><path d="M-16 350h-22"/><path d="M-16 400h-38"/><text x="-64" y="410" text-anchor="end">400</text><path d="M-16 450h-22"/><path d="M-16 500h-22"/><path d="M-16 550h-22"/><path d="M-16 650h-22"/><path d="M-16 700h-22"/><path d="M-16 750h-22"/><path d="M-16 800h-38"/><text x="-64" y="810" text-anchor="end">800</text><path d="M-16 850h-22"/><path d="M-16 900h-22"/><path d="M-16 950h-22"/><path d="M-16 1000h-38"/><text x="-64" y="1010" text-anchor="end">1000</text><path d="M-16 1050h-22"/><path d="M-16 1100h-22"/><path d="M-16 1150h-22"/><path d="M-16 1200h-38"/><text x="-64" y="1210" text-anchor="end">1200</text><path d="M0 -54v38"/><text x="0" y="-66" text-anchor="middle">0</text><path d="M50 -38v22"/><path d="M100 -38v22"/><path d="M150 -38v22"/><path d="M200 -54v38"/><text x="200" y="-66" text-anchor="middle">200</text><path d="M250 -38v22"/><path d="M300 -38v22"/><path d="M350 -38v22"/><path d="M400 -54v38"/><text x="400" y="-66" text-anchor="middle">400</text><path d="M450 -38v22"/><path d="M500 -38v22"/></g></svg>
+    <button class="play" type="button" aria-label="播放或暂停录像"></button>
+  </div>
+  <div class="log">
+    <div>
+      <p class="says">打开深色模式，再设一个 8 分钟的计时器</p>
+      <ol>
+        <li class="ok">打开深色模式 <code>phone set dark on</code></li>
+        <li class="ok">读取屏幕 <code>phone look</code></li>
+      </ol>
+    </div>
+    <div>
+      <ol start="3">
+        <li class="ok">把分钟拨到 8 <code>phone drag 270 540 270 270</code></li>
+        <li class="ok">启动计时器 <code>phone tap &quot;Start timer&quot;</code></li>
+      </ol>
+      <p class="says claude">好了。深色模式已打开，计时器正在运行。</p>
+    </div>
+  </div>
+  <p class="note">在 Redmi Note 12 上录制，等待时间已剪掉。</p>
+  <div class="start">
+    <p>把这一行粘贴到 Termux 里就可以开始：</p>
+    <div class="line"><code>curl -fsSLO https:/<wbr>/<wbr>raw.githubusercontent.com/<wbr>jpkbmmm-hue/<wbr>phone-pilot/<wbr>main/<wbr>phone-pilot-zh.sh &amp;&amp; bash phone-pilot-zh.sh</code><button type="button" data-done="已复制">复制</button></div>
+    <p>免费，开源。 <a href="#install">需要什么</a></p>
+  </div>
+</section>
+<section class="ask">
+  <h2>用平常的话告诉它</h2>
+  <ul>
+    <li><p class="says">把新通知总结一下</p><p>不碰屏幕就能读取</p></li>
+    <li><p class="says">给小李发消息，说我十分钟后到</p><p>找到联系人，输入并发送</p></li>
+    <li><p class="says">去火车站怎么走？</p><p>在地图应用里打开路线</p></li>
+    <li><p class="says">把亮度调低，再打开勿扰模式</p><p>屏幕关着也能更改设置</p></li>
+    <li><p class="says">把上周的照片打包成一个 ZIP</p><p>处理手机里的文件</p></li>
+    <li><p class="says">帮我写个小机器人，让它一直运行</p><p>编写程序，并在 Termux 里运行</p></li>
+  </ul>
+  <p>可以同时进行多个对话。使用屏幕时要排队，其他工作同时进行。</p>
+</section>
+<section class="install" id="install">
+  <h2>安装</h2>
+  <div class="two">
+    <ol>
+      <li><h3>从 F-Droid 安装 <a href="https://f-droid.org/packages/com.termux/">Termux</a></h3><p>Google Play 版不能用。推荐再安装 <a href="https://f-droid.org/packages/com.termux.api/">Termux:API</a>，这样手机关闭 Termux 之后，Claude 可以在后台自动恢复。三星手机请先关闭 Auto Blocker（自动拦截）。</p></li>
+      <li><h3>把这一行粘贴到 Termux 里，然后按回车键</h3><div class="line"><code>curl -fsSLO https:/<wbr>/<wbr>raw.githubusercontent.com/<wbr>jpkbmmm-hue/<wbr>phone-pilot/<wbr>main/<wbr>phone-pilot-zh.sh &amp;&amp; bash phone-pilot-zh.sh</code><button type="button" data-done="已复制">复制</button></div></li>
+      <li><h3>回答几个问题</h3><p>脚本会安装所需的一切，并说明每个步骤，包括打开无线调试和登录 Claude。以后只需输入 <code>phone-pilot</code>。</p></li>
+    </ol>
+    <div>
+      <h3>需要什么</h3>
+      <ul>
+        <li>64 位手机，Android 11 或更高版本，3 GB 可用空间（有 root 时 Android 10 也可以）</li>
+        <li>包含 Claude Code 的 Claude 订阅，以及手机上的 Claude 应用</li>
+        <li>所在的国家或地区<a href="https://www.anthropic.com/supported-countries">在 Claude 的支持范围内</a></li>
+        <li>不需要电脑、数据线或 root</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="care">
+  <h2>安装之前：人工智能会在你的手机上操作</h2>
+  <ul>
+    <li><b>侧边按键可以立即停止。</b>关闭屏幕，Claude 就会停下，直到你让它继续。</li>
+    <li><b>每个任务都由你批准。</b>这是默认设置，每次批准最多有效 20 分钟。</li>
+    <li><b>银行、支付、密码和验证码类应用会被屏蔽</b>（根据名称），除非你自己开放。这个列表不可能包括所有应用。</li>
+    <li><b>锁屏密码、账号密码和银行卡号由你自己输入。</b>Claude 有固定指示，不会输入这些内容。</li>
+    <li><b>Claude 可能出错，</b>消息或网页也可能试图误导它。不经批准的完全控制由你选择，风险也由你承担。</li>
+    <li><b>屏幕上的内容会发送给 Claude，</b>和你写给它的所有内容一样。</li>
+  </ul>
+  <p><a href="https://github.com/jpkbmmm-hue/phone-pilot/blob/main/README.zh.md#安全">更多安全说明</a></p>
+</section>
+<section class="questions">
+  <h2>常见问题</h2>
+  <dl>
+    <div><dt>没有电脑，Claude 能控制安卓手机吗？</dt><dd>能。手机通过 Android 自带的无线调试连接到自己，由你在屏幕上授权。Claude Code 在 Termux 内的一个小型 Linux 里运行，你在 Claude 应用里和它对话。中间没有电脑，本项目也没有服务器。</dd></div>
+    <div><dt>能在安卓手机上运行 Claude Code 吗？</dt><dd>能。脚本会替你在 Termux 里安装。除了操作手机，它还能像在电脑上一样编写和运行程序。<code>phone-pilot chat</code> 可以不用应用，直接在 Termux 里打开它。</dd></div>
+    <div><dt>需要 root 吗？</dt><dd>不需要。有 root 时，没有 Wi-Fi 和调试也能用，而且 Android 10 就可以。</dd></div>
+    <div><dt>要花多少钱？</dt><dd>脚本免费，采用 MIT 许可证。你需要包含 Claude Code 的 Claude 订阅。</dd></div>
+    <div><dt>支持哪些手机？</dt><dd>到目前为止只在一部手机上使用：Redmi Note 12，Android 15（HyperOS 2）。有针对三星和小米的说明，但其他手机只在模拟的手机上测试过。非常欢迎反馈，一切正常时也一样。</dd></div>
+    <div><dt>这是 Anthropic 的产品吗？</dt><dd>不是。phone-pilot 是独立项目，与 Anthropic 没有关联。</dd></div>
+  </dl>
+</section>
+</main>
+<footer>
+  <a href="https://github.com/jpkbmmm-hue/phone-pilot">GitHub 上的代码</a>
+  <a href="https://github.com/jpkbmmm-hue/phone-pilot/releases/latest">下载</a>
+  <a href="https://github.com/jpkbmmm-hue/phone-pilot/issues">反馈问题</a>
+  <a href="https://github.com/jpkbmmm-hue/phone-pilot/blob/main/LICENSE">MIT 许可证</a>
+  <p>phone-pilot 是一个独立项目，不是 Anthropic 的产品，与 Anthropic 也没有关联。</p>
+</footer>
+<script src="demo.js"></script>
+</body>
+</html>
