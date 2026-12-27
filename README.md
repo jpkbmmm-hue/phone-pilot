@@ -2,7 +2,9 @@
 
 **Claude operates your Android phone.** You write what you want in the Claude app, and Claude opens apps, taps, types, reads the screen and changes settings. Everything runs on the phone itself: no computer is needed, and root is optional.
 
-[עברית](README.he.md) · [中文](README.zh.md) · [Русский](README.ru.md)
+[Website](https://jpkbmmm-hue.github.io/phone-pilot/) · [עברית](README.he.md) · [中文](README.zh.md) · [Русский](README.ru.md)
+
+<a href="https://jpkbmmm-hue.github.io/phone-pilot/"><img src="docs/demo.gif" width="560" alt="Recorded on a real phone: Claude turns on dark mode, reads the screen, sets a timer to 8 minutes and starts it"></a>
 
 > This is an independent project. It is not made by Anthropic or connected to it.
 

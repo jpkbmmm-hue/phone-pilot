@@ -2,7 +2,9 @@
 
 **让 Claude 操作你的 Android 手机。** 你在 Claude 应用里写下要做的事，Claude 就会打开应用、点击、输入文字、读取屏幕、更改设置。一切都在手机本身运行：不需要电脑，也不一定需要 root。
 
-[English](README.md) · [עברית](README.he.md) · [Русский](README.ru.md)
+[网站](https://jpkbmmm-hue.github.io/phone-pilot/zh.html) · [English](README.md) · [עברית](README.he.md) · [Русский](README.ru.md)
+
+<a href="https://jpkbmmm-hue.github.io/phone-pilot/zh.html"><img src="docs/demo-zh.gif" width="560" alt="在真实的手机上录制：Claude 打开深色模式，读取屏幕，把计时器设为 8 分钟并启动"></a>
 
 > 这是一个独立项目，不是 Anthropic 的产品，与 Anthropic 也没有关联。
 

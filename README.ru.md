@@ -2,7 +2,9 @@
 
 **Claude управляет вашим телефоном на Android.** Вы пишете в приложении Claude, что нужно сделать, а Claude открывает приложения, нажимает, вводит текст, читает экран и меняет настройки. Всё работает на самом телефоне: компьютер не нужен, а root необязателен.
 
-[English](README.md) · [עברית](README.he.md) · [中文](README.zh.md)
+[Сайт](https://jpkbmmm-hue.github.io/phone-pilot/ru.html) · [English](README.md) · [עברית](README.he.md) · [中文](README.zh.md)
+
+<a href="https://jpkbmmm-hue.github.io/phone-pilot/ru.html"><img src="docs/demo-ru.gif" width="560" alt="Записано на настоящем телефоне: Claude включает тёмную тему, читает экран, ставит таймер на 8 минут и запускает его"></a>
 
 > Это независимый проект. Он не создан компанией Anthropic и не связан с ней.
 

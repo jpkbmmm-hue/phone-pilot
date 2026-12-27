@@ -4,7 +4,9 @@
 
 **Claude מפעיל את הטלפון שלך.** כותבים באפליקציית Claude מה לעשות, והוא פותח אפליקציות, לוחץ, מקליד, קורא מה שעל המסך ומשנה הגדרות. הכול רץ על הטלפון עצמו, בלי מחשב, ורוט הוא רשות ולא חובה.
 
-[English](README.md) · [中文](README.zh.md) · [Русский](README.ru.md)
+[האתר](https://jpkbmmm-hue.github.io/phone-pilot/he.html) · [English](README.md) · [中文](README.zh.md) · [Русский](README.ru.md)
+
+<a href="https://jpkbmmm-hue.github.io/phone-pilot/he.html"><img src="docs/demo-he.gif" width="560" alt="צולם בטלפון אמיתי: Claude מפעיל מצב כהה, קורא את המסך, מכוון טיימר ל-8 דקות ומפעיל אותו"></a>
 
 > זה פרויקט עצמאי. הוא לא של Anthropic ולא קשור אליה.
 
