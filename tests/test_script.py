@@ -1,5 +1,5 @@
 """Tests of the script itself: a pretend Termux, and a terminal that answers the questions like a person."""
-import ast, contextlib, fcntl, json, os, re, select, shutil, signal, struct, subprocess, sys, tempfile, termios, time, unicodedata, unittest
+import ast, codecs, contextlib, fcntl, json, os, re, select, shutil, signal, struct, subprocess, sys, tempfile, termios, time, unicodedata, unittest
 from pathlib import Path
 from unittest import mock
 
@@ -29,6 +29,7 @@ class Terminal:
 
     def __init__(self, env, *command):
         self.text, self.seen, self.code = "", 0, None
+        self.letters = codecs.getincrementaldecoder("utf-8")(errors="replace")      # a letter can come in two parts
         self.fd, other = os.openpty()
         fcntl.ioctl(self.fd, termios.TIOCSWINSZ, struct.pack("HHHH", 50, 1000, 0, 0))
         self.program = subprocess.Popen(["setsid", "--ctty", "/bin/bash", *command], cwd=env["HOME"], env=env, stdin=other, stdout=other, stderr=other)
@@ -37,7 +38,7 @@ class Terminal:
     def _read(self, wait):
         if select.select([self.fd], [], [], wait)[0]:
             try:
-                self.text += os.read(self.fd, 65536).decode(errors="replace")
+                self.text += self.letters.decode(os.read(self.fd, 65536))
             except OSError:         # the program ended
                 self.code = self.program.wait()
 
