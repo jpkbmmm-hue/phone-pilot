@@ -21,6 +21,7 @@ case $name in
       notification*) cat "$FAKE/notification" ;;
     esac ;;
   wm) case $1 in size) echo "Physical size: $(cat "$FAKE/size")" ;; dismiss-keyguard) say "wm $*"; unlock dismiss ;; esac ;;
+  id) echo "${FAKE_USER:-2000}" ;;      # 0 through "su", whoever runs the tests on this computer
   pidof) [ ! -f "$FAKE/termux-is-closed" ] && echo 4242 ;;
   settings)
     file="$FAKE/setting/$2.$3"

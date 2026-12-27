@@ -36,5 +36,8 @@ with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("JOBS") or min(6, 
         print("%s %s, %d seconds: %s" % ("ok  " if code == 0 else "FAIL", name, seconds, text.strip().splitlines()[-3]), flush=True)
         if code:
             print(text, flush=True)
+            if os.environ.get("GITHUB_ACTIONS"):      # GitHub shows this on the page of the run, also to those who are not signed in
+                short = text.strip()[-3000:].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+                print("::error title=%s::%s" % (name, short), flush=True)
 print("%d of %d failed" % (bad, len(names)) if bad else "everything passed")
 sys.exit(1 if bad or not names else 0)

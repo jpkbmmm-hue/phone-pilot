@@ -10,7 +10,7 @@ SCRIPT = TESTS.parent / "phone-pilot.sh"
 for script in TESTS.glob("*.sh"):
     if not os.access(script, os.X_OK):      # files that were uploaded on GitHub's website come without this
         script.chmod(0o755)
-COMMANDS = "getprop dumpsys wm settings input uiautomator screencap am svc pm content device_config app_process cmd sleep pidof".split()
+COMMANDS = "getprop dumpsys wm settings input uiautomator screencap am svc pm content device_config app_process cmd sleep pidof id".split()
 
 WINDOW = """  Display: mDisplayId=0 (organized)
     init=1080x2400 440dpi mMinSizeOfResizeableTaskDp=220 cur=1080x2400 app=1080x2400 rng=1080x1008-2400x2328

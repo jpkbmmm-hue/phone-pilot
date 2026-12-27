@@ -171,9 +171,15 @@ class Case(unittest.TestCase):
     def kill(self, restart=False):
         """As when the phone closes Termux: everything that runs in it ends at once. What runs on the phone itself goes on, unless
         the phone starts again."""
+        def session(pid):
+            with contextlib.suppress(OSError):
+                return os.getsid(pid)
+
         for _ in range(3):
-            for pid, line in self.programs():
-                if restart or "phone-pilot-guard" not in line:
+            programs = self.programs()
+            guards = {session(pid) for pid, line in programs if "phone-pilot-guard" in line}      # and what they run, such as "sleep"
+            for pid, line in programs:
+                if restart or session(pid) not in guards:
                     with contextlib.suppress(OSError):
                         os.kill(pid, signal.SIGKILL)
         if not restart:
@@ -193,9 +199,11 @@ class First(Case):
 
     def test_everything_by_default(self):
         a = self.android
-        for package, names in (("android-tools", ["adb"]), ("proot-distro", ["proot-distro"]), ("python-pillow", ["pillow"]), ("tmux", ["tmux"])):
-            (a.fake / "packages.d" / package).mkdir()
-            for name in names:
+        missing = []
+        for package, name in (("android-tools", "adb"), ("proot-distro", "proot-distro"), ("python-pillow", "pillow"), ("tmux", "tmux")):
+            if not shutil.which(name, path="/usr/bin:/bin"):      # what this computer has itself is never missing: GitHub's has tmux
+                missing.append(package)
+                (a.fake / "packages.d" / package).mkdir()
                 (self.bin / name).rename(a.fake / "packages.d" / package / name)
         for name in ("scrcpy-server", "scrcpy-version"):
             (a.state / name).unlink()
@@ -216,7 +224,7 @@ class First(Case):
         self.assertEqual(self.answers(), dict(CONTROL="ask", BANKS="blocked", LINK="wifi", BOOT="no", LINUX="debian", MOVE_FROM=""))
         calls = a.calls()
         for words in ("pkg update -y", "full-upgrade",
-                      "install android-tools proot-distro python python-pillow tmux x11-repo",
+                      "install %s x11-repo" % " ".join(missing).replace("python-pillow", "python python-pillow"),
                       "proot-distro install --name phone-pilot debian:trixie-slim", "install -y --no-install-recommends ca-certificates",
                       "claude auth login --claudeai", "-d https://claude.ai/login?x=1 -p com.android.chrome", "termux-wake-lock",
                       "cmd deviceidle whitelist +com.termux", "settings put global settings_enable_monitor_phantom_procs false",

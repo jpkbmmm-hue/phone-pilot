@@ -50,7 +50,7 @@ case $name in
     esac ;;
   su)
     [ ! -f "$FAKE/no-root" ] || { echo 'Permission denied'; exit 1; }
-    PATH=$FAKE/bin:/usr/bin:/bin exec sh -c "${2//\/data\/local\/tmp/$FAKE/tmp}" ;;
+    FAKE_USER=0 PATH=$FAKE/bin:/usr/bin:/bin exec sh -c "${2//\/data\/local\/tmp/$FAKE/tmp}" ;;
   proot-distro)
     case $1 in login) ;; *) say "proot-distro $*" ;; esac
     case $1 in

@@ -686,7 +686,7 @@ class Bridge(Case):
         self.android.wireless = False       # there is no adb at all here
         usr = self.android.termux / "usr/bin"
         su = usr / "su"
-        su.write_text('#!/bin/sh\n[ ! -f "$FAKE/no-root" ] || { echo "Permission denied"; exit 1; }\nshift\n'
+        su.write_text('#!/bin/sh\n[ ! -f "$FAKE/no-root" ] || { echo "Permission denied"; exit 1; }\nshift\nexport FAKE_USER=0\n'
                       'echo "su $1" | head -c 60 >>"$FAKE/su"\nexec sh -c "$(printf %%s "$1" | sed "s#/data/local/tmp#%s#g")"\n' % (self.android.fake / "tmp"))
         su.chmod(0o755)
         (usr / "bash").symlink_to("/bin/bash")
