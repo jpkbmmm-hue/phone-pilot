@@ -1,6 +1,6 @@
 # phone-pilot
 
-**让 Claude 操作你的 Android 手机。** 你在 Claude 应用里写下要做的事，Claude 就会打开应用、点击、输入文字、读取屏幕、更改设置。一切都在手机本身运行：不需要电脑，也不一定需要 root。
+**让 Claude 操作你的 Android（安卓）手机。** 这个脚本让 Claude 成为直接在手机上操作的 AI 智能体：你在 Claude 应用里写下要做的事，它就会打开应用、点击、输入文字、读取屏幕、更改设置。不需要电脑，也不一定需要 root。
 
 [网站](https://jpkbmmm-hue.github.io/phone-pilot/zh.html) · [English](README.md) · [עברית](README.he.md) · [Русский](README.ru.md)
 

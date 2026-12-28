@@ -1,6 +1,6 @@
 # phone-pilot
 
-**Claude operates your Android phone.** You write what you want in the Claude app, and Claude opens apps, taps, types, reads the screen and changes settings. Everything runs on the phone itself: no computer is needed, and root is optional.
+**Claude operates your Android phone.** This script turns Claude into an AI agent that acts on the phone itself: you write what you want in the Claude app, and Claude opens apps, taps, types, reads the screen and changes settings. No computer is needed, and root is optional.
 
 [Website](https://jpkbmmm-hue.github.io/phone-pilot/) · [עברית](README.he.md) · [中文](README.zh.md) · [Русский](README.ru.md)
 
@@ -105,7 +105,7 @@ Run `phone-pilot check`. If that does not help, open an issue and add what it sh
 
 The phone connects to itself, through Android's own wireless debugging, which you approve on the screen, or through root (Magisk, KernelSU, APatch). Claude Code runs in a small Linux container inside Termux, and you talk to it from the Claude app with [Remote Control](https://code.claude.com/docs/en/remote-control). One script holds everything: a shell part that sets things up, and a Python part, the `phone` command that Claude uses.
 
-The scripts for one language are made from `phone-pilot.sh`, so change things there, and then run `python3 languages/make.py`. To add a language, copy `languages/ru.txt`, translate it, and run the same command. Better translations are very welcome too.
+The scripts for one language are made from `phone-pilot.sh`, so change things there, and then run `python3 languages/make.py`. To add a language, copy `languages/ru.txt`, translate it, and run the same command. The pages of the website, in `docs/`, are written by `languages/website.py`. Better translations are very welcome too.
 
 The tests use a pretend phone, so they run on any Linux computer with bash, Python 3 and Pillow:
 
