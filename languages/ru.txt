@@ -56,11 +56,59 @@ Claude будет спрашивать перед каждой задачей.
 And bank, payment and password apps?
 А приложения банков, платежей и паролей?
 
-Blocked (recommended). Claude does not see them and does not touch them.
-Заблокировать (рекомендуется). Claude их не видит и не трогает.
+Blocked, until you allow one of them in the chat (recommended).
+Заблокировать, пока вы не разрешите одно из них в чате (рекомендуется).
 
 Open, like every other app.
 Открыть, как любые другие приложения.
+
+If the phone is locked with a code, may Claude open it?
+Если телефон заблокирован кодом, можно ли Claude его разблокировать?
+
+No (safest). You unlock the phone yourself.
+Нет (безопаснее всего). Телефон вы разблокируете сами.
+
+Yes, but every time it asks you first.
+Да, но каждый раз он сначала спрашивает вас.
+
+Always, without asking.
+Всегда, без вопросов.
+
+The lock of this phone has no code now, so there is nothing to type.
+Сейчас на блокировке этого телефона нет кода, поэтому вводить нечего.
+
+The code of the lock
+Код блокировки
+
+Claude opens the lock with the code that you save here. The code stays on this phone and does not show in the chat. But a program that runs in Termux could find it, so better not use the same code for your bank.
+Claude снимает блокировку кодом, который вы сохраните здесь. Код остаётся на этом телефоне и не появляется в чате. Но программа, работающая в Termux, может его найти, поэтому лучше, чтобы это не был и код вашего банка.
+
+A pattern is typed in digits: 1 2 3 are the dots of the top row, 4 5 6 of the middle one and 7 8 9 of the bottom one.
+Графический ключ вводится цифрами: 1 2 3 это точки верхнего ряда, 4 5 6 среднего, 7 8 9 нижнего.
+
+Type the code and press Enter. It does not show while you type.
+Введите код и нажмите Enter. Пока вы печатаете, он не виден.
+
+Enter alone keeps the code that is saved.
+Просто Enter оставляет сохранённый код.
+
+The code is right, and it is saved.
+Код верный, он сохранён.
+
+The code is saved. Whether it is right shows the first time that Claude uses it.
+Код сохранён. Верный ли он, станет видно, когда Claude воспользуется им в первый раз.
+
+Too many wrong codes were entered, so Android takes none now. Try again later: phone-pilot_unlock
+Неверный код вводили слишком много раз, поэтому сейчас Android не принимает никакой. Попробуйте позже: phone-pilot_unlock
+
+This is not the code of the lock.
+Это не код блокировки.
+
+After the phone was turned off and on, you unlock it once yourself, because Android does not start Termux before that.
+После выключения и включения телефона вы один раз разблокируете его сами, потому что до этого Android не запускает Termux.
+
+No code was saved, so you unlock the phone yourself. To change that: phone-pilot_unlock
+Код не сохранён, поэтому телефон вы разблокируете сами. Чтобы это изменить: phone-pilot_unlock
 
 When should the phone be connected to Claude?
 Когда телефон должен быть подключён к Claude?
@@ -200,6 +248,15 @@ Settings > Developer options > Wireless debugging
 Настройки > Для разработчиков > Отладка по Wi-Fi
 
 # ---------------- commands: one task from start to end
+
+From now on Claude opens the lock of this phone with your code, without asking
+Теперь Claude снимает блокировку этого телефона вашим кодом, без вопросов
+
+From now on Claude may use every bank, payment and password app
+Теперь Claude можно пользоваться всеми приложениями банков, платежей и паролей
+
+From now on Claude may use this app: %s
+Теперь Claude можно пользоваться этим приложением: %s
 
 Claude is working on the phone now: %s\nTo stop it at once, press the side button
 Claude сейчас работает на телефоне: %s\nЧтобы сразу остановить его, нажмите боковую кнопку
@@ -495,6 +552,9 @@ The new settings work from the next start: phone-pilot
 Nothing is installed yet. Run first: phone-pilot
 Ещё ничего не установлено. Сначала запустите: phone-pilot
 
+The new version has to start first: phone-pilot_stop and then phone-pilot
+Сначала запустите новую версию: phone-pilot_stop, а затем phone-pilot
+
 Checking phone-pilot $VERSION
 Проверка phone-pilot $VERSION
 
@@ -533,6 +593,18 @@ pictures of the screen
 
 typing in every language
 ввод текста на любом языке
+
+Claude opens the lock after it asked you.
+Claude снимает блокировку, когда спросит вас.
+
+Claude opens the lock without asking.
+Claude снимает блокировку без вопросов.
+
+Claude does not open a lock that has a code.
+Claude не снимает блокировку с кодом.
+
+the saved code of the lock
+сохранённый код блокировки
 
 work in the background
 работа в фоне
@@ -608,6 +680,9 @@ phone-pilot - запустить Claude
 
 phone-pilot_settings - answer the questions again: how much control, which connection, which Linux
 phone-pilot_settings - заново ответить на вопросы: какой контроль, какое подключение, какой Linux
+
+phone-pilot_unlock - may Claude open a lock that has a code, and with which code
+phone-pilot_unlock - можно ли Claude снимать блокировку с кодом, и с каким кодом
 
 phone-pilot_chat - talk to Claude here, without the app
 phone-pilot_chat - говорить с Claude здесь, без приложения

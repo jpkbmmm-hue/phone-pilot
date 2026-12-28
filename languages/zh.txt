@@ -56,11 +56,59 @@ Claude 会在每个任务之前询问你。
 And bank, payment and password apps?
 银行、支付和密码类应用怎么处理？
 
-Blocked (recommended). Claude does not see them and does not touch them.
-屏蔽（推荐）。Claude 看不到它们，也不会操作它们。
+Blocked, until you allow one of them in the chat (recommended).
+屏蔽，直到你在聊天里允许其中某个应用（推荐）。
 
 Open, like every other app.
 开放，和其他应用一样。
+
+If the phone is locked with a code, may Claude open it?
+如果手机用密码锁着，允许 Claude 解锁吗？
+
+No (safest). You unlock the phone yourself.
+不允许（最安全）。由你自己解锁手机。
+
+Yes, but every time it asks you first.
+允许，但每次都先问你。
+
+Always, without asking.
+始终允许，不用询问。
+
+The lock of this phone has no code now, so there is nothing to type.
+这部手机现在没有锁屏密码，所以不用输入。
+
+The code of the lock
+锁屏密码
+
+Claude opens the lock with the code that you save here. The code stays on this phone and does not show in the chat. But a program that runs in Termux could find it, so better not use the same code for your bank.
+Claude 用你在这里保存的密码解锁。密码只留在这部手机上，不会出现在聊天里。但在 Termux 里运行的程序有可能找到它，所以最好不要和银行密码相同。
+
+A pattern is typed in digits: 1 2 3 are the dots of the top row, 4 5 6 of the middle one and 7 8 9 of the bottom one.
+图案用数字输入：1 2 3 是最上面一行的点，4 5 6 是中间一行，7 8 9 是最下面一行。
+
+Type the code and press Enter. It does not show while you type.
+输入密码，然后按 Enter。输入时屏幕上不会显示。
+
+Enter alone keeps the code that is saved.
+直接按 Enter 会保留已保存的密码。
+
+The code is right, and it is saved.
+密码正确，已保存。
+
+The code is saved. Whether it is right shows the first time that Claude uses it.
+密码已保存。Claude 第一次使用时才能知道它对不对。
+
+Too many wrong codes were entered, so Android takes none now. Try again later: phone-pilot_unlock
+输错密码的次数太多，Android 现在不接受任何密码。请稍后再试：phone-pilot_unlock
+
+This is not the code of the lock.
+这不是锁屏密码。
+
+After the phone was turned off and on, you unlock it once yourself, because Android does not start Termux before that.
+手机关机再开机后，需要你自己解锁一次，因为在那之前 Android 不会启动 Termux。
+
+No code was saved, so you unlock the phone yourself. To change that: phone-pilot_unlock
+没有保存密码，所以由你自己解锁手机。要更改，请运行：phone-pilot_unlock
 
 When should the phone be connected to Claude?
 手机什么时候与 Claude 保持连接？
@@ -200,6 +248,15 @@ Settings > Developer options > Wireless debugging
 设置 > 开发者选项 > 无线调试
 
 # ---------------- commands: one task from start to end
+
+From now on Claude opens the lock of this phone with your code, without asking
+从现在起，Claude 会用你的密码解锁这部手机，不再询问
+
+From now on Claude may use every bank, payment and password app
+从现在起，Claude 可以使用所有银行、支付和密码类应用
+
+From now on Claude may use this app: %s
+从现在起，Claude 可以使用这个应用：%s
 
 Claude is working on the phone now: %s\nTo stop it at once, press the side button
 Claude 正在操作手机：%s\n要立即停止，请按侧边按键
@@ -495,6 +552,9 @@ The new settings work from the next start: phone-pilot
 Nothing is installed yet. Run first: phone-pilot
 还没有安装任何东西。请先运行：phone-pilot
 
+The new version has to start first: phone-pilot_stop and then phone-pilot
+请先启动新版本：先运行 phone-pilot_stop，再运行 phone-pilot
+
 Checking phone-pilot $VERSION
 正在检查 phone-pilot $VERSION
 
@@ -533,6 +593,18 @@ pictures of the screen
 
 typing in every language
 输入任何语言的文字
+
+Claude opens the lock after it asked you.
+Claude 会先问你，然后解锁。
+
+Claude opens the lock without asking.
+Claude 会直接解锁，不再询问。
+
+Claude does not open a lock that has a code.
+手机有锁屏密码时，Claude 不会解锁。
+
+the saved code of the lock
+已保存的锁屏密码
 
 work in the background
 后台运行
@@ -608,6 +680,9 @@ phone-pilot - 启动 Claude
 
 phone-pilot_settings - answer the questions again: how much control, which connection, which Linux
 phone-pilot_settings - 重新回答问题：控制权、连接方式、Linux 版本
+
+phone-pilot_unlock - may Claude open a lock that has a code, and with which code
+phone-pilot_unlock - 是否允许 Claude 解开有密码的锁屏，以及用哪个密码
 
 phone-pilot_chat - talk to Claude here, without the app
 phone-pilot_chat - 不用应用，直接在这里与 Claude 对话
