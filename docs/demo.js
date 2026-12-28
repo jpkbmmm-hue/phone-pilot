@@ -1,4 +1,4 @@
-// Shows the steps and the crosshair next to the recording, and copies the installation line.
+// Shows the steps and the crosshair next to the recording, copies the installation line, and shares the page.
 // Without this file, and until the recording plays, the page shows all steps as done.
 {
   const video = document.querySelector("video");
@@ -77,4 +77,17 @@
       }
     });
   }
+
+  // the menu of the phone for sharing, or the link on the clipboard where there is none
+  const share = document.querySelector(".share"), name = share.textContent;
+  share.hidden = false;
+  share.addEventListener("click", async () => {
+    const url = document.querySelector("link[rel=canonical]").href;
+    try {
+      if (navigator.share) return await navigator.share({ title: document.title, text: document.querySelector("h1").textContent, url });
+      await navigator.clipboard.writeText(url);
+      share.textContent = share.dataset.done;
+      setTimeout(() => { share.textContent = name; }, 2500);
+    } catch {}   // the visitor closed the menu again
+  });
 }

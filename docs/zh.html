@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>让 Claude 操作你的安卓手机，不需要电脑 | phone-pilot</title>
-<meta name="description" content="免费开源脚本：在 Claude 应用里写下要做的事，Claude 就会在你的 Android（安卓）手机上打开应用、点击、输入、更改设置。不需要电脑，也不一定需要 root。">
+<meta name="description" content="免费开源脚本，让 Claude 成为 Android（安卓）手机上的 AI 智能体：写下要做的事，它就会打开应用、点击、输入、更改设置。不需要电脑，也不一定需要 root。">
 <link rel="canonical" href="https://jpkbmmm-hue.github.io/phone-pilot/zh.html">
 <link rel="alternate" hreflang="en" href="https://jpkbmmm-hue.github.io/phone-pilot/">
 <link rel="alternate" hreflang="he" href="https://jpkbmmm-hue.github.io/phone-pilot/he.html">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="phone-pilot">
 <meta property="og:title" content="让 Claude 操作你的安卓手机">
-<meta property="og:description" content="免费开源脚本：在 Claude 应用里写下要做的事，Claude 就会在你的 Android（安卓）手机上打开应用、点击、输入、更改设置。不需要电脑，也不一定需要 root。">
+<meta property="og:description" content="免费开源脚本，让 Claude 成为 Android（安卓）手机上的 AI 智能体：写下要做的事，它就会打开应用、点击、输入、更改设置。不需要电脑，也不一定需要 root。">
 <meta property="og:url" content="https://jpkbmmm-hue.github.io/phone-pilot/zh.html">
 <meta property="og:image" content="https://jpkbmmm-hue.github.io/phone-pilot/social.png">
 <meta property="og:image:width" content="1280">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "phone-pilot", "description": "免费开源脚本：在 Claude 应用里写下要做的事，Claude 就会在你的 Android（安卓）手机上打开应用、点击、输入、更改设置。不需要电脑，也不一定需要 root。", "url": "https://jpkbmmm-hue.github.io/phone-pilot/zh.html", "inLanguage": "zh", "image": "https://jpkbmmm-hue.github.io/phone-pilot/social.png", "operatingSystem": "Android 11+", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "license": "https://github.com/jpkbmmm-hue/phone-pilot/blob/main/LICENSE", "downloadUrl": "https://github.com/jpkbmmm-hue/phone-pilot/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "phone-pilot", "description": "免费开源脚本，让 Claude 成为 Android（安卓）手机上的 AI 智能体：写下要做的事，它就会打开应用、点击、输入、更改设置。不需要电脑，也不一定需要 root。", "url": "https://jpkbmmm-hue.github.io/phone-pilot/zh.html", "inLanguage": "zh", "image": "https://jpkbmmm-hue.github.io/phone-pilot/social.png", "operatingSystem": "Android 11+", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "license": "https://github.com/jpkbmmm-hue/phone-pilot/blob/main/LICENSE", "downloadUrl": "https://github.com/jpkbmmm-hue/phone-pilot/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
 <nav>
@@ -115,16 +115,19 @@
 <section class="questions">
   <h2>常见问题</h2>
   <dl>
+    <div><dt>什么是手机上的 AI 智能体？</dt><dd>它不只是回答问题，还会动手操作。这里用的是 Anthropic 的 Claude：它查看屏幕，决定下一步点哪里，再检查结果，一步一步直到任务完成。</dd></div>
     <div><dt>没有电脑，Claude 能控制安卓手机吗？</dt><dd>能。手机通过 Android 自带的无线调试连接到自己，由你在屏幕上授权。Claude Code 在 Termux 内的一个小型 Linux 里运行，你在 Claude 应用里和它对话。中间没有电脑，本项目也没有服务器。</dd></div>
     <div><dt>能在安卓手机上运行 Claude Code 吗？</dt><dd>能。脚本会替你在 Termux 里安装。除了操作手机，它还能像在电脑上一样编写和运行程序。<code>phone-pilot chat</code> 可以不用应用，直接在 Termux 里打开它。</dd></div>
     <div><dt>需要 root 吗？</dt><dd>不需要。有 root 时，没有 Wi-Fi 和调试也能用，而且 Android 10 就可以。</dd></div>
     <div><dt>要花多少钱？</dt><dd>脚本免费，采用 MIT 许可证。你需要包含 Claude Code 的 Claude 订阅。</dd></div>
     <div><dt>支持哪些手机？</dt><dd>到目前为止只在一部手机上使用：Redmi Note 12，Android 15（HyperOS 2）。有针对三星和小米的说明，但其他手机只在模拟的手机上测试过。非常欢迎反馈，一切正常时也一样。</dd></div>
     <div><dt>这是 Anthropic 的产品吗？</dt><dd>不是。phone-pilot 是独立项目，与 Anthropic 没有关联。</dd></div>
+    <div><dt>可以用哪些语言？</dt><dd>用你自己的语言给 Claude 写就行。脚本本身、它的问题和提示有中文、英文、希伯来文和俄文版本。</dd></div>
   </dl>
 </section>
 </main>
 <footer>
+  <button class="share" type="button" data-done="已复制" hidden>分享</button>
   <a href="https://github.com/jpkbmmm-hue/phone-pilot">GitHub 上的代码</a>
   <a href="https://github.com/jpkbmmm-hue/phone-pilot/releases/latest">下载</a>
   <a href="https://github.com/jpkbmmm-hue/phone-pilot/issues">反馈问题</a>

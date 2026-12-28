@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude controls your Android phone, no PC needed | phone-pilot</title>
-<meta name="description" content="Free, open-source script: write what you want in the Claude app, and Claude taps, types and changes settings on your Android phone. No computer, no root.">
+<meta name="description" content="Free, open-source script: Claude becomes an AI agent on your Android phone. Write what you want, and it taps, types and changes settings. No computer, no root.">
 <link rel="canonical" href="https://jpkbmmm-hue.github.io/phone-pilot/">
 <link rel="alternate" hreflang="en" href="https://jpkbmmm-hue.github.io/phone-pilot/">
 <link rel="alternate" hreflang="he" href="https://jpkbmmm-hue.github.io/phone-pilot/he.html">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="phone-pilot">
 <meta property="og:title" content="Let Claude operate your Android phone">
-<meta property="og:description" content="Free, open-source script: write what you want in the Claude app, and Claude taps, types and changes settings on your Android phone. No computer, no root.">
+<meta property="og:description" content="Free, open-source script: Claude becomes an AI agent on your Android phone. Write what you want, and it taps, types and changes settings. No computer, no root.">
 <meta property="og:url" content="https://jpkbmmm-hue.github.io/phone-pilot/">
 <meta property="og:image" content="https://jpkbmmm-hue.github.io/phone-pilot/social.png">
 <meta property="og:image:width" content="1280">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "phone-pilot", "description": "Free, open-source script: write what you want in the Claude app, and Claude taps, types and changes settings on your Android phone. No computer, no root.", "url": "https://jpkbmmm-hue.github.io/phone-pilot/", "inLanguage": "en", "image": "https://jpkbmmm-hue.github.io/phone-pilot/social.png", "operatingSystem": "Android 11+", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "license": "https://github.com/jpkbmmm-hue/phone-pilot/blob/main/LICENSE", "downloadUrl": "https://github.com/jpkbmmm-hue/phone-pilot/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "phone-pilot", "description": "Free, open-source script: Claude becomes an AI agent on your Android phone. Write what you want, and it taps, types and changes settings. No computer, no root.", "url": "https://jpkbmmm-hue.github.io/phone-pilot/", "inLanguage": "en", "image": "https://jpkbmmm-hue.github.io/phone-pilot/social.png", "operatingSystem": "Android 11+", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "license": "https://github.com/jpkbmmm-hue/phone-pilot/blob/main/LICENSE", "downloadUrl": "https://github.com/jpkbmmm-hue/phone-pilot/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
 <nav>
@@ -115,16 +115,19 @@
 <section class="questions">
   <h2>Questions</h2>
   <dl>
+    <div><dt>What is an AI agent for the phone?</dt><dd>An AI that acts instead of only answering. Here it is Claude, made by Anthropic: it looks at the screen, decides on the next tap and checks the result, step by step, until the task is done.</dd></div>
     <div><dt>Can Claude control an Android phone without a computer?</dt><dd>Yes. The phone connects to itself through Android's own wireless debugging, which you approve on the screen. Claude Code runs in a small Linux inside Termux, and you talk to it from the Claude app. There is no computer in between, and this project has no server.</dd></div>
     <div><dt>Can I run Claude Code on Android?</dt><dd>Yes. The script installs it in Termux for you. Besides operating the phone, it can write and run programs there, like on a computer. <code>phone-pilot chat</code> opens it right inside Termux, without the app.</dd></div>
     <div><dt>Does it need root?</dt><dd>No. With root it also works without Wi-Fi and debugging, and from Android 10.</dd></div>
     <div><dt>What does it cost?</dt><dd>The script is free, under the MIT license. You need a Claude plan that includes Claude Code.</dd></div>
     <div><dt>Which phones does it work on?</dt><dd>So far it is used on one phone, a Redmi Note 12 with Android 15 (HyperOS 2). There are notes for Samsung and Xiaomi, but other phones were only tested on a pretend phone. Reports are very welcome, also when everything worked.</dd></div>
     <div><dt>Is it made by Anthropic?</dt><dd>No. phone-pilot is an independent project and is not connected to Anthropic.</dd></div>
+    <div><dt>In which languages can I use it?</dt><dd>Write to Claude in your own language. The script, its questions and its messages exist in English, Hebrew, Russian and Chinese.</dd></div>
   </dl>
 </section>
 </main>
 <footer>
+  <button class="share" type="button" data-done="Copied" hidden>Share</button>
   <a href="https://github.com/jpkbmmm-hue/phone-pilot">Code on GitHub</a>
   <a href="https://github.com/jpkbmmm-hue/phone-pilot/releases/latest">Downloads</a>
   <a href="https://github.com/jpkbmmm-hue/phone-pilot/issues">Report a problem</a>

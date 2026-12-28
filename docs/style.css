@@ -95,9 +95,11 @@ main > section:not(.hero) { padding-block: clamp(52px, 7vw, 92px); }
 .care a { color: var(--night); font-weight: 700; }
 .questions dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 34px 56px; }
 .questions dt { font-weight: 700; font-size: 19px; line-height: 1.35; margin-bottom: 6px; }
-footer { background: var(--earth); color: #fff; padding-block: 36px; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+footer { background: var(--earth); color: #fff; padding-block: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
 footer a { color: #fff; }
 footer p { flex-basis: 100%; }
+.share { min-height: 44px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--yellow); color: var(--night); font: 700 16px var(--sans); cursor: pointer; }
+.share:focus-visible { outline-color: #fff; }
 
 @media (max-width: 1080px) {
   .hero { grid-template: auto / minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 28px; background: var(--sky); }

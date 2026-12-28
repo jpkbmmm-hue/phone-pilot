@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude מפעיל את הטלפון שלך, בלי מחשב | phone-pilot</title>
-<meta name="description" content="סקריפט חינמי לאנדרואיד: כותבים באפליקציית Claude מה לעשות, והוא פותח אפליקציות, לוחץ, מקליד ומשנה הגדרות בטלפון. בלי מחשב, ורוט הוא לא חובה.">
+<meta name="description" content="סקריפט חינמי לאנדרואיד שהופך את Claude לסוכן AI בטלפון: כותבים מה לעשות, והוא פותח אפליקציות, לוחץ, מקליד ומשנה הגדרות. בלי מחשב, ורוט הוא לא חובה.">
 <link rel="canonical" href="https://jpkbmmm-hue.github.io/phone-pilot/he.html">
 <link rel="alternate" hreflang="en" href="https://jpkbmmm-hue.github.io/phone-pilot/">
 <link rel="alternate" hreflang="he" href="https://jpkbmmm-hue.github.io/phone-pilot/he.html">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="phone-pilot">
 <meta property="og:title" content="Claude מפעיל את הטלפון שלך">
-<meta property="og:description" content="סקריפט חינמי לאנדרואיד: כותבים באפליקציית Claude מה לעשות, והוא פותח אפליקציות, לוחץ, מקליד ומשנה הגדרות בטלפון. בלי מחשב, ורוט הוא לא חובה.">
+<meta property="og:description" content="סקריפט חינמי לאנדרואיד שהופך את Claude לסוכן AI בטלפון: כותבים מה לעשות, והוא פותח אפליקציות, לוחץ, מקליד ומשנה הגדרות. בלי מחשב, ורוט הוא לא חובה.">
 <meta property="og:url" content="https://jpkbmmm-hue.github.io/phone-pilot/he.html">
 <meta property="og:image" content="https://jpkbmmm-hue.github.io/phone-pilot/social.png">
 <meta property="og:image:width" content="1280">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "phone-pilot", "description": "סקריפט חינמי לאנדרואיד: כותבים באפליקציית Claude מה לעשות, והוא פותח אפליקציות, לוחץ, מקליד ומשנה הגדרות בטלפון. בלי מחשב, ורוט הוא לא חובה.", "url": "https://jpkbmmm-hue.github.io/phone-pilot/he.html", "inLanguage": "he", "image": "https://jpkbmmm-hue.github.io/phone-pilot/social.png", "operatingSystem": "Android 11+", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "license": "https://github.com/jpkbmmm-hue/phone-pilot/blob/main/LICENSE", "downloadUrl": "https://github.com/jpkbmmm-hue/phone-pilot/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "phone-pilot", "description": "סקריפט חינמי לאנדרואיד שהופך את Claude לסוכן AI בטלפון: כותבים מה לעשות, והוא פותח אפליקציות, לוחץ, מקליד ומשנה הגדרות. בלי מחשב, ורוט הוא לא חובה.", "url": "https://jpkbmmm-hue.github.io/phone-pilot/he.html", "inLanguage": "he", "image": "https://jpkbmmm-hue.github.io/phone-pilot/social.png", "operatingSystem": "Android 11+", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "license": "https://github.com/jpkbmmm-hue/phone-pilot/blob/main/LICENSE", "downloadUrl": "https://github.com/jpkbmmm-hue/phone-pilot/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
 <nav>
@@ -115,16 +115,19 @@
 <section class="questions">
   <h2>שאלות</h2>
   <dl>
+    <div><dt>מה זה סוכן AI לטלפון?</dt><dd>בינה מלאכותית שגם עושה, ולא רק עונה. כאן זה Claude (קלאוד) של Anthropic: הוא מסתכל על המסך, מחליט על הלחיצה הבאה ובודק את התוצאה, צעד אחר צעד, עד שהמשימה גמורה.</dd></div>
     <div><dt>האם קלוד (Claude) יכול לשלוט בטלפון אנדרואיד בלי מחשב?</dt><dd>כן. הטלפון מתחבר לעצמו דרך ניפוי הבאגים האלחוטי של אנדרואיד, שמאשרים על המסך. Claude Code רץ בלינוקס קטן בתוך Termux, ומדברים איתו מאפליקציית Claude. אין מחשב באמצע, ולפרויקט אין שרת משלו.</dd></div>
     <div><dt>אפשר להריץ Claude Code על אנדרואיד?</dt><dd>כן. הסקריפט מתקין אותו <span class="nw">ב-Termux</span>. חוץ מלהפעיל את הטלפון, הוא יכול לכתוב ולהריץ שם תוכנות, כמו במחשב. <code>phone-pilot chat</code> פותח אותו בתוך Termux, בלי האפליקציה.</dd></div>
     <div><dt>צריך רוט?</dt><dd>לא. עם רוט זה עובד גם בלי Wi-Fi ובלי ניפוי באגים, וכבר מאנדרואיד 10.</dd></div>
     <div><dt>כמה זה עולה?</dt><dd>הסקריפט חינם, ברישיון MIT. צריך מנוי Claude שכולל את Claude Code.</dd></div>
     <div><dt>באילו טלפונים זה עובד?</dt><dd>בינתיים זה בשימוש בטלפון אחד, Redmi Note 12 עם אנדרואיד 15 (HyperOS 2). יש הסברים לסמסונג ולשיאומי, אבל טלפונים אחרים נבדקו רק על טלפון מדומה. דיווחים יעזרו מאוד, גם כשהכול עבד.</dd></div>
     <div><dt>זה של Anthropic?</dt><dd>לא. phone-pilot הוא פרויקט עצמאי, והוא לא קשור <span class="nw">ל-Anthropic</span>.</dd></div>
+    <div><dt>באילו שפות אפשר להשתמש?</dt><dd>ל-Claude כותבים בשפה שנוחה לך. הסקריפט, השאלות וההודעות שלו קיימים בעברית, באנגלית, ברוסית ובסינית.</dd></div>
   </dl>
 </section>
 </main>
 <footer>
+  <button class="share" type="button" data-done="הועתק" hidden>שיתוף</button>
   <a href="https://github.com/jpkbmmm-hue/phone-pilot">הקוד <span class="nw">ב-GitHub</span></a>
   <a href="https://github.com/jpkbmmm-hue/phone-pilot/releases/latest">הורדות</a>
   <a href="https://github.com/jpkbmmm-hue/phone-pilot/issues">דיווח על בעיה</a>

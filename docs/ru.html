@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude управляет телефоном на Android без компьютера | phone-pilot</title>
-<meta name="description" content="Бесплатный скрипт: пишете в приложении Claude, что сделать, а Claude нажимает, вводит текст и меняет настройки на телефоне Android. Без компьютера, root необязателен.">
+<meta name="description" content="Бесплатный скрипт: Claude становится ИИ-агентом на телефоне Android. Вы пишете, что сделать, а он нажимает, вводит текст и меняет настройки. Без компьютера и root.">
 <link rel="canonical" href="https://jpkbmmm-hue.github.io/phone-pilot/ru.html">
 <link rel="alternate" hreflang="en" href="https://jpkbmmm-hue.github.io/phone-pilot/">
 <link rel="alternate" hreflang="he" href="https://jpkbmmm-hue.github.io/phone-pilot/he.html">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="phone-pilot">
 <meta property="og:title" content="Claude управляет вашим телефоном на Android">
-<meta property="og:description" content="Бесплатный скрипт: пишете в приложении Claude, что сделать, а Claude нажимает, вводит текст и меняет настройки на телефоне Android. Без компьютера, root необязателен.">
+<meta property="og:description" content="Бесплатный скрипт: Claude становится ИИ-агентом на телефоне Android. Вы пишете, что сделать, а он нажимает, вводит текст и меняет настройки. Без компьютера и root.">
 <meta property="og:url" content="https://jpkbmmm-hue.github.io/phone-pilot/ru.html">
 <meta property="og:image" content="https://jpkbmmm-hue.github.io/phone-pilot/social.png">
 <meta property="og:image:width" content="1280">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "phone-pilot", "description": "Бесплатный скрипт: пишете в приложении Claude, что сделать, а Claude нажимает, вводит текст и меняет настройки на телефоне Android. Без компьютера, root необязателен.", "url": "https://jpkbmmm-hue.github.io/phone-pilot/ru.html", "inLanguage": "ru", "image": "https://jpkbmmm-hue.github.io/phone-pilot/social.png", "operatingSystem": "Android 11+", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "license": "https://github.com/jpkbmmm-hue/phone-pilot/blob/main/LICENSE", "downloadUrl": "https://github.com/jpkbmmm-hue/phone-pilot/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "phone-pilot", "description": "Бесплатный скрипт: Claude становится ИИ-агентом на телефоне Android. Вы пишете, что сделать, а он нажимает, вводит текст и меняет настройки. Без компьютера и root.", "url": "https://jpkbmmm-hue.github.io/phone-pilot/ru.html", "inLanguage": "ru", "image": "https://jpkbmmm-hue.github.io/phone-pilot/social.png", "operatingSystem": "Android 11+", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "license": "https://github.com/jpkbmmm-hue/phone-pilot/blob/main/LICENSE", "downloadUrl": "https://github.com/jpkbmmm-hue/phone-pilot/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
 <nav>
@@ -115,16 +115,19 @@
 <section class="questions">
   <h2>Вопросы</h2>
   <dl>
+    <div><dt>Что такое ИИ-агент для телефона?</dt><dd>Это искусственный интеллект, который не только отвечает, но и действует. Здесь это Claude от Anthropic: он смотрит на экран, выбирает следующее нажатие и проверяет результат, шаг за шагом, пока задача не выполнена.</dd></div>
     <div><dt>Может ли Claude управлять телефоном на Android без компьютера?</dt><dd>Да. Телефон подключается сам к себе через отладку по Wi-Fi, которую вы разрешаете на экране. Claude Code работает в небольшом Linux внутри Termux, а вы общаетесь с ним из приложения Claude. Компьютера между ними нет, и своего сервера у проекта тоже нет.</dd></div>
     <div><dt>Можно ли запустить Claude Code на Android?</dt><dd>Да. Скрипт сам установит его в Termux. Кроме управления телефоном он может писать и запускать там программы, как на компьютере. <code>phone-pilot chat</code> открывает его прямо в Termux, без приложения.</dd></div>
     <div><dt>Нужен ли root?</dt><dd>Нет. С root всё работает и без Wi-Fi и отладки, начиная с Android 10.</dd></div>
     <div><dt>Сколько это стоит?</dt><dd>Скрипт бесплатный, лицензия MIT. Нужна подписка Claude, в которую входит Claude Code.</dd></div>
     <div><dt>На каких телефонах это работает?</dt><dd>Пока это используется на одном телефоне, Redmi Note 12 с Android 15 (HyperOS 2). Есть подсказки для Samsung и Xiaomi, но другие телефоны проверены только на имитации. Сообщения с других телефонов очень помогут, даже если всё сработало.</dd></div>
     <div><dt>Это проект Anthropic?</dt><dd>Нет. phone-pilot: независимый проект, не связанный с Anthropic.</dd></div>
+    <div><dt>На каких языках это работает?</dt><dd>Пишите Claude на своём языке. Скрипт, его вопросы и сообщения есть на русском, английском, иврите и китайском.</dd></div>
   </dl>
 </section>
 </main>
 <footer>
+  <button class="share" type="button" data-done="Готово" hidden>Поделиться</button>
   <a href="https://github.com/jpkbmmm-hue/phone-pilot">Код на GitHub</a>
   <a href="https://github.com/jpkbmmm-hue/phone-pilot/releases/latest">Скачать</a>
   <a href="https://github.com/jpkbmmm-hue/phone-pilot/issues">Сообщить о проблеме</a>
