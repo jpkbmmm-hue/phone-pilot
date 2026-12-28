@@ -98,7 +98,7 @@ Please read this before you install. This software lets an AI act on your phone.
 
 ## Where it was tested
 
-So far it is used on one phone, a Redmi Note 12 with Android 15 (HyperOS 2). There, Claude also came back by itself after everything of phone-pilot was cut off at once, and after the phone was turned off and on. It also opened a lock with a PIN and one with a password there, while the phone was lying on its face. Tested only on a pretend phone: other phones, root, a phone that closes Termux itself, and a lock with a pattern. Reports from other phones are very welcome, also when everything worked.
+So far it is used on one phone, a Redmi Note 12 with Android 15 (HyperOS 2). There, Claude also came back by itself after everything of phone-pilot was cut off at once, and after the phone was turned off and on. It also opened a lock with a PIN, one with a password and one with a pattern there, while the phone was lying on its face. Tested only on a pretend phone: other phones, root, and a phone that closes Termux itself. Reports from other phones are very welcome, also when everything worked.
 
 ## When something does not work
 

@@ -99,7 +99,7 @@ curl -fsSLO https://raw.githubusercontent.com/jpkbmmm-hue/phone-pilot/main/phone
 
 ## 在哪里测试过
 
-到目前为止只在一部手机上使用：Redmi Note 12，Android 15（HyperOS 2）。在这部手机上，phone-pilot 的所有进程被同时中断后，以及手机关机再开机后，Claude 都自动恢复了。手机屏幕朝下放着时，它也在这部手机上解开了 PIN 码锁屏和密码锁屏。以下情况只在模拟的手机上测试过：其他型号的手机、root、图案锁屏，以及手机关闭 Termux 本身。非常欢迎其他手机的使用反馈，一切正常时也一样。也欢迎改进翻译。
+到目前为止只在一部手机上使用：Redmi Note 12，Android 15（HyperOS 2）。在这部手机上，phone-pilot 的所有进程被同时中断后，以及手机关机再开机后，Claude 都自动恢复了。手机屏幕朝下放着时，它也在这部手机上解开了 PIN 码锁屏、密码锁屏和图案锁屏。以下情况只在模拟的手机上测试过：其他型号的手机、root，以及手机关闭 Termux 本身。非常欢迎其他手机的使用反馈，一切正常时也一样。也欢迎改进翻译。
 
 ## 遇到问题时
 
