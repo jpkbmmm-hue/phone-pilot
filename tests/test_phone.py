@@ -122,7 +122,7 @@ class Tasks(Case):
         out = self.ok("start", "לשלוח הודעה")
         self.assertIn("for 20 minutes", out)
         calls = self.calls()
-        self.assertIn("input keyevent 224", calls)
+        self.assertNotIn("input keyevent", calls)       # the screen is on already
         self.assertIn("notification post", calls)
         self.assertIn("לשלוח הודעה", calls)
         self.assertEqual(self.android.setting("system.screen_off_timeout"), "600000")
@@ -172,6 +172,7 @@ class Tasks(Case):
     def test_the_screen_goes_off_again(self):
         self.android.sleep(1000, awake=False)
         self.ok("start", "x")
+        self.assertEqual(self.calls().count("input keyevent"), 1)       # only the wake-up key
         self.ok("start", "y")                       # in the middle of the task, so the screen is on by now
         self.calls()
         self.ok("done", "z")
@@ -179,6 +180,53 @@ class Tasks(Case):
         self.assertIn("input keyevent 223", calls)
         self.assertNotIn("com.anthropic.claude", calls)
         self.assertIn("mWakefulness=Asleep", self.android.read("power"))
+
+    def test_a_phone_that_lies_on_its_face(self):
+        """Xiaomi turns its screen off again half a second after the usual key. That is not the user's stop."""
+        for code in (False, True):
+            with self.subTest(code=code):
+                if code:
+                    self.android.lock()
+                else:
+                    self.android.front("com.example", locked=True, code=False)
+                    self.android.sleep(1000, awake=False)
+                self.android.write("covered", "")
+                self.calls()
+                self.ok("start", *["--unlock=2580"] * code, "x")
+                self.assertRegex(self.calls(), "(?s)keyevent 224.*keyevent 82.*keyevent 24\n.*wm dismiss-keyguard")
+                self.ok("tap", "10", "10")
+                self.ok("done", "y")
+                self.assertIn("mWakefulness=Asleep", self.android.read("power"))
+                self.assertNotIn("STOPPED", self.state("log.txt"))
+        self.android.write("covered", "always")
+        self.fails("SCREEN STAYS OFF", "start", "x")
+        self.fails("NOT STARTED", "look")
+
+    def test_a_phone_that_does_not_say_whether_its_screen_is_on(self):
+        self.android.write("power", "  mSomethingNew=1\n")
+        self.ok("start", "x")
+        self.ok("tap", "10", "10")
+        self.ok("done", "y")
+        self.assertNotIn("keyevent 223", self.calls())
+
+    def test_another_command_while_it_starts(self):
+        """Claude runs several commands at once. One that comes while "phone start" wakes the phone must not take the dark screen for a stop."""
+        self.android.choose(**FULL)
+        self.android.sleep(1000, awake=False)
+        self.phone._take_screen("x")            # what "phone start" does first
+        self.ok("shell", "echo hi")
+        self.assertNotIn("STOPPED", self.state("log.txt"))
+        self.ok("start", "x")
+
+    def test_side_button_while_it_starts(self):
+        for when in ("wake", "dismiss"):
+            with self.subTest(when):
+                self.android.front("com.example", locked=True, code=False)
+                self.android.sleep(1000, awake=False)
+                self.android.write("side-button", when)
+                self.fails("STOPPED", "start", "x")
+                self.assertIn("mWakefulness=Asleep", self.android.read("power"))
+                self.fails("NOT STARTED", "look")
 
     def test_side_button_stops(self):
         self.ok("start", "x")
@@ -563,7 +611,10 @@ class Apps(Case):
         for words in ("svc wifi enable", "svc data disable", "cmd location set-location-enabled true", "cmd uimode night no",
                       "settings put system accelerometer_rotation 0", "cmd connectivity airplane-mode enable"):
             self.assertIn(words, calls)
-        self.fails("would cut you off", "set", "wifi", "off")
+        self.assertIn("phone set wifi off --anyway", self.fails("would cut you off", "set", "wifi", "off"))
+        self.assertNotIn("svc wifi disable", self.calls())
+        self.ok("set", "wifi", "off", "--anyway")                   # the user knows it, and wants it all the same
+        self.assertIn("svc wifi disable", self.calls())
         self.ok("set", "volume", "50%")
         self.assertIn("cmd media_session volume --stream 3 --set 8", self.calls())
         self.ok("set", "brightness", "70")
@@ -673,6 +724,293 @@ class Full(Case):
         self.assertIn("front app: com.leumi.leumiwallet", self.ok("look"))
         self.ok("open", "PayPal")
         self.ok("shell", "echo com.paypal.android")
+
+
+class Lock(Case):
+    """A lock that has a code, and Claude may open it."""
+    answers = dict(FULL, UNLOCK="ask")
+
+    def setUp(self):
+        super().setUp()
+        self.android.lock("2580")
+        self.phone._code("2580")
+
+    def typed(self):
+        return [line[11:] for line in self.calls().splitlines() if line.startswith("input text ")]
+
+    def test_only_after_a_yes(self):
+        out = self.fails("PHONE LOCKED", "start", "x")
+        self.assertIn('Ask the user in this chat, and only after a yes run: phone start --unlock "<task>"', out)
+        self.assertIn("phone allow unlock", out)
+        self.assertNotRegex(self.calls(), "dismiss|input text|locksettings")
+        self.assertIn("Started", self.ok("start", "--unlock", "לשלוח הודעה"))
+        self.assertFalse(self.android.locked())
+        self.assertEqual(self.typed(), ["2580"])
+        self.assertIn("front app: com.example", self.ok("look"))
+        self.ok("done", "נשלח")
+        self.assertTrue(self.android.locked())                      # the phone is left the way it was
+        self.assertNotIn("com.anthropic.claude", self.calls())
+        self.fails("PHONE LOCKED", "start", "y")                    # that yes was for one task
+        self.assertRegex(self.state("log.txt"), "UNLOCKED the phone, as the user allowed\n.*START לשלוח הודעה\n")
+        self.assertNotIn("2580", self.state("log.txt") + self.state("task"))
+        self.assertNotIn("2580", self.state("code"))                # nobody reads it there by accident
+        self.assertFalse((self.android.fake / "wrong").exists())
+
+    def test_locked_again_when_the_screen_was_on(self):
+        self.android.sleep(1000)
+        self.ok("start", "--unlock", "x")
+        self.ok("done", "y")
+        self.assertTrue(self.android.locked())
+
+    def test_nothing_is_saved(self):
+        self.phone._forget_code()
+        for words in (["start", "x"], ["start", "--unlock", "x"]):
+            said = self.fails("PHONE LOCKED", *words)
+            self.assertIn("phone-pilot unlock", said)
+            self.assertIn("--unlock=<the code>", said)
+        self.assertNotRegex(self.calls(), "dismiss|input text|locksettings")
+
+    def test_a_code_from_the_chat(self):
+        self.phone._forget_code()
+        self.assertIn("this code", self.fails("PHONE LOCKED", "start", "--unlock=1111", "x"))
+        self.ok("start", "--unlock=2580", "x")
+        self.assertEqual(self.state("code"), "")                    # it was for this one time
+        self.ok("done", "y")
+        self.fails("WRONG CODE", "allow", "code=1111")
+        self.assertEqual(self.state("code"), "")
+        self.android.choose(**dict(FULL, UNLOCK="no"))
+        self.assertIn("after a yes, with the saved code", self.ok("allow", "code=2580"))
+        self.assertEqual(self.phone.setting("UNLOCK"), "ask")       # or the launcher would delete the code at its next start
+        self.ok("start", "--unlock", "x")
+        self.assertNotRegex(self.state("log.txt"), "2580|1111")
+
+    def test_always(self):
+        self.assertIn("opening the lock: after a yes", self.ok("allow"))
+        self.assertIn("opening the lock: always", self.ok("allow", "unlock"))
+        self.assertIn("מעכשיו Claude פותח את הנעילה", self.calls())  # the phone shows it too
+        self.assertIn("UNLOCK=always", self.state("settings"))
+        self.assertIn("CONTROL=full\nBANKS=blocked\n", self.state("settings"))
+        for _ in range(2):
+            self.ok("start", "x")
+            self.assertFalse(self.android.locked())
+            self.ok("done", "y")
+        self.assertIn("after a yes", self.ok("forbid", "unlock"))
+        self.fails("PHONE LOCKED", "start", "x")
+        self.ok("start", "--unlock", "x")
+        self.ok("done", "y")
+        self.assertIn("no code is saved", self.ok("forbid", "code"))
+        self.assertEqual(self.state("code"), "")
+        self.fails("NO CODE is saved", "allow", "unlock")
+        self.assertEqual(self.phone.setting("UNLOCK"), "no")
+
+    def test_a_wrong_code_is_tried_only_once(self):
+        """Too many of them block the phone for a while, and some phones delete everything."""
+        self.android.choose(**dict(FULL, UNLOCK="always"))
+        self.phone._code("1111")
+        self.assertIn("is deleted now", self.fails("PHONE LOCKED", "start", "x"))
+        for _ in range(3):
+            self.assertIn("phone-pilot unlock", self.fails("PHONE LOCKED", "start", "x"))
+        self.assertEqual(self.android.read("wrong"), "x\n")
+        self.assertEqual(self.typed(), [])
+
+    def test_after_too_many_wrong_codes(self):
+        self.android.write("throttled", "")
+        self.fails("Too many wrong codes", "start", "--unlock", "x")
+        self.assertEqual(self.typed(), [])
+        self.assertEqual(self.phone._code(), "2580")                # it may well be right
+
+    def test_a_phone_that_does_not_say_whether_it_is_right(self):
+        self.android.write("says-nothing", "")
+        self.ok("start", "--unlock", "x")
+        self.ok("done", "y")
+        self.phone._code("1111")
+        self.assertIn("is deleted now", self.fails("PHONE LOCKED", "start", "--unlock", "x"))
+        self.assertEqual(self.android.read("wrong"), "x\n")
+        self.assertEqual(self.typed(), ["2580", "1111"])
+
+    def test_a_phone_that_confirms_by_itself(self):
+        self.android.write("confirms-itself", "")
+        self.ok("start", "--unlock", "x")
+        self.assertNotIn("input keyevent 66", self.calls())         # it would land in the app that is behind the lock
+
+    def test_the_second_try(self):
+        """When the first letter came before the lock listened. And some phones only ask for the code after a swipe."""
+        self.android.write("loses-text", "")
+        self.ok("start", "--unlock", "x")
+        self.ok("done", "y")
+        self.assertEqual(self.android.read("wrong"), "x\n")
+        self.android.write("opens-with", "swipe")
+        self.ok("start", "--unlock", "x")
+        self.ok("done", "y")
+        self.android.write("opens-with", "nothing")
+        self.assertIn("The code is right", self.fails("PHONE LOCKED", "start", "--unlock", "x"))
+        self.assertEqual(self.phone._code(), "2580")
+
+    def test_password(self):
+        for code in ("Pass word%s 1", "%%ss%", "it's; $(rm -rf x) \"`&|<>#*?~"):
+            with self.subTest(code):
+                self.android.lock(code, "PASSWORD")
+                self.phone._code(code)
+                self.ok("start", "--unlock", "x")
+                self.assertFalse(self.android.locked())
+                self.ok("done", "y")
+        self.assertFalse((self.android.fake / "wrong").exists())
+
+    def test_pattern(self):
+        self.android.ui(node("", (100, 900, 980, 1780), "View", name="lockPatternView"), package="com.android.systemui")
+        for code in ("2589", "1236987", "7415963", "1672"):
+            with self.subTest(code):
+                self.android.lock(code, "PATTERN")
+                self.phone._code(code)
+                self.ok("start", "--unlock", "x")
+                self.assertFalse(self.android.locked())
+                self.assertEqual(self.typed(), [])
+                self.ok("done", "y")
+        self.assertFalse((self.android.fake / "wrong").exists())
+        self.phone._code("a word")
+        self.assertIn("is deleted now", self.fails("PHONE LOCKED", "start", "--unlock", "x"))
+
+    def test_when_something_else_would_get_the_code(self):
+        self.android.write("window", self.android.read("window").replace("NotificationShade", "com.whatsapp/com.whatsapp.voipcalling.VoipActivityV2"))
+        self.assertIn("com.whatsapp", self.fails("Another app shows on top", "start", "--unlock", "x"))
+        self.android.lock("2580")
+        self.android.prop("gsm.sim.state", "PIN_REQUIRED,LOADED")
+        self.fails("The SIM card asks for its own PIN", "start", "--unlock", "x")
+        self.android.prop("gsm.sim.state", "LOADED")
+        self.assertEqual(self.typed(), [])
+        self.ok("start", "--unlock", "x")
+
+    def test_a_place_that_the_phone_trusts(self):
+        self.android.write("trusted", "")
+        self.ok("start", "--unlock", "x")
+        self.assertEqual(self.typed(), [])
+
+    def test_the_side_button_still_stops(self):
+        self.ok("allow", "unlock")
+        self.ok("start", "x")
+        self.android.front("com.example", locked=True)
+        self.android.sleep(2000, awake=False)
+        self.fails("STOPPED", "tap", "1", "1")
+        self.fails("STOPPED", "start", "x")
+        self.assertTrue(self.android.locked())
+        self.ok("start", "--again", "x")
+        self.assertFalse(self.android.locked())
+
+    def test_the_side_button_while_the_code_is_typed(self):
+        self.android.write("side-button", "text")
+        self.assertNotIn("works now too", self.fails("STOPPED", "start", "--unlock", "x"))
+        self.assertIn("mWakefulness=Asleep", self.android.read("power"))        # and the screen stays off
+        self.assertEqual(self.typed(), ["2580"])
+        self.fails("STOPPED", "start", "--unlock", "x")
+        self.fails("STOPPED", "shell", "echo hi")
+        self.ok("start", "--again", "--unlock", "x")
+
+    def test_the_user_opens_the_lock_at_the_same_moment(self):
+        """Then the code must not land in the app that is open now."""
+        self.android.front("com.whatsapp")
+        self.phone.read(self.phone._typing("2580"))
+        self.assertNotIn("input", self.calls())
+
+    def test_the_next_conversation_locks_it(self):
+        self.talk("A")
+        self.ok("start", "--unlock", "x")
+        quiet = time.time() - self.phone.QUIET - 1
+        os.utime(self.android.state / "task", (quiet, quiet))
+        self.talk("B")
+        self.ok("start", "y")
+        self.assertFalse(self.android.locked())
+        self.ok("done", "z")
+        self.assertTrue(self.android.locked())
+
+    def test_with_approvals_in_the_app(self):
+        self.android.choose(**dict(ASK, UNLOCK="ask"))
+        self.assertIn('gets an approval request for this: phone start --unlock "<task>"', self.fails("PHONE LOCKED", "start", "x"))
+        self.ok("start", "--unlock", "x")
+        self.ok("done", "y")
+
+    def test_for_the_launcher(self):
+        def code(words, text=None):
+            with mock.patch.object(sys, "stdin", io.StringIO(text or "")):
+                return self.ok("_code", *words)
+        self.assertEqual(code([]), "saved\n")
+        self.phone._forget_code()
+        self.assertEqual(code([]), "missing\n")
+        self.assertEqual(code(["save"], "1111"), "no\n")
+        self.assertEqual(self.phone._code(), "")
+        self.assertEqual(code(["save"], "2580"), "yes\n")
+        self.assertEqual(self.phone._code(), "2580")
+        self.assertIn("unlock yes", self.ok("_check"))
+        self.android.write("throttled", "")
+        self.assertEqual(code(["save"], "3333"), "wait\n")
+        self.assertIn("unlock no", self.ok("_check"))
+        self.assertEqual(self.phone._code(), "2580")
+        (self.android.fake / "throttled").unlink()
+        self.android.write("lock-code", "4444")                     # the user changed the code
+        self.assertIn("unlock no", self.ok("_check"))
+        self.assertNotIn("unlock", self.ok("_check"))
+        (self.android.fake / "lock-code").unlink()
+        (self.android.fake / "lock-kind").unlink()
+        self.assertEqual(code([]), "none\n")
+        self.android.wireless = False
+        self.android.devices.clear()
+        self.assertEqual(code([]), "missing\n")
+        self.assertEqual(code(["save"], "4444"), "unknown\n")
+        self.assertEqual(self.phone._code(), "4444")
+        self.phone._state("code", "something broken")
+        self.assertEqual(self.phone._code(), "")
+
+
+class Allowed(Case):
+    """Blocked apps, and the user opens some of them."""
+    answers = FULL
+
+    def test_for_one_task(self):
+        self.ok("start", "x")
+        out = self.fails("BLOCKED APP: com.paypal.android.p2pmobile", "open", "PayPal")
+        self.assertIn('only after a yes run: phone start --with com.paypal.android.p2pmobile "<task>"', out)
+        self.assertIn("phone allow com.paypal.android.p2pmobile", out)
+        self.ok("start", "--with", "PayPal", "לבדוק יתרה")
+        self.assertIn("START לבדוק יתרה\n", self.state("log.txt"))
+        self.ok("open", "PayPal")
+        self.android.front("com.paypal.android.p2pmobile")
+        self.ok("tap", "1", "1")
+        self.ok("shell", "am start -n com.paypal.android.p2pmobile/.Main")
+        self.fails("BLOCKED APP", "shell", "am start -n com.leumi.leumiwallet/.Main")        # only the one that the user named
+        self.ok("done", "y")
+        self.fails("BLOCKED APP", "shell", "am start -n com.paypal.android.p2pmobile/.Main")
+        self.ok("start", "x")
+        self.fails("BLOCKED APP", "look")
+        self.ok("start", "--with=com.leumi.leumiwallet", "--with=com.paypal.android.p2pmobile", "x")
+        self.ok("look")
+        self.fails("no app named", "start", "--with", "אין כזו", "x")
+        self.fails("say what you will do", "start", "--with", "PayPal")
+
+    def test_always(self):
+        self.assertIn("closed, one opens after a yes\n", self.ok("allow"))
+        self.assertIn("always open: com.paypal.android.p2pmobile\n", self.ok("allow", "PayPal"))
+        self.assertIn("מעכשיו מותר ל-Claude להשתמש באפליקציה: PayPal", self.calls())
+        self.ok("allow", "com.leumi.leumiwallet")
+        self.ok("allow", "PayPal")
+        self.assertIn("APPS=com.paypal.android.p2pmobile,com.leumi.leumiwallet\n", self.state("settings"))
+        self.ok("start", "x")
+        self.ok("open", "PayPal")
+        self.fails("BLOCKED APP", "open", "com.eg.android.AlipayGphone")
+        self.assertNotIn("always open: com.paypal", self.ok("forbid", "PayPal"))
+        self.fails("BLOCKED APP", "open", "PayPal")
+        self.assertRegex(self.state("log.txt"), "(?s)ALLOWED always: com.paypal.*FORBIDDEN from now on: com.paypal")
+        self.assertIn("all open", self.ok("allow", "banks"))
+        self.ok("open", "PayPal")
+        self.fails("All of these apps are open", "forbid", "PayPal")
+        self.assertIn("closed", self.ok("forbid", "banks"))
+        self.fails("BLOCKED APP", "open", "com.leumi.leumiwallet")
+        self.fails("use: phone forbid", "forbid")
+
+    def test_with_approvals_in_the_app(self):
+        self.android.choose(**ASK)
+        self.ok("start", "x")
+        self.assertIn("gets an approval request for this: phone start --with", self.fails("BLOCKED APP", "open", "PayPal"))
+        self.ok("start", "--with", "PayPal", "x")
+        self.ok("open", "PayPal")
 
 
 class Bridge(Case):
@@ -997,6 +1335,7 @@ class Setup(Case):
         self.assertEqual(rules["allow"], ["Bash(phone *)"])
         self.assertIn("Bash(phone start *)", rules["ask"])
         self.assertIn("Bash(phone root *)", rules["ask"])
+        self.assertIn("Bash(phone allow *)", rules["ask"])
         mine = json.loads(path.read_text())
         mine["permissions"]["allow"].append("Bash(git *)")
         mine["model"] = "x"

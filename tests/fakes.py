@@ -10,11 +10,11 @@ SCRIPT = TESTS.parent / "phone-pilot.sh"
 for script in TESTS.glob("*.sh"):
     if not os.access(script, os.X_OK):      # files that were uploaded on GitHub's website come without this
         script.chmod(0o755)
-COMMANDS = "getprop dumpsys wm settings input uiautomator screencap am svc pm content device_config app_process cmd sleep pidof id".split()
+COMMANDS = "getprop dumpsys wm settings input uiautomator screencap am svc pm content device_config app_process cmd sleep pidof id locksettings".split()
 
 WINDOW = """  Display: mDisplayId=0 (organized)
     init=1080x2400 440dpi mMinSizeOfResizeableTaskDp=220 cur=1080x2400 app=1080x2400 rng=1080x1008-2400x2328
-    mCurrentFocus=Window{4a1b2c3 u0 %s/%s.Main}
+    mCurrentFocus=Window{4a1b2c3 u0 %s}
     mFocusedApp=ActivityRecord{8d7e6f5 u0 %s/.Main t120}
     mShowingLockscreen=%s
 """
@@ -123,9 +123,21 @@ class Phone:
         """Which app is in front? With locked: the lock shows on top of it, and has a code or not."""
         self.app = app
         yes = str(locked).lower()
-        self.write("window", WINDOW % (app, app, app, yes))
+        self.write("window", WINDOW % ("NotificationShade" if locked else app + "/.Main", app, yes))
         self.write("activity", ACTIVITY % (app, yes))
         self.write("policy", POLICY % (yes, yes, str(code).lower()))
+
+    def lock(self, code="2580", kind="PIN", app="com.example"):
+        """The phone is locked with this code, and its screen is off. A pattern is written in digits, with 1 at the top left."""
+        self.write("lock-code", code)
+        self.write("lock-kind", kind)
+        self.front(app, locked=True)
+        self.sleep(1000, awake=False)
+        for name in ("asks-for-code", "entered"):
+            (self.fake / name).unlink(missing_ok=True)
+
+    def locked(self):
+        return "mShowingLockscreen=true" in self.read("window")
 
     def sleep(self, when, awake=True, reason="power_button"):
         """When the screen last went off, why, and whether it is on now."""

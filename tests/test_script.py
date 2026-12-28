@@ -41,6 +41,8 @@ class Terminal:
                 self.text += self.letters.decode(os.read(self.fd, 65536))
             except OSError:         # the program ended
                 self.code = self.program.wait()
+        elif self.program.poll() is not None:       # it ended, and one that proot stopped for good still has the window (see nothing_left)
+            self.code = self.program.returncode
 
     def expect(self, *words, seconds=60):
         """Wait until one of these shows. Hebrew is written backwards on this screen."""
@@ -62,6 +64,16 @@ class Terminal:
         os.write(self.fd, text.encode() + b"\n")
         return self
 
+    def secret(self, text=""):
+        """An answer that must not show. A person cannot type before the script has turned the echo off, but a test can."""
+        self.expect("> ")
+        for _ in range(250):
+            if not termios.tcgetattr(self.fd)[3] & termios.ECHO:
+                break
+            time.sleep(0.02)
+        os.write(self.fd, text.encode() + b"\n")
+        return self
+
     def press(self, key):
         os.write(self.fd, key)
 
@@ -80,6 +92,14 @@ class Terminal:
 
     def shows(self, words):
         return visual(words) in self.text
+
+
+def state(pid):
+    """What a program is doing, as one letter: "S" sleeps, "R" runs, "t" is stopped by the program that watches it."""
+    try:
+        return Path("/proc/%d/stat" % pid).read_text().rsplit(")", 1)[1].split()[0]
+    except OSError:
+        return ""
 
 
 class Case(unittest.TestCase):
@@ -119,7 +139,8 @@ class Case(unittest.TestCase):
         return found
 
     def nothing_left(self):
-        """Every program that the script started must be gone by now."""
+        """Every program that the script started must be gone by now. On a phone the tests run in proot, and that sometimes never lets
+        a program go on when the one that started it was killed. Such a program does not count: "t" means that proot has stopped it."""
         failed = any(w.code is None for w in self.windows)
         left = []
         for _ in range(1 if failed else 30):
@@ -127,10 +148,12 @@ class Case(unittest.TestCase):
             if not left:
                 return
             time.sleep(0.2)
+        looks = [{pid for pid, _ in left if state(pid) == "t" and not time.sleep(0.02)} for _ in range(5)]      # working ones are "t" for a moment
         for pid, _ in left:
             with contextlib.suppress(OSError):
                 os.kill(pid, signal.SIGKILL)
-        if not failed:
+        left = [(pid, line) for pid, line in left if pid not in set.intersection(*looks)]
+        if left and not failed:
             self.fail("still running: %s" % [(pid, line[:200]) for pid, line in left])
 
     def ports(self):
@@ -210,6 +233,7 @@ class First(Case):
             (a.state / name).unlink()
         t = self.run_script()
         t.expect("כמה שליטה").answer()
+        t.expect("נעול עם קוד").answer()
         t.expect("מתי הטלפון").answer()
         t.expect("אחרי שהטלפון נדלק").answer().expect("Termux:API")
         t.expect("על איזה לינוקס").answer()
@@ -222,7 +246,7 @@ class First(Case):
         t.expect("שלב 4 מתוך 5").answer().expect("החשבון מחובר")
         t.expect("שלב 5 מתוך 5").expect("REMOTE CONTROL READY C.UTF-8")
         self.assertIn("phone _open_url https://claude.ai/login?x=1\n", a.read("phone-calls"))        # the pretend phone, not the one that runs the tests
-        self.assertEqual(self.answers(), dict(CONTROL="ask", BANKS="blocked", LINK="wifi", BOOT="no", LINUX="debian", MOVE_FROM=""))
+        self.assertEqual(self.answers(), dict(CONTROL="ask", BANKS="blocked", APPS="", UNLOCK="no", LINK="wifi", BOOT="no", LINUX="debian", MOVE_FROM=""))
         calls = a.calls()
         for words in ("pkg update -y", "full-upgrade",
                       "install %s x11-repo" % " ".join(missing).replace("python-pillow", "python python-pillow"),
@@ -239,6 +263,8 @@ class First(Case):
         self.assertNotIn("full control", text)
         self.assertNotIn("Root", text)
         self.assertNotIn("--again", text)
+        self.assertNotIn("automatic check", text)
+        self.assertIn("## The user decides\n", text)
         self.assertIn("Bash(phone start *)", self.file("phone-pilot", "root/.claude/settings.json"))
         self.assertTrue(os.access(self.bin / "phone-pilot", os.X_OK))
         self.assertFalse((self.home / ".termux/boot/phone-pilot").exists())
@@ -310,6 +336,7 @@ class Choices(Case):
         t.expect("כמה שליטה").answer("7").expect("מספר בין 1").answer("2")
         t.expect("חשוב לדעת").answer("y")
         t.expect("בנק, תשלומים").answer("1")
+        t.expect("נעול עם קוד").answer("3")
         t.expect("מתי הטלפון").answer("2").expect("מחשב זר")
         t.expect("אחרי שהטלפון נדלק").answer("2")
         t.expect("על איזה לינוקס").answer("2").expect("התשובות נשמרו")
@@ -317,7 +344,7 @@ class Choices(Case):
         t.expect("מעביר לכאן את החשבון").expect("למחוק אותו").answer()
         t.expect("החשבון כבר מחובר").expect("REMOTE CONTROL READY")
         self.assertFalse(t.shows("Termux:Boot עוד לא") or t.shows("Termux:API"))     # both are there
-        self.assertEqual(self.answers(), dict(CONTROL="full", BANKS="blocked", LINK="always", BOOT="yes", LINUX="ubuntu", MOVE_FROM=""))
+        self.assertEqual(self.answers(), dict(CONTROL="full", BANKS="blocked", APPS="", UNLOCK="always", LINK="always", BOOT="yes", LINUX="ubuntu", MOVE_FROM=""))
         calls = a.calls()
         self.assertIn("proot-distro install --name phone-pilot-ubuntu ubuntu:24.04", calls)
         self.assertIn("--permission-mode auto", calls)
@@ -327,7 +354,10 @@ class Choices(Case):
         text = self.file("phone-pilot-ubuntu", "root/phone/CLAUDE.md")
         self.assertIn("The user chose full control", text)
         self.assertIn("What still needs a clear yes", text)
-        self.assertIn("Enter a PIN, password", text)
+        self.assertIn("## The user decides\n", text)
+        self.assertIn("automatic check", text)
+        self.assertIn("\n@approvals.md\n", text)
+        self.assertEqual(self.file("phone-pilot-ubuntu", "root/phone/approvals.md"), "Nothing yet.\n")
         self.assertEqual(json.loads(self.file("phone-pilot-ubuntu", "root/.claude/settings.json"))["permissions"]["ask"], [])
         boot = self.home / ".termux/boot/phone-pilot"
         self.assertIn("phone-pilot boot", boot.read_text())
@@ -370,7 +400,7 @@ class Choices(Case):
     def test_changed_my_mind_about_full_control(self):
         self.installed(settings=False)
         t = self.run_script()
-        t.expect("כמה שליטה").answer("2").expect("חשוב לדעת").answer("n").expect("נשארים עם אישור")
+        t.expect("כמה שליטה").answer("2").expect("חשוב לדעת").answer("n").expect("נשארים עם אישור").expect("נעול עם קוד").answer()
         t.expect("מתי הטלפון").answer().expect("אחרי שהטלפון נדלק").answer("2").expect("עוד לא מותקנת")
         t.expect("על איזה לינוקס").answer("7").expect("almalinux:10").answer("; rm -rf /").expect("לא נראה כמו").answer("almalinux:10")
         t.expect("למחוק אותו").answer("y").expect("REMOTE CONTROL READY")
@@ -384,7 +414,7 @@ class Choices(Case):
         self.installed(settings=False)
         self.android.prop("ro.adb.secure", "0")
         t = self.run_script()
-        t.expect("כמה שליטה").answer().expect("מתי הטלפון").answer("2").expect("מסוכן להשאיר בו פורט פתוח")
+        t.expect("כמה שליטה").answer().expect("נעול עם קוד").answer().expect("מתי הטלפון").answer("2").expect("מסוכן להשאיר בו פורט פתוח")
         t.expect("אחרי שהטלפון נדלק").answer().expect("על איזה לינוקס").answer().expect("REMOTE CONTROL READY")
         self.assertEqual(self.answers()["LINK"], "wifi")
         self.assertIsNone(self.android.fixed)
@@ -405,12 +435,12 @@ class Root(Case):
         a.write("no-root", "")
         t = self.run_script()
         t.expect("בטלפון הזה יש רוט").answer().expect("כמה שליטה").answer("2").answer("y").expect("בנק, תשלומים").answer("2")
-        t.expect("אחרי שהטלפון נדלק").answer().expect("על איזה לינוקס").answer()
+        t.expect("נעול עם קוד").answer().expect("אחרי שהטלפון נדלק").answer().expect("על איזה לינוקס").answer()
         t.expect("אין הרשאת רוט").expect("Superuser")
         (a.fake / "no-root").unlink()
         t.answer().expect("יש הרשאת רוט").expect("REMOTE CONTROL READY")
         self.assertFalse(t.shows("מתי הטלפון"))
-        self.assertEqual(self.answers(), dict(CONTROL="full", BANKS="open", LINK="root", BOOT="no", LINUX="debian", MOVE_FROM=""))
+        self.assertEqual(self.answers(), dict(CONTROL="full", BANKS="open", APPS="", UNLOCK="no", LINK="root", BOOT="no", LINUX="debian", MOVE_FROM=""))
         self.assertIn('`phone root "command"`', self.file("phone-pilot", "root/phone/CLAUDE.md"))
         inside = Terminal(self.env, str(self.bin / "proot-distro"), "login", "phone-pilot", "--", "phone", "root", "echo I am $(id -u)")
         inside.expect("I am 0").end()
@@ -427,10 +457,103 @@ class Root(Case):
         self.android.write("no-root", "")
         t = self.run_script()
         t.expect("בטלפון הזה יש רוט").answer()
-        for words in ("כמה שליטה", "אחרי שהטלפון נדלק", "על איזה לינוקס"):
+        for words in ("כמה שליטה", "נעול עם קוד", "אחרי שהטלפון נדלק", "על איזה לינוקס"):
             t.expect(words).answer()
         t.expect("אין הרשאת רוט").answer("n").expect("הטלפון כבר מחובר").expect("REMOTE CONTROL READY")
         self.assertEqual(self.answers()["LINK"], "wifi")
+        t.press(b"\x03")
+        t.end()
+
+
+class Unlock(Case):
+    """The user lets Claude open a lock that has a code."""
+
+    def setUp(self):
+        super().setUp()
+        self.android.lock("2580")
+        self.root = self.installed()
+
+    def code(self):
+        """The code that phone.py has, as Claude would use it."""
+        return subprocess.run([sys.executable, "-c", "import phone; print(phone._code())"], cwd=self.android.state, env=dict(self.env, PILOT_STATE=str(self.android.state)),
+                              capture_output=True, text=True).stdout.strip()
+
+    def test_the_command(self):
+        self.assertEqual(self.run_script("unlock").expect("עוד לא הותקן כלום").end(), 1)
+        self.android.state.joinpath("phone.py").write_text("print('unknown command')\n")       # after an update that was not started yet
+        self.assertEqual(self.run_script("unlock").expect("קודם מפעילים את הגרסה החדשה").end(), 1)
+        self.assertNotIn("UNLOCK", self.answers())
+        t = self.run_script()
+        t.expect("REMOTE CONTROL READY")
+        self.assertFalse(t.shows("הקוד של הנעילה"))                  # nobody asked for that
+        s = self.run_script("unlock")
+        s.expect("נעול עם קוד").answer("2").expect("הקוד של הנעילה").secret("1234").expect("זה לא הקוד של הנעילה")
+        s.secret("2580").expect("הקוד נכון").expect("פעם אחת ביד").expect("אחרי שהוא מבקש אישור").end()
+        self.assertNotRegex(s.text, "2580|1234")                    # what is typed does not show
+        self.assertEqual((self.answers()["UNLOCK"], self.code()), ("ask", "2580"))
+        # Claude is running all the time, and can use it right away
+        inside = Terminal(self.env, str(self.bin / "proot-distro"), "login", "phone-pilot", "--", "phone", "start", "--unlock", "x")
+        inside.expect("Started").end()
+        self.assertFalse(self.android.locked())
+        s = self.run_script("unlock")
+        s.expect("נעול עם קוד").answer("3").expect("Enter לבד משאיר").secret().expect("פותח את הנעילה בלי לבקש אישור").end()
+        self.assertEqual((self.answers()["UNLOCK"], self.code()), ("always", "2580"))
+        self.run_script("unlock").expect("נעול עם קוד").answer("1").expect("לא פותח נעילה עם קוד").end()
+        self.assertEqual((self.answers()["UNLOCK"], self.code()), ("no", ""))
+        t.press(b"\x03")
+        t.end()
+
+    def test_while_claude_does_not_run(self):
+        self.android.choose(CONTROL="ask", BANKS="blocked", LINK="wifi", BOOT="no", LINUX="debian", UNLOCK="always")
+        t = self.run_script()                                       # it was chosen, but the code is not known yet, or not right any more
+        t.expect("הקוד של הנעילה").secret("2580").expect("הקוד נכון").expect("REMOTE CONTROL READY").press(b"\x03")
+        t.end()
+        self.assertEqual(self.code(), "2580")
+        self.android.write("setting/global.adb_wifi_enabled", "1")
+        self.android.attach()
+        t = self.run_script()
+        t.expect("REMOTE CONTROL READY").press(b"\x03")
+        t.end()
+        self.assertFalse(t.shows("הקוד של הנעילה"))
+        s = self.run_script("unlock")                               # the phone is not connected now
+        s.expect("נעול עם קוד").answer().expect("הקוד של הנעילה").secret("3333").expect("בפעם הראשונה").end()
+        self.assertEqual(self.code(), "3333")
+        self.service_is_gone()
+
+    def test_no_code_after_all(self):
+        s = self.run_script()
+        s.expect("REMOTE CONTROL READY").press(b"\x03")
+        s.end()
+        self.android.write("setting/global.adb_wifi_enabled", "1")
+        self.android.attach()
+        s = self.run_script("unlock").expect("נעול עם קוד").answer("3")
+        for _ in range(3):
+            s.secret("1111").expect("זה לא הקוד")
+        s.expect("לא נשמר קוד").expect("לא פותח נעילה עם קוד").end()
+        self.assertEqual((self.answers()["UNLOCK"], self.code()), ("no", ""))
+        self.assertEqual(self.android.read("wrong"), "x\n" * 3)
+        self.android.write("throttled", "")
+        self.run_script("unlock").expect("נעול עם קוד").answer("2").secret("2580").expect("יותר מדי קודים שגויים").end()
+        self.assertEqual(self.code(), "")
+        for name in ("throttled", "lock-code", "lock-kind"):
+            (self.android.fake / name).unlink()
+        self.run_script("unlock").expect("נעול עם קוד").answer("2").expect("אין עכשיו קוד").end()
+
+    def test_new_answers(self):
+        """Answering all the questions again keeps what the user allowed in the chat, and asks for a code that is missing."""
+        self.android.choose(CONTROL="ask", BANKS="blocked", APPS="com.paypal.android.p2pmobile", LINK="wifi", BOOT="no", LINUX="debian")
+        (self.root / "phone").mkdir()
+        (self.root / "phone/approvals.md").write_text("- 2026-12-28: write to Dana without asking\n")
+        t = self.run_script()
+        t.expect("REMOTE CONTROL READY")
+        s = self.run_script("settings")
+        s.expect("כמה שליטה").answer().expect("נעול עם קוד").answer("2")
+        for words in ("מתי הטלפון", "אחרי שהטלפון נדלק", "על איזה לינוקס"):
+            s.expect(words).answer()
+        s.expect("הקוד של הנעילה").secret("2580").expect("הקוד נכון").expect("להפעיל אותו מחדש").answer().end()
+        self.assertEqual(self.answers()["APPS"], "com.paypal.android.p2pmobile")
+        self.assertEqual((self.answers()["UNLOCK"], self.code()), ("ask", "2580"))
+        self.assertEqual(self.file("phone-pilot", "root/phone/approvals.md"), "- 2026-12-28: write to Dana without asking\n")
         t.press(b"\x03")
         t.end()
 
@@ -447,7 +570,7 @@ class Running(Case):
         # New answers, and a restart from here
         t = self.run_script("settings")
         t.expect("כמה שליטה").answer("2").answer("y").expect("בנק, תשלומים").answer()
-        for words in ("מתי הטלפון", "אחרי שהטלפון נדלק", "על איזה לינוקס"):
+        for words in ("נעול עם קוד", "מתי הטלפון", "אחרי שהטלפון נדלק", "על איזה לינוקס"):
             t.expect(words).answer()
         t.expect("להפעיל אותו מחדש").answer("y").expect("עוצר את Claude").expect("REMOTE CONTROL READY")
         self.assertEqual(first.expect("CLAUDE STOPPED").end(), 0)
@@ -840,13 +963,17 @@ class Languages(Case):
             english = english.pop()
             return re.split(r"\$|%s", texts.get(english, english))[0].replace("_", " ").replace('\\"', '"').strip()
 
+        a.lock("2580")
         t = self.run_script(script=script)
         t.expect(say("How much control should")).answer("2").expect(say("Know this before you agree")).answer(yes)
-        t.expect(say("And bank, payment")).answer().expect(say("When should the phone be connected")).answer("2")
+        t.expect(say("And bank, payment")).answer().expect(say("If the phone is locked with a code")).answer("2")
+        t.expect(say("When should the phone be connected")).answer("2")
         t.expect(say("Start Claude automatically")).answer("2").expect(say("The app Termux:Boot is not installed")).expect(say("Recommended, but not needed"))
         t.expect(say("Which Linux should Claude")).answer("9").expect(say("Type a number from 1 to")).answer()
         t.expect(say("Step 1 of 5")).expect(say("Termux is ready")).expect(say("Step 2 of 5: your approval")).expect(say("First open the developer options")).answer()
         t.expect(say("1. Put Termux and the page")).answer("123456").expect(say("The phone is connected.")).expect(say("From now on the connection also stays"))
+        t.expect(say("The code of the lock")).expect(say("Claude opens the lock with the code")).secret("1111").expect(say("This is not the code"))
+        t.secret("2580").expect(say("The code is right")).expect(say("After the phone was turned off"))
         t.expect(say("Claude Code is installed")).answer().expect(say("The account is connected.")).expect(say("Step 5 of 5")).expect("REMOTE CONTROL READY")
         Terminal(self.env, str(self.bin / "proot-distro"), "login", "phone-pilot", "--", "phone", "done").end()
         self.assertIn("notification post -S bigtext -t Claude phone-pilot " + say("Done"), a.calls())

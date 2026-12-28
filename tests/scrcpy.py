@@ -1,5 +1,5 @@
 """A pretend scrcpy server: speaks its control protocol, and writes down what it was asked."""
-import os, socket, struct, sys
+import os, re, socket, struct, subprocess, sys
 
 fake = os.environ["FAKE"]
 opts = dict(a.split("=", 1) for a in sys.argv[2:])
@@ -40,6 +40,24 @@ def need(n):
     return data
 
 
+def drawn(path):
+    """A finger drew this on the lock. As on a real phone, every dot counts that it came close to, and lifting it confirms the pattern."""
+    box = re.search(r'lockPatternView.*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', open(fake + "/ui.xml", encoding="utf-8").read())
+    if not box or not os.path.exists(fake + "/asks-for-code"):
+        return
+    left, top, right, bottom = map(int, box.groups())
+    dots = []
+    for x, y in path:
+        column, row = (x - left) * 3 / (right - left), (y - top) * 3 / (bottom - top)
+        dot = str(int(row) * 3 + int(column) + 1)
+        if 0 <= column < 3 and 0 <= row < 3 and max(abs(column % 1 - 0.5), abs(row % 1 - 0.5)) < 0.3 and dot not in dots:
+            dots.append(dot)
+    with open(fake + "/entered", "w") as f:
+        f.write("".join(dots))
+    subprocess.Popen(["input", "keyevent", "66"], start_new_session=True)       # goes on when this program is ended
+
+
+path = []
 while True:
     kind = need(1)[0]
     if kind == 9:
@@ -57,6 +75,10 @@ while True:
     elif kind == 2:
         action, finger, x, y, w, h, pressure, button, buttons = struct.unpack(">BqiiHHHII", need(31))
         say("touch %d finger=%d %d,%d of %dx%d pressure=%d" % (action, finger, x, y, w, h, pressure))
+        path.append((x, y))
+        if action == 1:
+            drawn(path)
+            path = []
     else:
         say("scrcpy got an unknown message %d" % kind)
         sys.exit(1)
