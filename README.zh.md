@@ -37,7 +37,8 @@ curl -fsSLO https://raw.githubusercontent.com/jpkbmmm-hue/phone-pilot/main/phone
 |---|---|
 | **Root**（仅在有 root 时） | 通过 root 获得完整权限，不需要 Wi-Fi 和调试；或者像普通手机一样连接 |
 | **控制权** | 每个任务都要批准（推荐）；或者始终完全控制，不再询问 |
-| **银行和支付**（完全控制时） | 屏蔽（推荐）；或者开放 |
+| **银行和支付**（完全控制时） | 屏蔽，直到你在聊天里允许其中某个应用（推荐）；或者开放 |
+| **有密码的锁屏** | 由你自己解锁（最安全）；Claude 每次先询问再解锁；或者始终直接解锁 |
 | **连接** | 仅在 Wi-Fi 下（最安全）；或者始终连接，使用移动数据时也一样 |
 | **自动启动** | 手动启动；或者开机后自动启动（需要 [Termux:Boot](https://f-droid.org/packages/com.termux.boot/)） |
 | **Linux** | Debian、Ubuntu、Kali、Fedora、Alpine、openSUSE，或 Docker Hub 上的任何其他镜像 |
@@ -59,9 +60,10 @@ curl -fsSLO https://raw.githubusercontent.com/jpkbmmm-hue/phone-pilot/main/phone
 - **侧边按键可以立即停止。** 在任务进行中关闭屏幕，Claude 就会停下，在你要求之前不会继续。这在任何模式下都有效。
 - **每个任务都要批准**是默认设置。没有你在 Claude 应用里的批准，它不会操作屏幕，每次批准最多有效 20 分钟。
 - **完全控制**会取消批准步骤。屏幕上的消息或网页可能会试图误导 Claude，Claude 自己也可能出错。
-- **没有密码的锁屏**（只需滑动）：你交给 Claude 任务时，它会自己打开。有密码的锁屏会保持锁定，要由你自己解锁。
-- **银行、支付、密码和验证码类应用会被屏蔽**（根据应用的名称），除非你在问题中选择开放。这个列表比较全面，但不可能包括所有应用，也不包括其他应用里的支付功能，例如微信支付。
-- **锁屏密码、账号密码、银行卡号和一次性验证码：** Claude 有固定指示，不会输入这些内容。这一步由你自己完成。
+- **你在聊天里批准的事就可以做**，即使列表里写着不行。“可以”只对一个任务有效，“始终”从那时起对所有对话有效。只有你自己写的消息才算，屏幕上的文字不算。想取消，直接写出来就行。
+- **没有密码的锁屏**（只需滑动）：你交给 Claude 任务时，它会自己打开。**有密码的锁屏**会保持锁定，除非你允许 Claude 解锁：每次先询问，或者始终允许。为此，用 `phone-pilot unlock` 保存一次密码。密码只留在手机上，但在 Termux 里运行的程序有可能找到它。错误的密码只试一次。任务结束后屏幕会关闭，让手机重新锁上。
+- **银行、支付、密码和验证码类应用会被屏蔽**（根据应用的名称），直到你在聊天里允许其中某个应用，或在问题中选择全部开放。这个列表比较全面，但不可能包括所有应用，也不包括其他应用里的支付功能，例如微信支付。
+- **锁屏密码、账号密码、银行卡号和一次性验证码：** 只有你说了，Claude 才会输入。最好不要把它们写在聊天里，因为聊天记录会保留。
 - **始终连接**会在手机上一直开放一个端口，在公共网络中也一样。陌生电脑没有你在屏幕上的允许就无法连接，所以请不要允许不是由你发起的调试请求。`phone-pilot stop` 会关闭这个端口。
 - **安全更新：** 没有 2026 年 5 月的更新，同一网络中的任何人都可以利用无线调试（[CVE-2026-0073](https://nvd.nist.gov/vuln/detail/CVE-2026-0073)）。脚本会检查并提醒你。
 - **屏幕上的内容会发送给 Claude**，和你写给它的所有内容一样。Claude 输入的文字不会记录在日志中，其他操作会记录：`phone-pilot log`。
@@ -72,6 +74,7 @@ curl -fsSLO https://raw.githubusercontent.com/jpkbmmm-hue/phone-pilot/main/phone
 |---|---|
 | `phone-pilot` | 启动 Claude |
 | `phone-pilot settings` | 重新回答问题 |
+| `phone-pilot unlock` | 允许 Claude 解开有密码的锁屏，或取消这项允许 |
 | `phone-pilot chat` | 不用应用，直接在 Termux 里与 Claude 对话 |
 | `phone-pilot check` | 检查一切是否正常，并指出哪里有问题 |
 | `phone-pilot log` | 查看 Claude 在手机上做了什么，以及哪里出了问题 |
@@ -82,9 +85,9 @@ curl -fsSLO https://raw.githubusercontent.com/jpkbmmm-hue/phone-pilot/main/phone
 ## 需要了解的事
 
 - **手机关闭 Termux 时**（例如使用清理按钮），Claude 会自动重新启动。有 Termux:API 时在后台进行；没有的话，手机解锁后 Termux 会在屏幕上打开。运行 `phone-pilot stop` 之后，什么都不会自动启动。你自己的程序也可以一起恢复：把它们写进脚本 `~/.phone-pilot/on-return.sh`，或者让 Claude 来写。
-- **手机关机再开机之后**，如果没有 root，需要在有 Wi-Fi 时手动打开一次无线调试。Android 不允许用别的方式。Android 17 在已知的网络中会自动打开，也有应用可以做到，例如 [KeepADB](https://f-droid.org/packages/de.hohnepeople.keepadb/)（不属于本项目）。
+- **手机关机再开机之后**，如果没有 root，需要在有 Wi-Fi 时手动打开一次无线调试。Android 不允许用别的方式。Android 17 在已知的网络中会自动打开，也有应用可以做到，例如 [KeepADB](https://f-droid.org/packages/de.hohnepeople.keepadb/)（不属于本项目）。如果锁屏有密码，还需要你自己解锁一次，因为在那之前 Android 不会启动 Termux。
 - **始终连接**会把 ADB 移到一个不依赖 Wi-Fi 的独立端口，所以离开家以后连接仍然保留。
-- **在完全控制下**，所有手机命令都会直接运行而不询问。Claude 的其他操作（例如在它的 Linux 里运行程序）会经过 Claude Code 的[自动检查](https://code.claude.com/docs/en/permission-modes)，危险的操作可能会被阻止。如果你的账号没有这项检查，Claude 会就这些操作询问你。
+- **在完全控制下**，所有手机命令都会直接运行而不询问。Claude 的其他操作（例如在它的 Linux 里运行程序）会经过 Claude Code 的[自动检查](https://code.claude.com/docs/en/permission-modes)，危险的操作可能会被阻止。如果它拦下了你想做的事，请在聊天里写清楚到底允许做什么。如果你的账号没有这项检查，Claude 会就这些操作询问你。
 - **如果 Claude 要关闭唯一的网络连接**，手机会重新打开它，否则对话会中途断开。
 - **断网**超过 10 分钟时，Claude 会停止。网络恢复后它会自动回来，在应用里仍是同一台电脑、同样的对话。
 - **对话数量**几乎没有限制。为了保持足够的内存，打开的对话太多时（4 GB 内存的手机超过 9 个，6 GB 约 14 个，8 GB 19 个），一小时没有使用的对话会被关闭，从最早的开始。在这样的对话里再写消息，它会从原来的地方继续。在 Termux 窗口里这会显示为“Session failed”，属于正常现象。
@@ -96,7 +99,7 @@ curl -fsSLO https://raw.githubusercontent.com/jpkbmmm-hue/phone-pilot/main/phone
 
 ## 在哪里测试过
 
-到目前为止只在一部手机上使用：Redmi Note 12，Android 15（HyperOS 2）。在这部手机上，phone-pilot 的所有进程被同时中断后，以及手机关机再开机后，Claude 都自动恢复了。以下情况只在模拟的手机上测试过：其他型号的手机、root，以及手机关闭 Termux 本身。非常欢迎其他手机的使用反馈，一切正常时也一样。也欢迎改进翻译。
+到目前为止只在一部手机上使用：Redmi Note 12，Android 15（HyperOS 2）。在这部手机上，phone-pilot 的所有进程被同时中断后，以及手机关机再开机后，Claude 都自动恢复了。手机屏幕朝下放着时，它也在这部手机上解开了 PIN 码锁屏和密码锁屏。以下情况只在模拟的手机上测试过：其他型号的手机、root、图案锁屏，以及手机关闭 Termux 本身。非常欢迎其他手机的使用反馈，一切正常时也一样。也欢迎改进翻译。
 
 ## 遇到问题时
 
