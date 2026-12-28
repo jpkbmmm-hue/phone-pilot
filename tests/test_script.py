@@ -988,6 +988,8 @@ class Translations(unittest.TestCase):
     def test_website(self):
         """Every page of the website tells how to install the script of its own language, leads to the others, and has all its files."""
         folder = fakes.SCRIPT.parent / "docs"
+        p = subprocess.run([sys.executable, str(folder.parent / "languages/website.py"), "--check"], stdout=subprocess.PIPE, text=True, timeout=60)
+        self.assertEqual((p.returncode, p.stdout), (0, ""))
         names = {language: "index.html" if language == "en" else language + ".html" for language in LANGUAGES + ["he"]}
         for language, page in names.items():
             text = (folder / page).read_text(encoding="utf-8")
