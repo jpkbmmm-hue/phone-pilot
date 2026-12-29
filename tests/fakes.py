@@ -6,7 +6,7 @@ import contextlib, os, re, select, shutil, signal, socket, struct, subprocess, s
 from pathlib import Path
 
 TESTS = Path(__file__).resolve().parent
-SCRIPT = TESTS.parent / "phone-pilot.sh"
+SCRIPT = TESTS.parent / "tapopus.sh"
 for script in TESTS.glob("*.sh"):
     if not os.access(script, os.X_OK):      # files that were uploaded on GitHub's website come without this
         script.chmod(0o755)
@@ -64,7 +64,7 @@ class Phone:
     def __init__(self, root):
         self.root = Path(root)
         self.termux, self.fake, self.bin = self.root / "files", self.root / "android", self.root / "android/bin"
-        self.state = self.termux / "home/.phone-pilot"
+        self.state = self.termux / "home/.tapopus"
         for d in (self.termux / "usr/bin", self.state, self.fake / "prop", self.fake / "setting", self.fake / "tmp", self.bin):
             d.mkdir(parents=True)
         for c in COMMANDS:

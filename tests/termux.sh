@@ -77,7 +77,7 @@ case $name in
   # ---- inside the Linux
   curl)
     case "$*" in
-      */phone-pilot*.sh*) [ -f "$FAKE/newest.sh" ] && while [ $# -gt 0 ]; do [ "$1" != -o ] || cp "$FAKE/newest.sh" "$2"; shift; done ;;
+      */tapopus*.sh*) [ -f "$FAKE/newest.sh" ] && while [ $# -gt 0 ]; do [ "$1" != -o ] || cp "$FAKE/newest.sh" "$2"; shift; done ;;
       *install.sh*) [ ! -f "$FAKE/no-internet" ] && echo 'mkdir -p "$HOME/.local/bin" && ln -sf "$FAKE_TESTS/termux.sh" "$HOME/.local/bin/claude"' ;;
       *) [ ! -f "$FAKE/no-internet" ] ;;
     esac ;;

@@ -163,7 +163,7 @@ class Case(unittest.TestCase):
         self.windows.append(Terminal(self.env, str(script or fakes.SCRIPT), *args))
         return self.windows[-1]
 
-    def installed(self, box="phone-pilot", settings=True, **answers):
+    def installed(self, box="tapopus", settings=True, **answers):
         """As if everything was set up before."""
         s = self.android.state
         for name in ("termux-ready", "paired"):
@@ -201,7 +201,7 @@ class Case(unittest.TestCase):
 
         for _ in range(3):
             programs = self.programs()
-            guards = {session(pid) for pid, line in programs if "phone-pilot-guard" in line}      # and what they run, such as "sleep"
+            guards = {session(pid) for pid, line in programs if "tapopus-guard" in line}      # and what they run, such as "sleep"
             for pid, line in programs:
                 if restart or session(pid) not in guards:
                     with contextlib.suppress(OSError):
@@ -250,14 +250,14 @@ class First(Case):
         calls = a.calls()
         for words in ("pkg update -y", "full-upgrade",
                       "install %s x11-repo" % " ".join(missing).replace("python-pillow", "python python-pillow"),
-                      "proot-distro install --name phone-pilot debian:trixie-slim", "install -y --no-install-recommends ca-certificates",
+                      "proot-distro install --name tapopus debian:trixie-slim", "install -y --no-install-recommends ca-certificates",
                       "claude auth login --claudeai", "-d https://claude.ai/login?x=1 -p com.android.chrome", "termux-wake-lock",
                       "cmd deviceidle whitelist +com.termux", "settings put global settings_enable_monitor_phantom_procs false",
                       "claude remote-control --name Galaxy Test --spawn same-dir --capacity 1000 --permission-mode default"):
             self.assertIn(words, calls)
         self.assertEqual((a.state / "scrcpy-version").read_text(), "5.2\n")
         self.assertIn("adb pair 127.0.0.1:%d 123456" % a.wifi_port, calls)
-        text = self.file("phone-pilot", "root/phone/CLAUDE.md")
+        text = self.file("tapopus", "root/phone/CLAUDE.md")
         self.assertIn("the user gets an approval request", text)
         self.assertIn("Always ask first", text)
         self.assertNotIn("full control", text)
@@ -265,11 +265,11 @@ class First(Case):
         self.assertNotIn("--again", text)
         self.assertNotIn("automatic check", text)
         self.assertIn("## The user decides\n", text)
-        self.assertIn("Bash(phone start *)", self.file("phone-pilot", "root/.claude/settings.json"))
-        self.assertTrue(os.access(self.bin / "phone-pilot", os.X_OK))
-        self.assertFalse((self.home / ".termux/boot/phone-pilot").exists())
+        self.assertIn("Bash(phone start *)", self.file("tapopus", "root/.claude/settings.json"))
+        self.assertTrue(os.access(self.bin / "tapopus", os.X_OK))
+        self.assertFalse((self.home / ".termux/boot/tapopus").exists())
         # The phone command works from inside the Linux
-        inside = Terminal(self.env, str(self.bin / "proot-distro"), "login", "phone-pilot", "--", "phone", "status")
+        inside = Terminal(self.env, str(self.bin / "proot-distro"), "login", "tapopus", "--", "phone", "status")
         inside.expect("the user approves every task").end()
         t.press(b"\x03")
         t.expect("CLAUDE STOPPED").expect("החיבור כבוי")
@@ -298,7 +298,7 @@ class First(Case):
 
     def test_no_internet(self):
         self.installed()
-        os.rename(self.android.fake / "boxes/phone-pilot", self.android.fake / "gone")
+        os.rename(self.android.fake / "boxes/tapopus", self.android.fake / "gone")
         self.android.write("no-internet", "")
         t = self.run_script()
         self.assertEqual(t.expect("ההורדה של").expect("החיבור לטלפון עדיין דולק").end(), 1)
@@ -346,21 +346,21 @@ class Choices(Case):
         self.assertFalse(t.shows("Termux:Boot עוד לא") or t.shows("Termux:API"))     # both are there
         self.assertEqual(self.answers(), dict(CONTROL="full", BANKS="blocked", APPS="", UNLOCK="always", LINK="always", BOOT="yes", LINUX="ubuntu", MOVE_FROM=""))
         calls = a.calls()
-        self.assertIn("proot-distro install --name phone-pilot-ubuntu ubuntu:24.04", calls)
+        self.assertIn("proot-distro install --name tapopus-ubuntu ubuntu:24.04", calls)
         self.assertIn("--permission-mode auto", calls)
         self.assertNotIn("full-upgrade", calls)             # Termux was ready, so nothing there changes
-        self.assertEqual(self.file("phone-pilot-ubuntu", "root/phone/notes.txt"), "my notes")
+        self.assertEqual(self.file("tapopus-ubuntu", "root/phone/notes.txt"), "my notes")
         self.assertTrue(old.exists())
-        text = self.file("phone-pilot-ubuntu", "root/phone/CLAUDE.md")
+        text = self.file("tapopus-ubuntu", "root/phone/CLAUDE.md")
         self.assertIn("The user chose full control", text)
         self.assertIn("What still needs a clear yes", text)
         self.assertIn("## The user decides\n", text)
         self.assertIn("automatic check", text)
         self.assertIn("\n@approvals.md\n", text)
-        self.assertEqual(self.file("phone-pilot-ubuntu", "root/phone/approvals.md"), "Nothing yet.\n")
-        self.assertEqual(json.loads(self.file("phone-pilot-ubuntu", "root/.claude/settings.json"))["permissions"]["ask"], [])
-        boot = self.home / ".termux/boot/phone-pilot"
-        self.assertIn("phone-pilot boot", boot.read_text())
+        self.assertEqual(self.file("tapopus-ubuntu", "root/phone/approvals.md"), "Nothing yet.\n")
+        self.assertEqual(json.loads(self.file("tapopus-ubuntu", "root/.claude/settings.json"))["permissions"]["ask"], [])
+        boot = self.home / ".termux/boot/tapopus"
+        self.assertIn("tapopus boot", boot.read_text())
         self.assertTrue(os.access(boot, os.X_OK))
         port = a.fixed
         self.assertTrue(20000 <= port < 30000)
@@ -373,7 +373,7 @@ class Choices(Case):
         a.devices.clear()
         a.write("no-wifi", "")
         self.ports()
-        t = self.run_script(script=self.bin / "phone-pilot")
+        t = self.run_script(script=self.bin / "tapopus")
         t.expect("כבר מחובר").expect("REMOTE CONTROL READY").press(b"\x03")
         t.end()
         # "stop" can close the port too
@@ -405,8 +405,8 @@ class Choices(Case):
         t.expect("על איזה לינוקס").answer("7").expect("almalinux:10").answer("; rm -rf /").expect("לא נראה כמו").answer("almalinux:10")
         t.expect("למחוק אותו").answer("y").expect("REMOTE CONTROL READY")
         self.assertEqual(self.answers()["CONTROL"], "ask")
-        self.assertIn("proot-distro install --name phone-pilot-almalinux-10 almalinux:10", self.android.calls())
-        self.assertEqual([p.name for p in (self.android.fake / "boxes").iterdir()], ["phone-pilot-almalinux-10"])
+        self.assertIn("proot-distro install --name tapopus-almalinux-10 almalinux:10", self.android.calls())
+        self.assertEqual([p.name for p in (self.android.fake / "boxes").iterdir()], ["tapopus-almalinux-10"])
         t.press(b"\x03")
         t.end()
 
@@ -441,8 +441,8 @@ class Root(Case):
         t.answer().expect("יש הרשאת רוט").expect("REMOTE CONTROL READY")
         self.assertFalse(t.shows("מתי הטלפון"))
         self.assertEqual(self.answers(), dict(CONTROL="full", BANKS="open", APPS="", UNLOCK="no", LINK="root", BOOT="no", LINUX="debian", MOVE_FROM=""))
-        self.assertIn('`phone root "command"`', self.file("phone-pilot", "root/phone/CLAUDE.md"))
-        inside = Terminal(self.env, str(self.bin / "proot-distro"), "login", "phone-pilot", "--", "phone", "root", "echo I am $(id -u)")
+        self.assertIn('`phone root "command"`', self.file("tapopus", "root/phone/CLAUDE.md"))
+        inside = Terminal(self.env, str(self.bin / "proot-distro"), "login", "tapopus", "--", "phone", "root", "echo I am $(id -u)")
         inside.expect("I am 0").end()
         calls = a.calls()
         self.assertIn("settings put global settings_enable_monitor_phantom_procs false", calls)
@@ -492,7 +492,7 @@ class Unlock(Case):
         self.assertNotRegex(s.text, "2580|1234")                    # what is typed does not show
         self.assertEqual((self.answers()["UNLOCK"], self.code()), ("ask", "2580"))
         # Claude is running all the time, and can use it right away
-        inside = Terminal(self.env, str(self.bin / "proot-distro"), "login", "phone-pilot", "--", "phone", "start", "--unlock", "x")
+        inside = Terminal(self.env, str(self.bin / "proot-distro"), "login", "tapopus", "--", "phone", "start", "--unlock", "x")
         inside.expect("Started").end()
         self.assertFalse(self.android.locked())
         s = self.run_script("unlock")
@@ -553,7 +553,7 @@ class Unlock(Case):
         s.expect("הקוד של הנעילה").secret("2580").expect("הקוד נכון").expect("להפעיל אותו מחדש").answer().end()
         self.assertEqual(self.answers()["APPS"], "com.paypal.android.p2pmobile")
         self.assertEqual((self.answers()["UNLOCK"], self.code()), ("ask", "2580"))
-        self.assertEqual(self.file("phone-pilot", "root/phone/approvals.md"), "- 2026-12-28: write to Dana without asking\n")
+        self.assertEqual(self.file("tapopus", "root/phone/approvals.md"), "- 2026-12-28: write to Dana without asking\n")
         t.press(b"\x03")
         t.end()
 
@@ -633,8 +633,8 @@ class Running(Case):
         self.installed()
         t = self.run_script().expect("REMOTE CONTROL READY C.UTF-8 computer 1")
         self.assertIn("hostname Galaxy-Test\n", self.android.calls())
-        self.wait_for("boxes/phone-pilot/hosts", "127.0.0.1 Galaxy-Test\n")
-        self.wait_for("boxes/phone-pilot/root/.claude/projects/-root-phone/bridge-pointer.json.kept", "1")
+        self.wait_for("boxes/tapopus/hosts", "127.0.0.1 Galaxy-Test\n")
+        self.wait_for("boxes/tapopus/root/.claude/projects/-root-phone/bridge-pointer.json.kept", "1")
         self.android.write("no-internet", "")               # Claude gives up when there is no internet
         t.expect("אין אינטרנט")
         (self.android.fake / "no-internet").unlink()
@@ -649,7 +649,7 @@ class Running(Case):
         self.assertEqual(t.text.count("Error: something"), 4)
         t.end()
         self.assertIn("hostname Test-Phone\n", self.android.calls())
-        self.assertEqual(self.android.read("boxes/phone-pilot/hosts"), "127.0.0.1 Galaxy-Test\n127.0.0.1 Test-Phone\n")
+        self.assertEqual(self.android.read("boxes/tapopus/hosts"), "127.0.0.1 Galaxy-Test\n127.0.0.1 Test-Phone\n")
 
     def test_many_conversations(self):
         """When more are open than the memory can carry, those that nobody uses are closed, the oldest first."""
@@ -693,15 +693,15 @@ class Running(Case):
         a.devices.clear()
         self.ports()
         a.calls()
-        boot = Terminal(self.env, str(self.home / ".termux/boot/phone-pilot"))
+        boot = Terminal(self.env, str(self.home / ".termux/boot/tapopus"))
         self.assertEqual(boot.end(), 0)
         self.wait_for("tmux.out", "REMOTE CONTROL READY")
         calls = a.calls()
         self.assertIn("--name Galaxy Test", calls)          # the name is remembered, because the phone is not connected now
-        self.assertIn("termux-notification --id phone-pilot", calls)
+        self.assertIn("termux-notification --id tapopus", calls)
         self.assertIn("termux-wake-lock", calls)
         self.assertEqual(self.run_script().expect("כבר פועל ברקע").answer().expect("ATTACHED").end(), 0)
-        self.assertEqual(Terminal(self.env, str(self.home / ".termux/boot/phone-pilot")).end(), 0)       # a second time does nothing
+        self.assertEqual(Terminal(self.env, str(self.home / ".termux/boot/tapopus")).end(), 0)       # a second time does nothing
         self.assertNotIn("new-session", a.calls())
         a.write("setting/global.adb_wifi_enabled", "1")     # the user turns wireless debugging on
         a.wireless = True
@@ -739,7 +739,7 @@ class ComingBack(Case):
         self.installed(LINK="always")
 
     def guard(self):
-        return any("phone-pilot-guard" in line for _, line in self.programs())
+        return any("tapopus-guard" in line for _, line in self.programs())
 
     def running(self):
         return (self.android.state / "running").exists()
@@ -779,7 +779,7 @@ class ComingBack(Case):
         self.assertNotIn("am start -n com.termux", calls)                           # nothing opened on the screen
         self.assertIn("MORE STARTED %s in no tmux\n" % self.env["PREFIX"], calls)
         self.assertIn("הטלפון סגר את Termux בשעה 23:59. Claude הופעל שוב לבד", calls)
-        self.assertRegex((a.state / "log.txt").read_text(), "(?s)SYSTEM phone-pilot {0} starts Claude\n.*SYSTEM phone-pilot {0} starts Claude in the background, "
+        self.assertRegex((a.state / "log.txt").read_text(), "(?s)SYSTEM tapopus {0} starts Claude\n.*SYSTEM tapopus {0} starts Claude in the background, "
                          "because the phone closed Termux\n.*SYSTEM the phone closed Termux at .*OneKeyClean\n".format(VERSION))
         for _ in range(100):
             if self.guard():
@@ -800,7 +800,7 @@ class ComingBack(Case):
         self.wait_for("tmux.out", "REMOTE CONTROL READY")
         self.assertIn("am start -n com.termux/.app.TermuxActivity", self.android.calls())
         self.assertNotIn("termux-job-scheduler", self.android.calls())
-        self.assertEqual(Terminal(self.env, "-i", str(self.bin.parent / "etc/profile.d/phone-pilot.sh")).end(), 0)     # one more window does nothing
+        self.assertEqual(Terminal(self.env, "-i", str(self.bin.parent / "etc/profile.d/tapopus.sh")).end(), 0)     # one more window does nothing
         self.assertNotIn("new-session", self.android.calls())
         self.stop()
 
@@ -842,14 +842,14 @@ class ComingBack(Case):
         (a.state / "returns").write_text("".join("%d\n" % (now - 3000 + n) for n in range(6)))
         a.calls()
         self.assertEqual(self.run_script("again").expect("בתוך שעה").end(), 1)
-        self.assertIn("termux-notification --id phone-pilot --title Claude נעצר", a.calls())
+        self.assertIn("termux-notification --id tapopus --title Claude נעצר", a.calls())
         self.assertFalse(self.running())
         self.assertEqual(self.run_script("again").end(), 0)
 
     def test_stop_before_it_came_back(self):
         self.start()
         self.kill()
-        (self.bin.parent / "etc/profile.d/phone-pilot.sh").write_text("")           # so that it does not come back during this test
+        (self.bin.parent / "etc/profile.d/tapopus.sh").write_text("")           # so that it does not come back during this test
         self.stop()
         self.assertNotIn("new-session", self.android.calls())
         (self.android.fake / "termux-is-closed").unlink(missing_ok=True)
@@ -880,7 +880,7 @@ class Xiaomi(Case):
         self.autostart("allow", "com.termux", "com.termux.boot")                    # now the user turns it on
         t.answer().expect("כפתור הניקוי").answer().expect("REMOTE CONTROL READY")
         self.assertTrue(t.shows("נעילת יישומים"))
-        self.assertFalse(t.shows("phone-pilot start-sshd"))                         # our own file is no news
+        self.assertFalse(t.shows("tapopus start-sshd"))                         # our own file is no news
         t.press(b"\x03")
         t.end()
         self.assertFalse(t.shows("לא נותן ל-Termux לעלות לבד"))
@@ -938,7 +938,7 @@ class Xiaomi(Case):
 
 
 def in_hebrew():
-    """{English: Hebrew}, as phone-pilot.sh has them."""
+    """{English: Hebrew}, as tapopus.sh has them."""
     code, texts = fakes.SCRIPT.read_text(encoding="utf-8"), {}
     for a, b, english, _ in make.messages(code):
         if code.startswith("_words(", a):
@@ -975,20 +975,20 @@ class Languages(Case):
         t.expect(say("The code of the lock")).expect(say("Claude opens the lock with the code")).secret("1111").expect(say("This is not the code"))
         t.secret("2580").expect(say("The code is right")).expect(say("After the phone was turned off"))
         t.expect(say("Claude Code is installed")).answer().expect(say("The account is connected.")).expect(say("Step 5 of 5")).expect("REMOTE CONTROL READY")
-        Terminal(self.env, str(self.bin / "proot-distro"), "login", "phone-pilot", "--", "phone", "done").end()
-        self.assertIn("notification post -S bigtext -t Claude phone-pilot " + say("Done"), a.calls())
+        Terminal(self.env, str(self.bin / "proot-distro"), "login", "tapopus", "--", "phone", "done").end()
+        self.assertIn("notification post -S bigtext -t Claude tapopus " + say("Done"), a.calls())
         t.press(b"\x03")
         t.expect(say("The lasting connection to the phone stays open")).end()
         # From now on it is the command that was installed
         a.write("newest.sh", script.read_text(encoding="utf-8"))
         name = texts.get("typing in every language", "typing in every language")
-        for args, words, answer in ((["check"], say("OK: $name") + " " * (language != "zh") + name, None), (["help"], say("phone-pilot_settings - answer"), None),
-                                    (["log"], "SYSTEM phone-pilot %s starts Claude" % VERSION, None), (["update"], say("This is the newest version"), None),
+        for args, words, answer in ((["check"], say("OK: $name") + " " * (language != "zh") + name, None), (["help"], say("tapopus_settings - answer"), None),
+                                    (["log"], "SYSTEM tapopus %s starts Claude" % VERSION, None), (["update"], say("This is the newest version"), None),
                                     (["uninstall"], say("Cancelled"), no),
                                     (["stop"], say("Claude stopped, and the connection is off"), yes), (["uninstall"], say("Removed."), yes)):
             if args == ["uninstall"]:
                 a.write("setting/global.adb_wifi_enabled", "1")
-            self.windows.append(Terminal(self.env, str(self.bin / "phone-pilot"), *args))
+            self.windows.append(Terminal(self.env, str(self.bin / "tapopus"), *args))
             if answer:
                 self.windows[-1].answer(answer)
             self.windows[-1].expect(words).end()
@@ -1008,18 +1008,18 @@ class Languages(Case):
     # The scripts for one language do not look at the language of the phone
     def test_script_in_hebrew(self):
         self.android.prop("persist.sys.locale", "en-US")
-        self.whole_way("he", fakes.SCRIPT.parent / "phone-pilot-he.sh", yes="כן", no="לא")
+        self.whole_way("he", fakes.SCRIPT.parent / "tapopus-he.sh", yes="כן", no="לא")
 
     # From here on the phone is in Hebrew
     def test_script_in_english(self):
-        self.whole_way("en", fakes.SCRIPT.parent / "phone-pilot-en.sh")
+        self.whole_way("en", fakes.SCRIPT.parent / "tapopus-en.sh")
 
     def test_script_in_chinese(self):
-        self.whole_way("zh", fakes.SCRIPT.parent / "phone-pilot-zh.sh", yes="是", no="不")
+        self.whole_way("zh", fakes.SCRIPT.parent / "tapopus-zh.sh", yes="是", no="不")
 
     def test_script_in_russian(self):
         # н is on the y key of a Russian keyboard, but there it is short for "no"
-        self.whole_way("ru", fakes.SCRIPT.parent / "phone-pilot-ru.sh", yes="да", no="н")
+        self.whole_way("ru", fakes.SCRIPT.parent / "tapopus-ru.sh", yes="да", no="н")
 
 
 class Translations(unittest.TestCase):
@@ -1030,7 +1030,7 @@ class Translations(unittest.TestCase):
         count = 0
         for call in make.CALL.finditer(code):
             texts = [text for _, _, text in make.strings(code, call.end())]
-            if texts == ["phone-pilot $VERSION"] or "getprop ro.product.manufacturer" in texts[0]:
+            if texts == ["tapopus $VERSION"] or "getprop ro.product.manufacturer" in texts[0]:
                 continue
             self.assertEqual(len(texts) % 2, 0, texts)
             for english, hebrew in zip(texts[::2], texts[1::2]):
@@ -1052,7 +1052,9 @@ class Translations(unittest.TestCase):
             self.assertEqual("_words" in python, language == "he")
             self.assertNotIn("persist.sys.locale" if language == "he" else "TONGUE", code)
             ast.parse(python)
-            self.assertIn("\nVERSION=%s\nSOURCE=https://raw.githubusercontent.com/jpkbmmm-hue/phone-pilot/main/%s\n" % (VERSION, name), code)
+            self.assertIn("\nVERSION=%s\nSOURCE=https://raw.githubusercontent.com/jpkbmmm-hue/tapopus/main/%s\n" % (VERSION, name), code)
+        for path in fakes.SCRIPT.parent.glob("tapopus*.sh"):        # version 2.5 looks for its updates under the old name
+            self.assertEqual(path.read_bytes(), path.with_name(path.name.replace("tapopus", "phone-pilot")).read_bytes(), "run: python3 languages/make.py")
 
     def test_what_is_wrong(self):
         """The program that makes the scripts finds a translation that is missing, not needed any more, or without its values."""
@@ -1062,7 +1064,7 @@ class Translations(unittest.TestCase):
             for old, new, words in (("Termux is ready.\n", "Termux was ready.\n", "no translation: Termux is ready."),
                                     ("Termux is ready.\n", "Termux was ready.\n", "not needed any more: Termux was ready."),
                                     ("от 1 до $n", "от 1 до 7", "other names or values than in English: Введите число от 1 до 7."),
-                                    ("Запустить: phone-pilot\n", "Запустить: phone\n", "other names or values than in English: Запустить: phone"),
+                                    ("Запустить: tapopus\n", "Запустить: phone\n", "other names or values than in English: Запустить: phone"),
                                     ("Claude ждёт подключения", "Claude_ждёт подключения", "a _ would show")):
                 self.assertEqual(text.count(old), 1, old)
                 Path(d, "ru.txt").write_text(text.replace(old, new), encoding="utf-8")
@@ -1073,7 +1075,7 @@ class Translations(unittest.TestCase):
     def test_lines(self):
         """No line is wider than the window, and none starts with a comma. A Chinese character takes two columns."""
         for language in LANGUAGES:
-            code = (fakes.SCRIPT.parent / ("phone-pilot-%s.sh" % language)).read_text(encoding="utf-8")
+            code = (fakes.SCRIPT.parent / ("tapopus-%s.sh" % language)).read_text(encoding="utf-8")
             part = code[code.index("# ---------------------------------------------------------------- messages\n"):
                         code.index("# ---------------------------------------------------------------- what is remembered\n")]
             texts = make.translations(language)[0].values() if language != "en" else [m[2] for m in make.messages(fakes.SCRIPT.read_text(encoding="utf-8"))]
@@ -1091,7 +1093,7 @@ class Translations(unittest.TestCase):
     def test_yes_and_no(self):
         for language, yes, no, neither in (("en", "y Y yes Yes", "n N no No", "x да"), ("ru", "y Yes да Да ДА д Д", "n No нет Нет НЕТ н Н", "x т"),
                                            ("zh", "y Yes 是 好 ｙ", "n No 否 不 ｎ", "x 5")):
-            code = (fakes.SCRIPT.parent / ("phone-pilot-%s.sh" % language)).read_text(encoding="utf-8")
+            code = (fakes.SCRIPT.parent / ("tapopus-%s.sh" % language)).read_text(encoding="utf-8")
             test = "\n".join(re.findall(r"^(?:yes|no)_typed\(\) .*$", code, re.M)) + '\nfor REPLY; do yes_typed && echo yes || { no_typed && echo no; } || echo neither; done'
             words = [(w, answer) for answer, some in (("yes", yes), ("no", no), ("neither", neither)) for w in some.split() + [""] * (answer == "neither")]
             p = subprocess.run(["bash", "-c", test, "x", *(w for w, _ in words)], stdout=subprocess.PIPE, text=True, env={"LANG": "C.UTF-8", "PATH": "/usr/bin:/bin"}, timeout=20)
@@ -1104,11 +1106,11 @@ class Translations(unittest.TestCase):
         self.assertGreater(len(pages), 1)
         for page in pages:
             text = (folder / page).read_text(encoding="utf-8")
-            line = re.search(r"^curl -fsSLO https://raw.githubusercontent.com/jpkbmmm-hue/phone-pilot/main/(\S+) && bash (\S+)$", text, re.M)
+            line = re.search(r"^curl -fsSLO https://raw.githubusercontent.com/jpkbmmm-hue/tapopus/main/(\S+) && bash (\S+)$", text, re.M)
             self.assertEqual(line.group(1), line.group(2))
-            self.assertEqual(line.group(1), "phone-pilot-%s.sh" % (page.split(".")[1] if page != "README.md" else "en"))
-            self.assertEqual(set(re.findall(r"\]\((phone-pilot[\w.-]*)\)", text)), {"phone-pilot-%s.sh" % language for language in LANGUAGES + ["he"]}, page)
-            self.assertIn("](https://github.com/jpkbmmm-hue/phone-pilot/releases/latest)", text)
+            self.assertEqual(line.group(1), "tapopus-%s.sh" % (page.split(".")[1] if page != "README.md" else "en"))
+            self.assertEqual(set(re.findall(r"\]\((tapopus[\w.-]*)\)", text)), {"tapopus-%s.sh" % language for language in LANGUAGES + ["he"]}, page)
+            self.assertIn("](https://github.com/jpkbmmm-hue/tapopus/releases/latest)", text)
             self.assertTrue((folder / line.group(1)).exists(), page)
             self.assertEqual(sorted(set(re.findall(r"\]\((README\S*\.md)\)", text)) | {page}), pages, page)
 
@@ -1121,51 +1123,96 @@ class Translations(unittest.TestCase):
         for language, page in names.items():
             text = (folder / page).read_text(encoding="utf-8")
             self.assertIn('<html lang="%s"' % language, text)
-            self.assertEqual(set(re.findall(r"phone-pilot-(\w+)\.sh", text)), {language}, page)
+            self.assertEqual(set(re.findall(r"tapopus-(\w+)\.sh", text)), {language}, page)
             self.assertEqual(set(re.findall(r'<a href="[^"]*" lang="(\w+)"', text)), set(names), page)
             for file in re.findall(r'(?:src|href|poster)="(?!https?:|#|\./")([^"]+)"', text):
                 self.assertTrue((folder / file).exists(), "%s: %s" % (page, file))
 
 
 class Newer(Case):
-    def test_from_the_old_name(self):
-        """Until version 2.1 all of it was called claude-phone. Nothing that was made then gets lost."""
+    def from_an_old_name(self, name):
         a = self.android
-        self.installed(box="claude-phone-ubuntu", BOOT="yes", LINUX="ubuntu")
-        old = self.home / ".claude-phone"
+        self.installed(box=name + "-ubuntu", BOOT="yes", LINUX="ubuntu")
+        old = self.home / ("." + name)
         a.state.rename(old)
         a.state = old
-        (self.bin / "claude-phone").write_text("#!/bin/bash\necho the old one\n")
+        (self.bin / name).write_text("#!/bin/bash\necho the old one\n")
         (self.home / ".termux/boot").mkdir(parents=True)
-        (self.home / ".termux/boot/claude-phone").write_text("claude-phone boot\n")
+        (self.home / ".termux/boot" / name).write_text(name + " boot\n")
         t = self.run_script().expect("הכול כבר מותקן").expect("REMOTE CONTROL READY")
-        self.assertFalse((self.home / ".phone-pilot").exists())
-        self.assertEqual([p.name for p in (a.fake / "boxes").iterdir()], ["claude-phone-ubuntu"])
-        inside = Terminal(self.env, str(self.bin / "proot-distro"), "login", "claude-phone-ubuntu", "--", "phone", "status")
+        self.assertFalse((self.home / ".tapopus").exists())
+        self.assertEqual([p.name for p in (a.fake / "boxes").iterdir()], [name + "-ubuntu"])
+        inside = Terminal(self.env, str(self.bin / "proot-distro"), "login", name + "-ubuntu", "--", "phone", "status")
         inside.expect("the user approves every task").end()
-        self.assertIn("phone-pilot boot", (self.home / ".termux/boot/claude-phone").read_text())
-        self.assertEqual(self.run_script(script=self.bin / "claude-phone").expect("כבר פועל בחלון אחר").end(), 0)
+        self.assertIn("tapopus boot", (self.home / ".termux/boot" / name).read_text())
+        for command in (name, "tapopus"):
+            self.assertEqual(self.run_script(script=self.bin / command).expect("כבר פועל בחלון אחר").end(), 0)
         t.press(b"\x03")
         t.end()
         a.write("setting/global.adb_wifi_enabled", "1")
         self.assertEqual(self.run_script("uninstall").answer("y").expect("הוסר").end(), 0)
-        for path in (old, self.bin / "claude-phone", self.bin / "phone-pilot", self.home / ".termux/boot/claude-phone", self.bin.parent / "etc/profile.d/claude-phone.sh"):
+        for path in (old, self.bin / name, self.bin / "tapopus", self.home / ".termux/boot" / name, self.bin.parent / "etc/profile.d" / (name + ".sh")):
             self.assertFalse(path.exists(), path)
+
+    def test_from_claude_phone(self):
+        """Until version 2.1 all of it was called claude-phone. Nothing that was made then gets lost."""
+        self.from_an_old_name("claude-phone")
+
+    def test_from_phone_pilot(self):
+        """And until version 2.5 it was called phone-pilot."""
+        self.from_an_old_name("phone-pilot")
+
+    def test_updated_by_an_old_version(self):
+        """The update of version 2.5 saves this script as the command phone-pilot. From there it takes its new name by itself, also when
+        the phone starts it and nobody types anything. On this phone the folder is even older."""
+        a, prefix = self.android, self.env["PREFIX"]
+        self.installed(box="claude-phone", BOOT="yes")
+        old = self.home / ".claude-phone"
+        a.state.rename(old)
+        a.state = old
+        command, boot = self.bin / "phone-pilot", self.home / ".termux/boot/claude-phone"
+        command.write_text("#!%s/bin/bash\n" % prefix + fakes.SCRIPT.read_text(encoding="utf-8").split("\n", 1)[1], encoding="utf-8")
+        (self.bin / "claude-phone").write_text('#!%s/bin/sh\nexec %s/bin/phone-pilot "$@"\n' % (prefix, prefix))
+        boot.parent.mkdir(parents=True)
+        boot.write_text("#!%s/bin/sh\nexec %s/bin/phone-pilot boot\n" % (prefix, prefix))
+        for path in (command, self.bin / "claude-phone", boot):
+            path.chmod(0o755)
+        self.assertEqual(Terminal(self.env, str(boot)).end(), 0)
+        self.wait_for("tmux.out", "REMOTE CONTROL READY")
+        self.assertIn("\nVERSION=%s\n" % VERSION, (self.bin / "tapopus").read_text(encoding="utf-8"))
+        for name in ("phone-pilot", "claude-phone"):
+            self.assertEqual((self.bin / name).read_text(), '#!%s/bin/sh\nexec %s/bin/tapopus "$@"\n' % (prefix, prefix))
+        self.assertEqual(self.run_script("stop", script=command).expect("והחיבור כבוי").end(), 0)
+        self.wait_for("tmux.out", "CLAUDE STOPPED")
+        self.service_is_gone()
+
+    def test_commands_of_others(self):
+        """A command with one of the old names that is not ours stays as it is."""
+        self.installed()
+        other = self.bin / "phone-pilot"
+        other.write_text("#!/usr/bin/env python3\nprint('another program')\n")
+        t = self.run_script().expect("REMOTE CONTROL READY")
+        t.press(b"\x03")
+        t.end()
+        self.android.write("setting/global.adb_wifi_enabled", "1")
+        self.assertEqual(self.run_script("uninstall").answer("y").expect("הוסר").end(), 0)
+        self.assertIn("another program", other.read_text())
+        self.assertFalse((self.bin / "claude-phone").exists())
 
     def test_another_language(self):
         """The same installation goes on in the language of the script that ran last."""
         self.installed()
-        for script, words, help in ((fakes.SCRIPT, "הכול כבר מותקן", "לעצור הכול"), (fakes.SCRIPT.parent / "phone-pilot-ru.sh", "Всё уже установлено.", "всё остановить")):
+        for script, words, help in ((fakes.SCRIPT, "הכול כבר מותקן", "לעצור הכול"), (fakes.SCRIPT.parent / "tapopus-ru.sh", "Всё уже установлено.", "всё остановить")):
             self.android.write("setting/global.adb_wifi_enabled", "1")          # it is off after each stop
             t = self.run_script(script=script).expect(words).expect("REMOTE CONTROL READY")
             t.press(b"\x03")
             t.end()
-            self.assertEqual(self.run_script("help", script=self.bin / "phone-pilot").expect(help).end(), 0)
-        self.assertEqual([p.name for p in (self.android.fake / "boxes").iterdir()], ["phone-pilot"])
+            self.assertEqual(self.run_script("help", script=self.bin / "tapopus").expect(help).end(), 0)
+        self.assertEqual([p.name for p in (self.android.fake / "boxes").iterdir()], ["tapopus"])
 
     def test_update(self):
         a, script = self.android, fakes.SCRIPT.read_text(encoding="utf-8")
-        command = self.bin / "phone-pilot"
+        command = self.bin / "tapopus"
         shutil.copy(fakes.SCRIPT, command)
 
         def update(text, words, code):
@@ -1188,7 +1235,7 @@ class Newer(Case):
 
 class Rest(Case):
     def test_help_and_log(self):
-        self.assertEqual(self.run_script("help").expect("phone-pilot settings").expect("phone-pilot uninstall").end(), 0)
+        self.assertEqual(self.run_script("help").expect("tapopus settings").expect("tapopus uninstall").end(), 0)
         self.assertEqual(self.run_script("log").expect("עוד אין מה להראות").end(), 1)
         (self.android.state / "log.txt").write_text("2026-12-26 10:00:00 START לפתוח וואטסאפ\n2026-12-26 10:00:01 SHELL settings get screen_off_timeout\n")
         self.assertEqual(self.run_script("log").expect("2026-12-26 10:00:00 START").expect("SHELL settings get screen_off_timeout").end(), 0)
@@ -1201,7 +1248,7 @@ class Rest(Case):
         t.end()
         self.android.write("setting/global.adb_wifi_enabled", "1")
         t = self.run_script("check").expect("Test Phone")
-        self.assertEqual(t.expect("phone-pilot").end(), 0)
+        self.assertEqual(t.expect("tapopus").end(), 0)
         for name in ("חיבור לטלפון", "לחיצות על המסך", "קריאת המסך", "צילום מסך", "הקלדה בעברית", "עבודה ברקע"):
             self.assertTrue(t.shows("תקין: " + name), name)
         self.assertFalse(t.shows("לא תקין: "))
@@ -1224,7 +1271,7 @@ class Rest(Case):
         self.assertEqual(a.setting("global.settings_enable_monitor_phantom_procs"), "")
         self.assertNotIn("com.termux", a.read("whitelist"))
         self.assertEqual(a.setting("global.adb_wifi_enabled"), "0")
-        for path in (a.state, self.bin / "phone", self.bin / "phone-pilot"):
+        for path in (a.state, self.bin / "phone", self.bin / "tapopus"):
             self.assertFalse(path.exists(), path)
         self.assertEqual(list((a.fake / "tmp").iterdir()), [])
 

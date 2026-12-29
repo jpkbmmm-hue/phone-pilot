@@ -409,8 +409,8 @@ class Screen(Case):
         from PIL import Image
         with Image.open(self.work / "screen.png") as im:
             self.assertEqual(im.size, (540, 1200))
-        self.assertEqual(list((self.android.fake / "tmp").iterdir()), [self.android.fake / "tmp/phone-pilot-scrcpy.jar"]
-                         if (self.android.fake / "tmp/phone-pilot-scrcpy.jar").exists() else [])      # nothing stays behind
+        self.assertEqual(list((self.android.fake / "tmp").iterdir()), [self.android.fake / "tmp/tapopus-scrcpy.jar"]
+                         if (self.android.fake / "tmp/tapopus-scrcpy.jar").exists() else [])      # nothing stays behind
         (self.work / "screen.png").unlink()
         out = self.ok("look", "--text")
         self.assertNotIn("screenshot", out)
@@ -766,7 +766,7 @@ class Lock(Case):
         self.phone._forget_code()
         for words in (["start", "x"], ["start", "--unlock", "x"]):
             said = self.fails("PHONE LOCKED", *words)
-            self.assertIn("phone-pilot unlock", said)
+            self.assertIn("tapopus unlock", said)
             self.assertIn("--unlock=<the code>", said)
         self.assertNotRegex(self.calls(), "dismiss|input text|locksettings")
 
@@ -809,7 +809,7 @@ class Lock(Case):
         self.phone._code("1111")
         self.assertIn("is deleted now", self.fails("PHONE LOCKED", "start", "x"))
         for _ in range(3):
-            self.assertIn("phone-pilot unlock", self.fails("PHONE LOCKED", "start", "x"))
+            self.assertIn("tapopus unlock", self.fails("PHONE LOCKED", "start", "x"))
         self.assertEqual(self.android.read("wrong"), "x\n")
         self.assertEqual(self.typed(), [])
 
@@ -1227,7 +1227,7 @@ class Guard(Case):
         found = []
         for p in Path("/proc").glob("[0-9]*"):
             with contextlib.suppress(OSError):
-                if ("%s/tmp/phone-pilot-guard" % self.android.fake).encode() in (p / "cmdline").read_bytes().split(b"\0"):
+                if ("%s/tmp/tapopus-guard" % self.android.fake).encode() in (p / "cmdline").read_bytes().split(b"\0"):
                     found.append(int(p.name))
         return found
 
@@ -1242,7 +1242,10 @@ class Guard(Case):
         self.phone._keep_guard()
         self.assertEqual(self.pids(), [])                           # Claude is not running
         self.phone._state("running", "x")
+        before = self.android.fake / "tmp/phone-pilot-guard"
+        before.write_text("the number of a guard of version 2.5\n")
         self.phone._keep_guard()
+        self.wait_until(lambda: not before.exists())                # so that one ends by itself
         guards = self.pids()
         self.assertEqual(len(guards), 1)
         self.phone._keep_guard()
