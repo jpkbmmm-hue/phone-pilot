@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
-"""Makes the scripts that have only one language, such as phone-pilot-ru.sh, from phone-pilot.sh.
+"""Makes the scripts that have only one language, such as tapopus-ru.sh, from tapopus.sh.
 
     python3 languages/make.py            writes them
     python3 languages/make.py --check    only says whether they are up to date
 
-phone-pilot.sh has every message in English and in Hebrew, so phone-pilot-he.sh is the same script, but it never looks at the
+tapopus.sh has every message in English and in Hebrew, so tapopus-he.sh is the same script, but it never looks at the
 language of the phone. A file such as ru.txt has the same messages in another language: a line of English, exactly as it is in
-phone-pilot.sh, and below it the translation. To add a language, copy ru.txt to the name of the new one, translate it, and run
+tapopus.sh, and below it the translation. To add a language, copy ru.txt to the name of the new one, translate it, and run
 this. It says which messages are missing, and which are not needed any more.
 """
 import ast, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parent / "phone-pilot.sh"
+SOURCE = HERE.parent / "tapopus.sh"
 CALL = re.compile(r"""(?<![\w-])(?:info|step|good|warn|die|pause|(words)|choose \S+)(?: |\\\n)+(?=["'])""")
 SPACE = re.compile(r"(?: |\\\n)+")
 OTHER = "\u0590-\u05ff"      # Hebrew letters
+OLD = "phone-pilot"      # the name until version 2.5, which gets its updates from files with this name. So every script is there twice
 
 
 def strings(text, at):
@@ -45,7 +46,7 @@ def strings(text, at):
 def values(text):
     """What has to be the same in a translation: commands, names, and what the shell puts into the message, such as $n."""
     return sorted(re.sub(r"\W", "", v) for v in re.findall(
-        r"\$\w+|\$\{[^}]*\}|\$\([^)]*\)|%[sd]|\\n|(?:phone-pilot|proot-distro)\w*|f-droid\.org|Termux:\w+|Trust_this_folder", text))
+        r"\$\w+|\$\{[^}]*\}|\$\([^)]*\)|%[sd]|\\n|(?:tapopus|proot-distro)\w*|f-droid\.org|Termux:\w+|Trust_this_folder", text))
 
 
 def messages(code):
@@ -92,24 +93,24 @@ def translations(language):
 
 def replace(code, old, new):
     if code.count(old) != 1:
-        sys.exit("phone-pilot.sh has changed, and this is not in it once: " + old)
+        sys.exit("tapopus.sh has changed, and this is not in it once: " + old)
     return code.replace(old, new)
 
 
 def own_name(code, language, about):
     """What every script says about itself, and where it gets its updates."""
-    name = "phone-pilot-%s.sh" % language
-    code = replace(code, "#   bash phone-pilot.sh      the first run", "#   bash %-20s the first run" % name)
-    code = replace(code, "\nset -u\nVERSION=", "\n# The messages are in %s. This file is made by languages/make.py from phone-pilot.sh, so changes belong there.\n\nset -u\nVERSION=" % about)
-    return name, replace(code, "/main/phone-pilot.sh\n", "/main/%s\n" % name)
+    name = "tapopus-%s.sh" % language
+    code = replace(code, "#   bash tapopus.sh          the first run", "#   bash %-20s the first run" % name)
+    code = replace(code, "\nset -u\nVERSION=", "\n# The messages are in %s. This file is made by languages/make.py from tapopus.sh, so changes belong there.\n\nset -u\nVERSION=" % about)
+    return name, replace(code, "/main/tapopus.sh\n", "/main/%s\n" % name)
 
 
 def make_hebrew():
-    """phone-pilot.sh, which here shows the Hebrew messages on every phone."""
+    """tapopus.sh, which here shows the Hebrew messages on every phone."""
     code = SOURCE.read_text(encoding="utf-8")
     code = replace(code, """, and the language of the phone decides which one shows.
 # PILOT_LANGUAGE=en or he decides it by hand. A _ is a space where a line may not break.
-# The scripts for one language, such as phone-pilot-ru.sh, are made from this file by languages/make.py. They have
+# The scripts for one language, such as tapopus-ru.sh, are made from this file by languages/make.py. They have
 # languages/messages.sh in the place of this part.
 """, """. This script always shows the Hebrew one.
 # A _ is a space where a line may not break.
@@ -176,8 +177,8 @@ def make(language):
 
 if __name__ == "__main__":
     old = []
-    for language in ["en", "he"] + sorted(p.stem for p in HERE.glob("*.txt")):
-        name, code = make(language)
+    scripts = [(SOURCE.name, SOURCE.read_text(encoding="utf-8"))] + [make(l) for l in ["en", "he"] + sorted(p.stem for p in HERE.glob("*.txt"))]
+    for name, code in scripts + [(name.replace("tapopus", OLD), code) for name, code in scripts]:
         path = HERE.parent / name
         if path.exists() and path.read_text(encoding="utf-8") == code:
             continue

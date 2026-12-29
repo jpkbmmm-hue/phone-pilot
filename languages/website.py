@@ -12,8 +12,8 @@ from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 
-BASE = "https://jpkbmmm-hue.github.io/phone-pilot/"
-REPO = "https://github.com/jpkbmmm-hue/phone-pilot"
+BASE = "https://jpkbmmm-hue.github.io/tapopus/"
+REPO = "https://github.com/jpkbmmm-hue/tapopus"
 FILES = {"en": "", "he": "he.html", "ru": "ru.html", "zh": "zh.html"}
 NAMES = {"en": "English", "he": "עברית", "ru": "Русский", "zh": "中文"}
 COMMANDS = ["phone set dark on", "phone look", "phone drag 270 540 270 270", 'phone tap "Start timer"']
@@ -21,7 +21,7 @@ TERMUX, API, WHERE = "https://f-droid.org/packages/com.termux/", "https://f-droi
 
 T = {}
 T["en"] = dict(
-    title="Claude controls your Android phone, no PC needed | phone-pilot",
+    title="Claude controls your Android phone, no PC needed | Tapopus",
     description="Free, open-source script: Claude becomes an AI agent on your Android phone. Write what you want, and it taps, types and changes settings. No computer, no root.",
     h1="Let Claude operate your Android phone",
     lead="Write what you want in the Claude app. Claude opens apps, taps, types, reads the screen and changes settings. It all runs on the phone itself: no computer, and root is optional.",
@@ -41,7 +41,7 @@ T["en"] = dict(
     install_h="Install",
     install=[("Install <a href=\"%s\">Termux from F-Droid</a>" % TERMUX, "The version from Google Play does not work. <a href=\"%s\">Termux:API</a> is recommended too: with it, Claude comes back quietly after the phone closed Termux. On Samsung, first turn off Auto Blocker." % API),
              ("Paste this line into Termux and press Enter", None),
-             ("Answer the questions", "The script installs everything and explains each step, also how to turn on wireless debugging and sign in to Claude. After that you only type <code>phone-pilot</code>.")],
+             ("Answer the questions", "The script installs everything and explains each step, also how to turn on wireless debugging and sign in to Claude. After that you only type <code>tapopus</code>.")],
     need_h="What you need",
     need=["A 64-bit phone with Android 11 or later and 3 GB of free space (Android 10 is enough with root)",
           "A Claude plan that includes Claude Code, and the Claude app on the phone",
@@ -58,17 +58,17 @@ T["en"] = dict(
     q_h="Questions",
     q=[("What is an AI agent for the phone?", "An AI that acts instead of only answering. Here it is Claude, made by Anthropic: it looks at the screen, decides on the next tap and checks the result, step by step, until the task is done."),
        ("Can Claude control an Android phone without a computer?", "Yes. The phone connects to itself through Android's own wireless debugging, which you approve on the screen. Claude Code runs in a small Linux inside Termux, and you talk to it from the Claude app. There is no computer in between, and this project has no server."),
-       ("Can I run Claude Code on Android?", "Yes. The script installs it in Termux for you. Besides operating the phone, it can write and run programs there, like on a computer. <code>phone-pilot chat</code> opens it right inside Termux, without the app."),
+       ("Can I run Claude Code on Android?", "Yes. The script installs it in Termux for you. Besides operating the phone, it can write and run programs there, like on a computer. <code>tapopus chat</code> opens it right inside Termux, without the app."),
        ("Does it need root?", "No. With root it also works without Wi-Fi and debugging, and from Android 10."),
        ("What does it cost?", "The script is free, under the MIT license. You need a Claude plan that includes Claude Code."),
        ("Which phones does it work on?", "So far it is used on one phone, a Redmi Note 12 with Android 15 (HyperOS 2). There are notes for Samsung and Xiaomi, but other phones were only tested on a pretend phone. Reports are very welcome, also when everything worked."),
-       ("Is it made by Anthropic?", "No. phone-pilot is an independent project and is not connected to Anthropic."),
+       ("Is it made by Anthropic?", "No. Tapopus is an independent project and is not connected to Anthropic."),
        ("In which languages can I use it?", "Write to Claude in your own language. The script, its questions and its messages exist in English, Hebrew, Russian and Chinese.")],
     share="Share",
     foot=["Code on GitHub", "Downloads", "Report a problem", "MIT license"],
-    foot_note="phone-pilot is an independent project. It is not made by Anthropic or connected to it.")
+    foot_note="Tapopus is an independent project. It is not made by Anthropic or connected to it. It used to be called phone-pilot.")
 T["he"] = dict(
-    title="Claude מפעיל את הטלפון שלך, בלי מחשב | phone-pilot",
+    title="Claude מפעיל את הטלפון שלך, בלי מחשב | Tapopus",
     description="סקריפט חינמי לאנדרואיד שהופך את Claude לסוכן AI בטלפון: כותבים מה לעשות, והוא פותח אפליקציות, לוחץ, מקליד ומשנה הגדרות. בלי מחשב, ורוט הוא לא חובה.",
     h1="Claude מפעיל את הטלפון שלך",
     lead="כותבים באפליקציית Claude מה לעשות, והוא פותח אפליקציות, לוחץ, מקליד, קורא את המסך ומשנה הגדרות. הכול רץ על הטלפון עצמו: בלי מחשב, ורוט הוא לא חובה.",
@@ -88,7 +88,7 @@ T["he"] = dict(
     install_h="התקנה",
     install=[("מתקינים את <a href=\"%s\">Termux מ-F-Droid</a>" % TERMUX, "הגרסה מ-Google Play לא מתאימה. מומלץ להוסיף גם את <a href=\"%s\">Termux:API</a>, כדי ש-Claude יוכל לחזור בשקט אחרי שהטלפון סגר את Termux. בסמסונג מכבים קודם את Auto Blocker." % API),
              ("מדביקים את השורה הזו ב-Termux ומקישים Enter", None),
-             ("עונים על השאלות", "הסקריפט מתקין הכול ומסביר כל שלב בעברית, גם איך מפעילים ניפוי באגים אלחוטי ואיך נכנסים לחשבון Claude. אחר כך כותבים רק <code>phone-pilot</code>.")],
+             ("עונים על השאלות", "הסקריפט מתקין הכול ומסביר כל שלב בעברית, גם איך מפעילים ניפוי באגים אלחוטי ואיך נכנסים לחשבון Claude. אחר כך כותבים רק <code>tapopus</code>.")],
     need_h="מה צריך",
     need=["טלפון 64 ביט עם אנדרואיד 11 ומעלה ו-3 ג'יגה פנויים (עם רוט מספיק אנדרואיד 10)",
           "מנוי Claude שכולל את Claude Code, ואפליקציית Claude בטלפון",
@@ -105,17 +105,17 @@ T["he"] = dict(
     q_h="שאלות",
     q=[("מה זה סוכן AI לטלפון?", "בינה מלאכותית שגם עושה, ולא רק עונה. כאן זה Claude (קלאוד) של Anthropic: הוא מסתכל על המסך, מחליט על הלחיצה הבאה ובודק את התוצאה, צעד אחר צעד, עד שהמשימה גמורה."),
        ("האם קלוד (Claude) יכול לשלוט בטלפון אנדרואיד בלי מחשב?", "כן. הטלפון מתחבר לעצמו דרך ניפוי הבאגים האלחוטי של אנדרואיד, שמאשרים על המסך. Claude Code רץ בלינוקס קטן בתוך Termux, ומדברים איתו מאפליקציית Claude. אין מחשב באמצע, ולפרויקט אין שרת משלו."),
-       ("אפשר להריץ Claude Code על אנדרואיד?", "כן. הסקריפט מתקין אותו ב-Termux. חוץ מלהפעיל את הטלפון, הוא יכול לכתוב ולהריץ שם תוכנות, כמו במחשב. <code>phone-pilot chat</code> פותח אותו בתוך Termux, בלי האפליקציה."),
+       ("אפשר להריץ Claude Code על אנדרואיד?", "כן. הסקריפט מתקין אותו ב-Termux. חוץ מלהפעיל את הטלפון, הוא יכול לכתוב ולהריץ שם תוכנות, כמו במחשב. <code>tapopus chat</code> פותח אותו בתוך Termux, בלי האפליקציה."),
        ("צריך רוט?", "לא. עם רוט זה עובד גם בלי Wi-Fi ובלי ניפוי באגים, וכבר מאנדרואיד 10."),
        ("כמה זה עולה?", "הסקריפט חינם, ברישיון MIT. צריך מנוי Claude שכולל את Claude Code."),
        ("באילו טלפונים זה עובד?", "בינתיים זה בשימוש בטלפון אחד, Redmi Note 12 עם אנדרואיד 15 (HyperOS 2). יש הסברים לסמסונג ולשיאומי, אבל טלפונים אחרים נבדקו רק על טלפון מדומה. דיווחים יעזרו מאוד, גם כשהכול עבד."),
-       ("זה של Anthropic?", "לא. phone-pilot הוא פרויקט עצמאי, והוא לא קשור ל-Anthropic."),
+       ("זה של Anthropic?", "לא. Tapopus הוא פרויקט עצמאי, והוא לא קשור ל-Anthropic."),
        ("באילו שפות אפשר להשתמש?", "ל-Claude כותבים בשפה שנוחה לך. הסקריפט, השאלות וההודעות שלו קיימים בעברית, באנגלית, ברוסית ובסינית.")],
     share="שיתוף",
     foot=["הקוד ב-GitHub", "הורדות", "דיווח על בעיה", "רישיון MIT"],
-    foot_note="phone-pilot הוא פרויקט עצמאי. הוא לא של Anthropic ולא קשור אליה.")
+    foot_note="Tapopus הוא פרויקט עצמאי. הוא לא של Anthropic ולא קשור אליה. בעבר הוא נקרא phone-pilot.")
 T["ru"] = dict(
-    title="Claude управляет телефоном на Android без компьютера | phone-pilot",
+    title="Claude управляет телефоном на Android без компьютера | Tapopus",
     description="Бесплатный скрипт: Claude становится ИИ-агентом на телефоне Android. Вы пишете, что сделать, а он нажимает, вводит текст и меняет настройки. Без компьютера и root.",
     h1="Claude управляет вашим телефоном на Android",
     lead="Вы пишете в приложении Claude, что нужно сделать, а Claude открывает приложения, нажимает, вводит текст, читает экран и меняет настройки. Всё работает на самом телефоне: компьютер не нужен, root необязателен.",
@@ -135,7 +135,7 @@ T["ru"] = dict(
     install_h="Установка",
     install=[("Установите <a href=\"%s\">Termux из F-Droid</a>" % TERMUX, "Версия из Google Play не подходит. Рекомендуется и <a href=\"%s\">Termux:API</a>: с ним Claude незаметно вернётся после того, как телефон закрыл Termux. На Samsung сначала выключите «Автоблокировка»." % API),
              ("Вставьте эту строку в Termux и нажмите Enter", None),
-             ("Ответьте на вопросы", "Скрипт всё установит и объяснит каждый шаг, в том числе как включить отладку по Wi-Fi и войти в Claude. Потом достаточно ввести <code>phone-pilot</code>.")],
+             ("Ответьте на вопросы", "Скрипт всё установит и объяснит каждый шаг, в том числе как включить отладку по Wi-Fi и войти в Claude. Потом достаточно ввести <code>tapopus</code>.")],
     need_h="Что понадобится",
     need=["64-битный телефон с Android 11 или новее и 3 ГБ свободного места (с root достаточно Android 10)",
           "Подписка Claude, в которую входит Claude Code, и приложение Claude на телефоне",
@@ -152,17 +152,17 @@ T["ru"] = dict(
     q_h="Вопросы",
     q=[("Что такое ИИ-агент для телефона?", "Это искусственный интеллект, который не только отвечает, но и действует. Здесь это Claude от Anthropic: он смотрит на экран, выбирает следующее нажатие и проверяет результат, шаг за шагом, пока задача не выполнена."),
        ("Может ли Claude управлять телефоном на Android без компьютера?", "Да. Телефон подключается сам к себе через отладку по Wi-Fi, которую вы разрешаете на экране. Claude Code работает в небольшом Linux внутри Termux, а вы общаетесь с ним из приложения Claude. Компьютера между ними нет, и своего сервера у проекта тоже нет."),
-       ("Можно ли запустить Claude Code на Android?", "Да. Скрипт сам установит его в Termux. Кроме управления телефоном он может писать и запускать там программы, как на компьютере. <code>phone-pilot chat</code> открывает его прямо в Termux, без приложения."),
+       ("Можно ли запустить Claude Code на Android?", "Да. Скрипт сам установит его в Termux. Кроме управления телефоном он может писать и запускать там программы, как на компьютере. <code>tapopus chat</code> открывает его прямо в Termux, без приложения."),
        ("Нужен ли root?", "Нет. С root всё работает и без Wi-Fi и отладки, начиная с Android 10."),
        ("Сколько это стоит?", "Скрипт бесплатный, лицензия MIT. Нужна подписка Claude, в которую входит Claude Code."),
        ("На каких телефонах это работает?", "Пока это используется на одном телефоне, Redmi Note 12 с Android 15 (HyperOS 2). Есть подсказки для Samsung и Xiaomi, но другие телефоны проверены только на имитации. Сообщения с других телефонов очень помогут, даже если всё сработало."),
-       ("Это проект Anthropic?", "Нет. phone-pilot: независимый проект, не связанный с Anthropic."),
+       ("Это проект Anthropic?", "Нет. Tapopus: независимый проект, не связанный с Anthropic."),
        ("На каких языках это работает?", "Пишите Claude на своём языке. Скрипт, его вопросы и сообщения есть на русском, английском, иврите и китайском.")],
     share="Поделиться",
     foot=["Код на GitHub", "Скачать", "Сообщить о проблеме", "Лицензия MIT"],
-    foot_note="phone-pilot: независимый проект. Он не создан компанией Anthropic и не связан с ней.")
+    foot_note="Tapopus: независимый проект. Он не создан компанией Anthropic и не связан с ней. Раньше он назывался phone-pilot.")
 T["zh"] = dict(
-    title="让 Claude 操作你的安卓手机，不需要电脑 | phone-pilot",
+    title="让 Claude 操作你的安卓手机，不需要电脑 | Tapopus",
     description="免费开源脚本，让 Claude 成为 Android（安卓）手机上的 AI 智能体：写下要做的事，它就会打开应用、点击、输入、更改设置。不需要电脑，也不一定需要 root。",
     h1="让 Claude 操作你的安卓手机",
     lead="在 Claude 应用里写下要做的事，Claude 就会打开应用、点击、输入文字、读取屏幕、更改设置。一切都在手机本身运行：不需要电脑，也不一定需要 root。",
@@ -182,7 +182,7 @@ T["zh"] = dict(
     install_h="安装",
     install=[("从 F-Droid 安装 <a href=\"%s\">Termux</a>" % TERMUX, "Google Play 版不能用。推荐再安装 <a href=\"%s\">Termux:API</a>，这样手机关闭 Termux 之后，Claude 可以在后台自动恢复。三星手机请先关闭 Auto Blocker（自动拦截）。" % API),
              ("把这一行粘贴到 Termux 里，然后按回车键", None),
-             ("回答几个问题", "脚本会安装所需的一切，并说明每个步骤，包括打开无线调试和登录 Claude。以后只需输入 <code>phone-pilot</code>。")],
+             ("回答几个问题", "脚本会安装所需的一切，并说明每个步骤，包括打开无线调试和登录 Claude。以后只需输入 <code>tapopus</code>。")],
     need_h="需要什么",
     need=["64 位手机，Android 11 或更高版本，3 GB 可用空间（有 root 时 Android 10 也可以）",
           "包含 Claude Code 的 Claude 订阅，以及手机上的 Claude 应用",
@@ -199,15 +199,15 @@ T["zh"] = dict(
     q_h="常见问题",
     q=[("什么是手机上的 AI 智能体？", "它不只是回答问题，还会动手操作。这里用的是 Anthropic 的 Claude：它查看屏幕，决定下一步点哪里，再检查结果，一步一步直到任务完成。"),
        ("没有电脑，Claude 能控制安卓手机吗？", "能。手机通过 Android 自带的无线调试连接到自己，由你在屏幕上授权。Claude Code 在 Termux 内的一个小型 Linux 里运行，你在 Claude 应用里和它对话。中间没有电脑，本项目也没有服务器。"),
-       ("能在安卓手机上运行 Claude Code 吗？", "能。脚本会替你在 Termux 里安装。除了操作手机，它还能像在电脑上一样编写和运行程序。<code>phone-pilot chat</code> 可以不用应用，直接在 Termux 里打开它。"),
+       ("能在安卓手机上运行 Claude Code 吗？", "能。脚本会替你在 Termux 里安装。除了操作手机，它还能像在电脑上一样编写和运行程序。<code>tapopus chat</code> 可以不用应用，直接在 Termux 里打开它。"),
        ("需要 root 吗？", "不需要。有 root 时，没有 Wi-Fi 和调试也能用，而且 Android 10 就可以。"),
        ("要花多少钱？", "脚本免费，采用 MIT 许可证。你需要包含 Claude Code 的 Claude 订阅。"),
        ("支持哪些手机？", "到目前为止只在一部手机上使用：Redmi Note 12，Android 15（HyperOS 2）。有针对三星和小米的说明，但其他手机只在模拟的手机上测试过。非常欢迎反馈，一切正常时也一样。"),
-       ("这是 Anthropic 的产品吗？", "不是。phone-pilot 是独立项目，与 Anthropic 没有关联。"),
+       ("这是 Anthropic 的产品吗？", "不是。Tapopus 是独立项目，与 Anthropic 没有关联。"),
        ("可以用哪些语言？", "用你自己的语言给 Claude 写就行。脚本本身、它的问题和提示有中文、英文、希伯来文和俄文版本。")],
     share="分享",
     foot=["GitHub 上的代码", "下载", "反馈问题", "MIT 许可证"],
-    foot_note="phone-pilot 是一个独立项目，不是 Anthropic 的产品，与 Anthropic 也没有关联。")
+    foot_note="Tapopus 是一个独立项目，不是 Anthropic 的产品，与 Anthropic 也没有关联。它以前叫 phone-pilot。")
 
 
 def ruler(right):
@@ -232,10 +232,10 @@ def page(lang):
     t = T[lang]
     e = lambda s: html.escape(s, quote=True)
     url = BASE + FILES[lang]
-    command = "curl -fsSLO https://raw.githubusercontent.com/jpkbmmm-hue/phone-pilot/main/phone-pilot-%s.sh && bash phone-pilot-%s.sh" % (lang, lang)
+    command = "curl -fsSLO https://raw.githubusercontent.com/jpkbmmm-hue/tapopus/main/tapopus-%s.sh && bash tapopus-%s.sh" % (lang, lang)
     shown = e(command).replace("/", "/<wbr>")
     line = '<div class="line"><code>%s</code><button type="button" data-done="%s">%s</button></div>' % (shown, e(t["copied"]), e(t["copy"]))
-    data = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "phone-pilot", "description": t["description"], "url": url, "inLanguage": lang,
+    data = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Tapopus", "description": t["description"], "url": url, "inLanguage": lang,
             "image": BASE + "social.png", "operatingSystem": "Android 11+", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": True,
             "license": REPO + "/blob/main/LICENSE", "downloadUrl": REPO + "/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
     links = "\n".join('    <a href="%s" lang="%s" hreflang="%s"%s>%s</a>' % (FILES[l] or "./", l, l, ' aria-current="page"' if l == lang else "", NAMES[l]) for l in FILES)
@@ -255,7 +255,7 @@ def page(lang):
 {other}
 <link rel="alternate" hreflang="x-default" href="{BASE}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="phone-pilot">
+<meta property="og:site_name" content="Tapopus">
 <meta property="og:title" content="{e(t["h1"])}">
 <meta property="og:description" content="{e(t["description"])}">
 <meta property="og:url" content="{url}">
@@ -269,7 +269,7 @@ def page(lang):
 </head>
 <body>
 <nav>
-  <a class="name" href="{FILES[lang] or "./"}">phone-pilot</a>
+  <a class="name" href="{FILES[lang] or "./"}">Tapopus</a>
   <div>
 {links}
   </div>

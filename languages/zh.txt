@@ -1,5 +1,5 @@
-# The messages of phone-pilot in simplified Chinese. languages/make.py puts them into phone-pilot-zh.sh.
-# First a message in English, exactly as it is in phone-pilot.sh, and below it the translation. The values, such as $n, and
+# The messages of tapopus in simplified Chinese. languages/make.py puts them into tapopus-zh.sh.
+# First a message in English, exactly as it is in tapopus.sh, and below it the translation. The values, such as $n, and
 # the commands have to be in both. A _ is a space where a line may not break.
 # "yes" and "no" are what people type here, besides y and n.
 
@@ -20,8 +20,8 @@ Type a number from 1 to $n.
 A few short questions
 几个简短的问题
 
-Type a number and press Enter. Enter alone takes the option in bold. You can change all of it later with phone-pilot_settings
-输入数字，然后按回车键（Enter）。直接按回车键会选择粗体的选项。以后可以用 phone-pilot_settings 更改所有选择。
+Type a number and press Enter. Enter alone takes the option in bold. You can change all of it later with tapopus_settings
+输入数字，然后按回车键（Enter）。直接按回车键会选择粗体的选项。以后可以用 tapopus_settings 更改所有选择。
 
 This phone is rooted ($ROOT_APP). Use that?
 这部手机已有 root 权限（${ROOT_APP}）。要使用它吗？
@@ -98,8 +98,8 @@ The code is right, and it is saved.
 The code is saved. Whether it is right shows the first time that Claude uses it.
 密码已保存。Claude 第一次使用时才能知道它对不对。
 
-Too many wrong codes were entered, so Android takes none now. Try again later: phone-pilot_unlock
-输错密码的次数太多，Android 现在不接受任何密码。请稍后再试：phone-pilot_unlock
+Too many wrong codes were entered, so Android takes none now. Try again later: tapopus_unlock
+输错密码的次数太多，Android 现在不接受任何密码。请稍后再试：tapopus_unlock
 
 This is not the code of the lock.
 这不是锁屏密码。
@@ -107,8 +107,8 @@ This is not the code of the lock.
 After the phone was turned off and on, you unlock it once yourself, because Android does not start Termux before that.
 手机关机再开机后，需要你自己解锁一次，因为在那之前 Android 不会启动 Termux。
 
-No code was saved, so you unlock the phone yourself. To change that: phone-pilot_unlock
-没有保存密码，所以由你自己解锁手机。要更改，请运行：phone-pilot_unlock
+No code was saved, so you unlock the phone yourself. To change that: tapopus_unlock
+没有保存密码，所以由你自己解锁手机。要更改，请运行：tapopus_unlock
 
 When should the phone be connected to Claude?
 手机什么时候与 Claude 保持连接？
@@ -131,8 +131,8 @@ After every restart the phone needs Wi-Fi once, and from then on it stays connec
 Start Claude automatically after the phone is turned on?
 手机开机后自动启动 Claude 吗？
 
-No. I start it when I want to, with phone-pilot
-不自动启动。需要时用 phone-pilot 命令启动
+No. I start it when I want to, with tapopus
+不自动启动。需要时用 tapopus 命令启动
 
 Yes, in the background. This needs the app Termux:Boot from f-droid.org
 自动在后台启动。需要安装 f-droid.org 上的 Termux:Boot 应用
@@ -397,11 +397,11 @@ Everything is installed already.
 This is the long step. Better leave the screen on.
 这一步时间较长。建议保持屏幕亮着。
 
-The download of $image failed. Check the internet connection and run this again. To choose another Linux: phone-pilot_settings
-下载 $image 失败。请检查网络连接，然后重新运行。要选择其他 Linux：phone-pilot_settings
+The download of $image failed. Check the internet connection and run this again. To choose another Linux: tapopus_settings
+下载 $image 失败。请检查网络连接，然后重新运行。要选择其他 Linux：tapopus_settings
 
-Installing what is needed in this Linux failed. Run this again, or choose another Linux: phone-pilot_settings
-在这个 Linux 中安装所需组件失败。请重新运行，或者选择其他 Linux：phone-pilot_settings
+Installing what is needed in this Linux failed. Run this again, or choose another Linux: tapopus_settings
+在这个 Linux 中安装所需组件失败。请重新运行，或者选择其他 Linux：tapopus_settings
 
 Installing Claude Code failed. Run this again.
 安装 Claude Code 失败。请重新运行。
@@ -441,8 +441,8 @@ If the browser shows a code, copy it, press and hold here, choose Paste and pres
 Press Enter to go on.
 按回车键继续。
 
-The sign-in was not finished. Run again: phone-pilot
-登录没有完成。请重新运行：phone-pilot
+The sign-in was not finished. Run again: tapopus
+登录没有完成。请重新运行：tapopus
 
 The account is connected.
 账号已登录。
@@ -482,23 +482,23 @@ Termux 需要在后台保持打开。要停止全部，请回到这里，先按 
 Claude ended several times in a row. The error is shown above.
 Claude 连续退出了几次。错误信息显示在上面。
 
-To check everything: phone-pilot_check. You can also talk to Claude right here, without the app: phone-pilot_chat
-检查所有功能：phone-pilot_check。也可以不用应用，直接在这里与 Claude 对话：phone-pilot_chat
+To check everything: tapopus_check. You can also talk to Claude right here, without the app: tapopus_chat
+检查所有功能：tapopus_check。也可以不用应用，直接在这里与 Claude 对话：tapopus_chat
 
-Claude stopped, and the connection is off. To start again: phone-pilot
-Claude 已停止，连接已关闭。重新启动：phone-pilot
+Claude stopped, and the connection is off. To start again: tapopus
+Claude 已停止，连接已关闭。重新启动：tapopus
 
-Claude stopped. To start again: phone-pilot
-Claude 已停止。重新启动：phone-pilot
+Claude stopped. To start again: tapopus
+Claude 已停止。重新启动：tapopus
 
-The lasting connection to the phone stays open. To close it: phone-pilot_stop
-与手机的持久连接仍然打开。要关闭它：phone-pilot_stop
+The lasting connection to the phone stays open. To close it: tapopus_stop
+与手机的持久连接仍然打开。要关闭它：tapopus_stop
 
 A fixed ADB port (${port#* }) stays open on the phone. This script did not open it, so it does not close it either. It closes when the phone is turned off and on.
 手机上仍开放着一个固定的 ADB 端口（${port#* }）。它不是这个脚本打开的，所以脚本也不会关闭它。手机关机再开机之后，它就会关闭。
 
-The connection to the phone is still on. To turn it off: phone-pilot_stop
-与手机的连接仍然打开。要关闭它：phone-pilot_stop
+The connection to the phone is still on. To turn it off: tapopus_stop
+与手机的连接仍然打开。要关闭它：tapopus_stop
 
 Claude is already running in the background, and now you see it. To leave without stopping it, press CTRL and then b, and after that d.
 Claude 已经在后台运行，现在你会看到它。要离开而不停止它，请先按 CTRL 再按 b，然后按 d。
@@ -506,28 +506,28 @@ Claude 已经在后台运行，现在你会看到它。要离开而不停止它�
 Claude is already running in another window of Termux.
 Claude 已经在 Termux 的另一个窗口中运行。
 
-To stop it: phone-pilot_stop
-要停止它：phone-pilot_stop
+To stop it: tapopus_stop
+要停止它：tapopus_stop
 
-Claude is still running, but the window that started it is gone. Stop it first, and then start again: phone-pilot_stop
-Claude 仍在运行，但启动它的窗口已经不在了。请先停止它，然后重新启动：phone-pilot_stop
+Claude is still running, but the window that started it is gone. Stop it first, and then start again: tapopus_stop
+Claude 仍在运行，但启动它的窗口已经不在了。请先停止它，然后重新启动：tapopus_stop
 
 # ---------------- coming back
 
 Claude has stopped
 Claude 已停止
 
-The phone closed Termux again and again. To start Claude, open Termux and type: phone-pilot
-手机反复关闭了 Termux。要启动 Claude，请打开 Termux 并输入：phone-pilot
+The phone closed Termux again and again. To start Claude, open Termux and type: tapopus
+手机反复关闭了 Termux。要启动 Claude，请打开 Termux 并输入：tapopus
 
-The phone closed Termux 7 times within an hour, so Claude does not start again by itself. To start it: phone-pilot
-手机在一小时内关闭了 Termux 7 次，所以 Claude 不再自动启动。要启动它：phone-pilot
+The phone closed Termux 7 times within an hour, so Claude does not start again by itself. To start it: tapopus
+手机在一小时内关闭了 Termux 7 次，所以 Claude 不再自动启动。要启动它：tapopus
 
 Claude was cut off, and now it starts again in the background.
 Claude 被中断了，现在正在后台重新启动。
 
-To see it: phone-pilot
-要查看它：phone-pilot
+To see it: tapopus
+要查看它：tapopus
 
 Claude is waiting for a connection
 Claude 正在等待连接
@@ -546,17 +546,17 @@ Close the lasting connection to the phone too? The next start will need Wi-Fi on
 Claude is still running with the previous settings. Restart it? Type y, or press Enter to leave that for the next time.
 Claude 目前还在用之前的设置运行。要重新启动它吗？输入 y 重新启动，直接按回车键则留到下次。
 
-The new settings work from the next start: phone-pilot
-新设置从下次启动开始生效：phone-pilot
+The new settings work from the next start: tapopus
+新设置从下次启动开始生效：tapopus
 
-Nothing is installed yet. Run first: phone-pilot
-还没有安装任何东西。请先运行：phone-pilot
+Nothing is installed yet. Run first: tapopus
+还没有安装任何东西。请先运行：tapopus
 
-The new version has to start first: phone-pilot_stop and then phone-pilot
-请先启动新版本：先运行 phone-pilot_stop，再运行 phone-pilot
+The new version has to start first: tapopus_stop and then tapopus
+请先启动新版本：先运行 tapopus_stop，再运行 tapopus
 
-Checking phone-pilot $VERSION
-正在检查 phone-pilot $VERSION
+Checking tapopus $VERSION
+正在检查 tapopus $VERSION
 
 full control
 完全控制
@@ -627,8 +627,8 @@ OK: Claude Code and the account
 Not OK: Claude Code or the sign-in
 异常：Claude Code 或账号登录
 
-When something is not OK, run phone-pilot again and answer what it asks.
-如果有异常，请重新运行 phone-pilot，并按提示回答。
+When something is not OK, run tapopus again and answer what it asks.
+如果有异常，请重新运行 tapopus，并按提示回答。
 
 There is nothing to show yet.
 还没有可显示的内容。
@@ -648,11 +648,11 @@ The new version could not be saved.
 Version $version is installed.
 版本 $version 已安装。
 
-Claude runs with the previous version until you restart it: phone-pilot_stop and then phone-pilot
-Claude 在重新启动之前仍使用旧版本：先运行 phone-pilot_stop，再运行 phone-pilot
+Claude runs with the previous version until you restart it: tapopus_stop and then tapopus
+Claude 在重新启动之前仍使用旧版本：先运行 tapopus_stop，再运行 tapopus
 
-To start: phone-pilot
-启动：phone-pilot
+To start: tapopus
+启动：tapopus
 
 Remove Claude from the phone and put the settings back? Everything inside Claude's Linux will be deleted. Type y to agree.
 要从手机上移除 Claude 并恢复原来的设置吗？Claude 的 Linux 里的所有内容都会被删除。输入 y 表示同意。
@@ -675,29 +675,29 @@ Removed.
 You can also turn off the developer options in the settings, and uninstall Termux if you do not need it any more.
 你还可以在设置中关闭开发者选项。如果不再需要 Termux，也可以卸载它。
 
-phone-pilot - start Claude
-phone-pilot - 启动 Claude
+tapopus - start Claude
+tapopus - 启动 Claude
 
-phone-pilot_settings - answer the questions again: how much control, which connection, which Linux
-phone-pilot_settings - 重新回答问题：控制权、连接方式、Linux 版本
+tapopus_settings - answer the questions again: how much control, which connection, which Linux
+tapopus_settings - 重新回答问题：控制权、连接方式、Linux 版本
 
-phone-pilot_unlock - may Claude open a lock that has a code, and with which code
-phone-pilot_unlock - 是否允许 Claude 解开有密码的锁屏，以及用哪个密码
+tapopus_unlock - may Claude open a lock that has a code, and with which code
+tapopus_unlock - 是否允许 Claude 解开有密码的锁屏，以及用哪个密码
 
-phone-pilot_chat - talk to Claude here, without the app
-phone-pilot_chat - 不用应用，直接在这里与 Claude 对话
+tapopus_chat - talk to Claude here, without the app
+tapopus_chat - 不用应用，直接在这里与 Claude 对话
 
-phone-pilot_check - see whether everything works
-phone-pilot_check - 检查一切是否正常
+tapopus_check - see whether everything works
+tapopus_check - 检查一切是否正常
 
-phone-pilot_log - what Claude did on the phone, and what went wrong
-phone-pilot_log - 查看 Claude 在手机上做了什么，以及哪里出了问题
+tapopus_log - what Claude did on the phone, and what went wrong
+tapopus_log - 查看 Claude 在手机上做了什么，以及哪里出了问题
 
-phone-pilot_update - get the newest version
-phone-pilot_update - 获取最新版本
+tapopus_update - get the newest version
+tapopus_update - 获取最新版本
 
-phone-pilot_stop - stop everything
-phone-pilot_stop - 全部停止
+tapopus_stop - stop everything
+tapopus_stop - 全部停止
 
-phone-pilot_uninstall - remove it and put the settings back
-phone-pilot_uninstall - 移除并恢复原来的设置
+tapopus_uninstall - remove it and put the settings back
+tapopus_uninstall - 移除并恢复原来的设置

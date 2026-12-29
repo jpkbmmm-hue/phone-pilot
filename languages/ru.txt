@@ -1,5 +1,5 @@
-# The messages of phone-pilot in Russian. languages/make.py puts them into phone-pilot-ru.sh.
-# First a message in English, exactly as it is in phone-pilot.sh, and below it the translation. The values, such as $n, and
+# The messages of tapopus in Russian. languages/make.py puts them into tapopus-ru.sh.
+# First a message in English, exactly as it is in tapopus.sh, and below it the translation. The values, such as $n, and
 # the commands have to be in both. A _ is a space where a line may not break.
 # "yes" and "no" are what people type here, besides y and n.
 
@@ -20,8 +20,8 @@ Type a number from 1 to $n.
 A few short questions
 Несколько коротких вопросов
 
-Type a number and press Enter. Enter alone takes the option in bold. You can change all of it later with phone-pilot_settings
-Введите номер и нажмите Enter. Просто Enter выбирает вариант, выделенный жирным. Всё это можно потом изменить командой phone-pilot_settings
+Type a number and press Enter. Enter alone takes the option in bold. You can change all of it later with tapopus_settings
+Введите номер и нажмите Enter. Просто Enter выбирает вариант, выделенный жирным. Всё это можно потом изменить командой tapopus_settings
 
 This phone is rooted ($ROOT_APP). Use that?
 На этом телефоне есть root ($ROOT_APP). Использовать его?
@@ -98,8 +98,8 @@ The code is right, and it is saved.
 The code is saved. Whether it is right shows the first time that Claude uses it.
 Код сохранён. Верный ли он, станет видно, когда Claude воспользуется им в первый раз.
 
-Too many wrong codes were entered, so Android takes none now. Try again later: phone-pilot_unlock
-Неверный код вводили слишком много раз, поэтому сейчас Android не принимает никакой. Попробуйте позже: phone-pilot_unlock
+Too many wrong codes were entered, so Android takes none now. Try again later: tapopus_unlock
+Неверный код вводили слишком много раз, поэтому сейчас Android не принимает никакой. Попробуйте позже: tapopus_unlock
 
 This is not the code of the lock.
 Это не код блокировки.
@@ -107,8 +107,8 @@ This is not the code of the lock.
 After the phone was turned off and on, you unlock it once yourself, because Android does not start Termux before that.
 После выключения и включения телефона вы один раз разблокируете его сами, потому что до этого Android не запускает Termux.
 
-No code was saved, so you unlock the phone yourself. To change that: phone-pilot_unlock
-Код не сохранён, поэтому телефон вы разблокируете сами. Чтобы это изменить: phone-pilot_unlock
+No code was saved, so you unlock the phone yourself. To change that: tapopus_unlock
+Код не сохранён, поэтому телефон вы разблокируете сами. Чтобы это изменить: tapopus_unlock
 
 When should the phone be connected to Claude?
 Когда телефон должен быть подключён к Claude?
@@ -131,8 +131,8 @@ After every restart the phone needs Wi-Fi once, and from then on it stays connec
 Start Claude automatically after the phone is turned on?
 Запускать Claude автоматически после включения телефона?
 
-No. I start it when I want to, with phone-pilot
-Нет. Запускать вручную командой phone-pilot
+No. I start it when I want to, with tapopus
+Нет. Запускать вручную командой tapopus
 
 Yes, in the background. This needs the app Termux:Boot from f-droid.org
 Да, в фоне. Для этого нужно приложение Termux:Boot с сайта f-droid.org
@@ -397,11 +397,11 @@ Everything is installed already.
 This is the long step. Better leave the screen on.
 Это долгий шаг. Лучше не выключать экран.
 
-The download of $image failed. Check the internet connection and run this again. To choose another Linux: phone-pilot_settings
-Не удалось скачать $image. Проверьте подключение к интернету и запустите снова. Выбрать другой Linux: phone-pilot_settings
+The download of $image failed. Check the internet connection and run this again. To choose another Linux: tapopus_settings
+Не удалось скачать $image. Проверьте подключение к интернету и запустите снова. Выбрать другой Linux: tapopus_settings
 
-Installing what is needed in this Linux failed. Run this again, or choose another Linux: phone-pilot_settings
-Не удалось установить в этом Linux всё, что нужно. Запустите снова или выберите другой Linux: phone-pilot_settings
+Installing what is needed in this Linux failed. Run this again, or choose another Linux: tapopus_settings
+Не удалось установить в этом Linux всё, что нужно. Запустите снова или выберите другой Linux: tapopus_settings
 
 Installing Claude Code failed. Run this again.
 Не удалось установить Claude Code. Запустите снова.
@@ -441,8 +441,8 @@ If the browser shows a code, copy it, press and hold here, choose Paste and pres
 Press Enter to go on.
 Нажмите Enter, чтобы продолжить.
 
-The sign-in was not finished. Run again: phone-pilot
-Вход не завершён. Запустите снова: phone-pilot
+The sign-in was not finished. Run again: tapopus
+Вход не завершён. Запустите снова: tapopus
 
 The account is connected.
 Аккаунт подключён.
@@ -482,23 +482,23 @@ Termux должен оставаться открытым в фоне. Чтоб�
 Claude ended several times in a row. The error is shown above.
 Claude завершился несколько раз подряд. Ошибка показана выше.
 
-To check everything: phone-pilot_check. You can also talk to Claude right here, without the app: phone-pilot_chat
-Проверить всё: phone-pilot_check. Можно также говорить с Claude прямо здесь, без приложения: phone-pilot_chat
+To check everything: tapopus_check. You can also talk to Claude right here, without the app: tapopus_chat
+Проверить всё: tapopus_check. Можно также говорить с Claude прямо здесь, без приложения: tapopus_chat
 
-Claude stopped, and the connection is off. To start again: phone-pilot
-Claude остановлен, подключение выключено. Запустить снова: phone-pilot
+Claude stopped, and the connection is off. To start again: tapopus
+Claude остановлен, подключение выключено. Запустить снова: tapopus
 
-Claude stopped. To start again: phone-pilot
-Claude остановлен. Запустить снова: phone-pilot
+Claude stopped. To start again: tapopus
+Claude остановлен. Запустить снова: tapopus
 
-The lasting connection to the phone stays open. To close it: phone-pilot_stop
-Постоянное подключение к телефону остаётся открытым. Закрыть его: phone-pilot_stop
+The lasting connection to the phone stays open. To close it: tapopus_stop
+Постоянное подключение к телефону остаётся открытым. Закрыть его: tapopus_stop
 
 A fixed ADB port (${port#* }) stays open on the phone. This script did not open it, so it does not close it either. It closes when the phone is turned off and on.
 На телефоне остаётся открытым постоянный порт ADB (${port#* }). Этот скрипт его не открывал, поэтому и не закрывает. Порт закроется, когда телефон выключат и включат.
 
-The connection to the phone is still on. To turn it off: phone-pilot_stop
-Подключение к телефону ещё включено. Выключить его: phone-pilot_stop
+The connection to the phone is still on. To turn it off: tapopus_stop
+Подключение к телефону ещё включено. Выключить его: tapopus_stop
 
 Claude is already running in the background, and now you see it. To leave without stopping it, press CTRL and then b, and after that d.
 Claude уже работает в фоне, сейчас вы его увидите. Чтобы выйти, не останавливая его, нажмите CTRL, затем b, а после этого d.
@@ -506,28 +506,28 @@ Claude уже работает в фоне, сейчас вы его увиди�
 Claude is already running in another window of Termux.
 Claude уже работает в другом окне Termux.
 
-To stop it: phone-pilot_stop
-Остановить его: phone-pilot_stop
+To stop it: tapopus_stop
+Остановить его: tapopus_stop
 
-Claude is still running, but the window that started it is gone. Stop it first, and then start again: phone-pilot_stop
-Claude ещё работает, но окно, из которого его запустили, закрыто. Сначала остановите его, а потом запустите снова: phone-pilot_stop
+Claude is still running, but the window that started it is gone. Stop it first, and then start again: tapopus_stop
+Claude ещё работает, но окно, из которого его запустили, закрыто. Сначала остановите его, а потом запустите снова: tapopus_stop
 
 # ---------------- coming back
 
 Claude has stopped
 Claude остановился
 
-The phone closed Termux again and again. To start Claude, open Termux and type: phone-pilot
-Телефон снова и снова закрывал Termux. Чтобы запустить Claude, откройте Termux и введите: phone-pilot
+The phone closed Termux again and again. To start Claude, open Termux and type: tapopus
+Телефон снова и снова закрывал Termux. Чтобы запустить Claude, откройте Termux и введите: tapopus
 
-The phone closed Termux 7 times within an hour, so Claude does not start again by itself. To start it: phone-pilot
-Телефон закрыл Termux 7 раз за час, поэтому Claude больше не запускается сам. Запустить его: phone-pilot
+The phone closed Termux 7 times within an hour, so Claude does not start again by itself. To start it: tapopus
+Телефон закрыл Termux 7 раз за час, поэтому Claude больше не запускается сам. Запустить его: tapopus
 
 Claude was cut off, and now it starts again in the background.
 Работа Claude прервалась, и сейчас он снова запускается в фоне.
 
-To see it: phone-pilot
-Посмотреть на него: phone-pilot
+To see it: tapopus
+Посмотреть на него: tapopus
 
 Claude is waiting for a connection
 Claude ждёт подключения
@@ -546,17 +546,17 @@ Close the lasting connection to the phone too? The next start will need Wi-Fi on
 Claude is still running with the previous settings. Restart it? Type y, or press Enter to leave that for the next time.
 Claude сейчас работает с прежними настройками. Перезапустить его? Введите «да» или нажмите Enter, чтобы оставить это до следующего раза.
 
-The new settings work from the next start: phone-pilot
-Новые настройки действуют со следующего запуска: phone-pilot
+The new settings work from the next start: tapopus
+Новые настройки действуют со следующего запуска: tapopus
 
-Nothing is installed yet. Run first: phone-pilot
-Ещё ничего не установлено. Сначала запустите: phone-pilot
+Nothing is installed yet. Run first: tapopus
+Ещё ничего не установлено. Сначала запустите: tapopus
 
-The new version has to start first: phone-pilot_stop and then phone-pilot
-Сначала запустите новую версию: phone-pilot_stop, а затем phone-pilot
+The new version has to start first: tapopus_stop and then tapopus
+Сначала запустите новую версию: tapopus_stop, а затем tapopus
 
-Checking phone-pilot $VERSION
-Проверка phone-pilot $VERSION
+Checking tapopus $VERSION
+Проверка tapopus $VERSION
 
 full control
 полный контроль
@@ -627,8 +627,8 @@ OK: Claude Code and the account
 Not OK: Claude Code or the sign-in
 Не работает: Claude Code или вход в аккаунт
 
-When something is not OK, run phone-pilot again and answer what it asks.
-Если что-то не работает, снова запустите phone-pilot и ответьте на его вопросы.
+When something is not OK, run tapopus again and answer what it asks.
+Если что-то не работает, снова запустите tapopus и ответьте на его вопросы.
 
 There is nothing to show yet.
 Пока нечего показывать.
@@ -648,11 +648,11 @@ The new version could not be saved.
 Version $version is installed.
 Версия $version установлена.
 
-Claude runs with the previous version until you restart it: phone-pilot_stop and then phone-pilot
-Claude работает с прежней версией, пока его не перезапустят: phone-pilot_stop, а затем phone-pilot
+Claude runs with the previous version until you restart it: tapopus_stop and then tapopus
+Claude работает с прежней версией, пока его не перезапустят: tapopus_stop, а затем tapopus
 
-To start: phone-pilot
-Запустить: phone-pilot
+To start: tapopus
+Запустить: tapopus
 
 Remove Claude from the phone and put the settings back? Everything inside Claude's Linux will be deleted. Type y to agree.
 Удалить Claude с телефона и вернуть прежние настройки? Всё, что есть внутри Linux для Claude, будет удалено. Введите «да», чтобы согласиться.
@@ -675,29 +675,29 @@ Removed.
 You can also turn off the developer options in the settings, and uninstall Termux if you do not need it any more.
 Можно ещё выключить параметры разработчика в настройках и удалить Termux, если он больше не нужен.
 
-phone-pilot - start Claude
-phone-pilot - запустить Claude
+tapopus - start Claude
+tapopus - запустить Claude
 
-phone-pilot_settings - answer the questions again: how much control, which connection, which Linux
-phone-pilot_settings - заново ответить на вопросы: какой контроль, какое подключение, какой Linux
+tapopus_settings - answer the questions again: how much control, which connection, which Linux
+tapopus_settings - заново ответить на вопросы: какой контроль, какое подключение, какой Linux
 
-phone-pilot_unlock - may Claude open a lock that has a code, and with which code
-phone-pilot_unlock - можно ли Claude снимать блокировку с кодом, и с каким кодом
+tapopus_unlock - may Claude open a lock that has a code, and with which code
+tapopus_unlock - можно ли Claude снимать блокировку с кодом, и с каким кодом
 
-phone-pilot_chat - talk to Claude here, without the app
-phone-pilot_chat - говорить с Claude здесь, без приложения
+tapopus_chat - talk to Claude here, without the app
+tapopus_chat - говорить с Claude здесь, без приложения
 
-phone-pilot_check - see whether everything works
-phone-pilot_check - проверить, всё ли работает
+tapopus_check - see whether everything works
+tapopus_check - проверить, всё ли работает
 
-phone-pilot_log - what Claude did on the phone, and what went wrong
-phone-pilot_log - что Claude делал на телефоне и что пошло не так
+tapopus_log - what Claude did on the phone, and what went wrong
+tapopus_log - что Claude делал на телефоне и что пошло не так
 
-phone-pilot_update - get the newest version
-phone-pilot_update - скачать самую новую версию
+tapopus_update - get the newest version
+tapopus_update - скачать самую новую версию
 
-phone-pilot_stop - stop everything
-phone-pilot_stop - всё остановить
+tapopus_stop - stop everything
+tapopus_stop - всё остановить
 
-phone-pilot_uninstall - remove it and put the settings back
-phone-pilot_uninstall - удалить и вернуть прежние настройки
+tapopus_uninstall - remove it and put the settings back
+tapopus_uninstall - удалить и вернуть прежние настройки
