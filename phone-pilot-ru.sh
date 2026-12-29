@@ -1,24 +1,25 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# phone-pilot: lets Claude operate this Android phone.
+# tapopus: lets Claude operate this Android phone.
 # No computer is needed, and root is optional. Run it in Termux (from F-Droid):
 #
-#   bash phone-pilot-ru.sh    the first run: asks a few questions, installs everything, and starts
-#   phone-pilot              starts again
-#   phone-pilot help         everything else it can do
+#   bash tapopus-ru.sh        the first run: asks a few questions, installs everything, and starts
+#   tapopus                  starts again
+#   tapopus help             everything else it can do
 #
 # How it works: the phone connects to itself, either through Android's own debugging, which you
 # approve on the screen, or through root. Claude Code runs in a small Linux inside Termux, and
 # you talk to it from the Claude app. This is not made by Anthropic.
 
-# The messages are in Russian. This file is made by languages/make.py from phone-pilot.sh, so changes belong there.
+# The messages are in Russian. This file is made by languages/make.py from tapopus.sh, so changes belong there.
 
 set -u
-VERSION=2.5
-SOURCE=https://raw.githubusercontent.com/jpkbmmm-hue/phone-pilot/main/phone-pilot-ru.sh
+VERSION=2.6
+SOURCE=https://raw.githubusercontent.com/jpkbmmm-hue/tapopus/main/tapopus-ru.sh
 PREFIX=${PREFIX:-/data/data/com.termux/files/usr}
-# Until version 2.1 everything here was called claude-phone. A phone that has it keeps its folder, its Linux and its conversations.
-ID=phone-pilot
-[ ! -d "$HOME/.claude-phone" ] || ID=claude-phone
+# Until version 2.1 everything here was called claude-phone, and until 2.5 phone-pilot. A phone that has one of them keeps its folder,
+# its Linux and its conversations, and the old command still works there.
+ID=tapopus OLD_NAMES='phone-pilot claude-phone'
+for old in $OLD_NAMES; do [ ! -d "$HOME/.$old" ] || ID=$old; done
 STATE=${PILOT_STATE:-$HOME/.$ID}
 JOB=2702      # the number of our job in the app Termux:API. phone.py has it too
 export PILOT_STATE=$STATE PILOT_TERMUX=${PREFIX%/usr} DEBIAN_FRONTEND=noninteractive
@@ -110,7 +111,7 @@ alive() {  # alive FILE: is the program that this file remembers still running?
   saved=$(cat "$STATE/$1" 2>/dev/null) && [ -n "${saved#* }" ] && [ "$saved" = "$(stamp "${saved% *}")" ]
 }
 
-note() { phone _note "$@" >/dev/null 2>&1; }      # a line in the diary, which "phone-pilot log" shows
+note() { phone _note "$@" >/dev/null 2>&1; }      # a line in the diary, which "tapopus log" shows
 
 # ---------------------------------------------------------------- the questions
 
@@ -154,7 +155,7 @@ box_name() {  # box_name LINUX: the name of its container
 questions() {
   local control=ask banks=blocked link boot=no linux n old from
   step "Несколько коротких вопросов"
-  info "Введите номер и нажмите Enter. Просто Enter выбирает вариант, выделенный жирным. Всё это можно потом изменить командой phone-pilot_settings"
+  info "Введите номер и нажмите Enter. Просто Enter выбирает вариант, выделенный жирным. Всё это можно потом изменить командой tapopus_settings"
 
   link=$(setting LINK)
   if find_root; then
@@ -206,7 +207,7 @@ questions() {
 
   [ "$(setting BOOT)" = yes ] && n=2 || n=1
   choose $n "Запускать Claude автоматически после включения телефона?" \
-    "Нет. Запускать вручную командой phone-pilot" \
+    "Нет. Запускать вручную командой tapopus" \
     "Да, в фоне. Для этого нужно приложение Termux:Boot с сайта f-droid.org"
   if [ "$CHOICE" = 2 ]; then
     boot=yes
@@ -287,7 +288,7 @@ ask_code() {  # ask_code [again]: the code of the lock. phone.py asks Android wh
     case $answer in
       yes) good "Код верный, он сохранён." ;;
       unknown) good "Код сохранён. Верный ли он, станет видно, когда Claude воспользуется им в первый раз." ;;
-      wait) warn "Неверный код вводили слишком много раз, поэтому сейчас Android не принимает никакой. Попробуйте позже: phone-pilot_unlock"; return ;;
+      wait) warn "Неверный код вводили слишком много раз, поэтому сейчас Android не принимает никакой. Попробуйте позже: tapopus_unlock"; return ;;
       *) warn "Это не код блокировки."; continue ;;
     esac
     info "После выключения и включения телефона вы один раз разблокируете его сами, потому что до этого Android не запускает Termux."
@@ -295,7 +296,7 @@ ask_code() {  # ask_code [again]: the code of the lock. phone.py asks Android wh
   done
   [ "$saved" != saved ] || return 0
   save UNLOCK no
-  info "Код не сохранён, поэтому телефон вы разблокируете сами. Чтобы это изменить: phone-pilot_unlock"
+  info "Код не сохранён, поэтому телефон вы разблокируете сами. Чтобы это изменить: tapopus_unlock"
 }
 
 # ---------------------------------------------------------------- checks
@@ -395,13 +396,18 @@ get_typing_helper() {  # only the small server file is taken out of the scrcpy p
     warn "Не удалось скачать помощник для ввода текста. Работает всё, кроме ввода не на английском языке. При следующем запуске будет ещё одна попытка."
 }
 
-put_command() {  # put_command FILE: makes it the command phone-pilot. A new file, not a changed one, in case this runs in another window
-  [ "$(readlink -f "$1")" != "$PREFIX/bin/phone-pilot" ] || return 0
-  { echo "#!$PREFIX/bin/bash"; tail -n +2 "$1"; } >"$PREFIX/bin/phone-pilot.new" && chmod 755 "$PREFIX/bin/phone-pilot.new" &&
-    mv "$PREFIX/bin/phone-pilot.new" "$PREFIX/bin/phone-pilot" || return
-  [ $ID != phone-pilot ] || return 0
-  printf '#!%s/bin/sh\nexec %s/bin/phone-pilot "$@"\n' "$PREFIX" "$PREFIX" >"$PREFIX/bin/$ID.new" && chmod 755 "$PREFIX/bin/$ID.new" &&
-    mv "$PREFIX/bin/$ID.new" "$PREFIX/bin/$ID"      # the name from before still works
+is_ours() { grep -qs -e 'lets Claude operate this Android phone' -e "^exec $PREFIX/bin/" "$1"; }      # this script, or a short one that starts it
+
+put_command() {  # put_command FILE: makes it the command tapopus. A new file, not a changed one, in case this runs in another window
+  local old
+  [ "$(readlink -f "$1")" != "$PREFIX/bin/tapopus" ] || return 0
+  { echo "#!$PREFIX/bin/bash"; tail -n +2 "$1"; } >"$PREFIX/bin/tapopus.new" && chmod 755 "$PREFIX/bin/tapopus.new" &&
+    mv "$PREFIX/bin/tapopus.new" "$PREFIX/bin/tapopus" || return
+  for old in $OLD_NAMES; do      # the names from before still work
+    [ $old = $ID ] || is_ours "$PREFIX/bin/$old" || continue
+    printf '#!%s/bin/sh\nexec %s/bin/tapopus "$@"\n' "$PREFIX" "$PREFIX" >"$PREFIX/bin/$old.new" && chmod 755 "$PREFIX/bin/$old.new" &&
+      mv "$PREFIX/bin/$old.new" "$PREFIX/bin/$old" || return
+  done
 }
 
 write_tools() {
@@ -417,10 +423,11 @@ import contextlib, fcntl, json, os, re, select, shlex, signal, socket, struct, s
 # Every import makes every command slower here, so what only one command needs is imported there.
 
 TERMUX = os.environ.get("PILOT_TERMUX", "/data/data/com.termux/files")
-STATE = os.environ.get("PILOT_STATE", TERMUX + "/home/.phone-pilot")
+STATE = os.environ.get("PILOT_STATE", TERMUX + "/home/.tapopus")
 ADB_SERVER = ("127.0.0.1", int(os.environ.get("ANDROID_ADB_SERVER_PORT") or 5037))
-TMP = "/data/local/tmp/phone-pilot-"      # our files on the phone itself
+TMP = "/data/local/tmp/tapopus-"      # our files on the phone itself
 SCRCPY_JAR, UI_FILE, PICTURE, GUARD, OFFLINE = (TMP + name for name in ("scrcpy.jar", "ui.xml", "screen.png", "guard", "offline"))
+OLD_GUARD = "/data/local/tmp/phone-pilot-guard"      # until version 2.5: the guard from before goes home without this file
 JOB = 2702            # the number of our job in Termux:API. See "coming back"
 MINUTES = 20          # how long one approval lasts
 QUIET = 180           # after so many seconds without using the screen, a conversation gives it up when another one asks
@@ -541,7 +548,7 @@ def rooted():
 
 
 def log(line):
-    """One line in the diary, which the user reads with "phone-pilot log"."""
+    """One line in the diary, which the user reads with "tapopus log"."""
     with open(os.path.join(STATE, "log.txt"), "a", encoding="utf-8") as f:
         f.write(time.strftime("%Y-%m-%d %H:%M:%S ") + line.replace("\n", " ")[:300] + "\n")
 
@@ -653,8 +660,8 @@ def _bridge(who, cmd, timeout=40):
         s.sendall(struct.pack("<I", len(head)) + head)
     except OSError:
         s.close()
-        raise Problem("NOT CONNECTED. The part of phone-pilot that runs in Termux is not running. "
-                      "Ask the user to open Termux and run: phone-pilot")
+        raise Problem("NOT CONNECTED. The part of tapopus that runs in Termux is not running. "
+                      "Ask the user to open Termux and run: tapopus")
     return s
 
 
@@ -784,10 +791,10 @@ def _keep_guard():
     if not _state("running"):
         return
     number = _state("guard")
-    if number and read("pgrep -f '[p]hone-pilot-guard %s'" % number).strip():
+    if number and read("pgrep -f '[t]apopus-guard %s'" % number).strip():
         return
     number = os.urandom(6).hex()
-    shell("echo {1} >{0}; setsid sh -c {2} guard {0} {1} {3} </dev/null >/dev/null 2>&1 &".format(GUARD, number, shlex.quote(GUARD_SH), JOB))
+    shell("rm -f {4}; echo {1} >{0}; setsid sh -c {2} guard {0} {1} {3} </dev/null >/dev/null 2>&1 &".format(GUARD, number, shlex.quote(GUARD_SH), JOB, OLD_GUARD))
     _state("guard", number)
 
 
@@ -1001,7 +1008,7 @@ def need_connection():
         text += "It is needed once after each restart of the phone. From then on the connection stays without Wi-Fi. "
     else:
         text += "Android turns it off when the phone leaves Wi-Fi or restarts. "
-    raise Problem(text + "If that does not help, they should stop phone-pilot in Termux and start it again.")
+    raise Problem(text + "If that does not help, they should stop tapopus in Termux and start it again.")
 
 
 def _change(name, value):
@@ -1270,7 +1277,7 @@ def _wake():
 
 
 # A lock that has a code is opened with that code, and only when the user allowed it: for one task with "phone start --unlock",
-# or for good with "phone allow unlock" or in the setup questions. The code comes from "phone-pilot unlock", where the user
+# or for good with "phone allow unlock" or in the setup questions. The code comes from "tapopus unlock", where the user
 # types it in Termux and Claude does not see it, or from the chat. It must never get into a message or into the diary.
 
 def _try_code(code):
@@ -1321,7 +1328,7 @@ def _open_lock(now, allowed, given):
     code = given or _code()
     if not code:
         raise Problem('PHONE LOCKED. %s You can also open the lock yourself, if the user allows that and saves its code. They do this '
-                      'in Termux, with: phone-pilot unlock  When they are not at the phone, they can write the code in this chat, but the '
+                      'in Termux, with: tapopus unlock  When they are not at the phone, they can write the code in this chat, but the '
                       'chat is kept. Then run: phone start --unlock=<the code> "<task>"' % by_hand)
     if not (allowed or setting("UNLOCK") == "always"):
         raise Problem('PHONE LOCKED. The user saved the code of the lock, so you can open it. %s  When they say "always": phone allow unlock' %
@@ -1367,7 +1374,7 @@ def _wrong_code(given):
     if not given:
         _forget_code()
     return Problem("PHONE LOCKED. The lock does not open with %s. It was tried only once, because too many wrong codes block a phone. Tell the "
-                   "user. They can save the right one in Termux, with: phone-pilot unlock" % (
+                   "user. They can save the right one in Termux, with: tapopus unlock" % (
                        "this code" if given else "the code that the user saved, so that code is deleted now"))
 
 
@@ -1575,7 +1582,7 @@ def _scrcpy(args):
     """The command that runs scrcpy's server on the phone, after making sure it is there."""
     path = os.path.join(STATE, "scrcpy-server")
     if not os.path.exists(path):
-        raise Problem("the typing helper was not downloaded. Ask the user to run in Termux: phone-pilot")
+        raise Problem("the typing helper was not downloaded. Ask the user to run in Termux: tapopus")
     if read("stat -c %%s %s 2>/dev/null" % SCRCPY_JAR).strip() != str(os.path.getsize(path)):
         with open(path, "rb") as f:
             _finish(_run("rm -f {0}; cat >{0}; chmod 444 {0}".format(SCRCPY_JAR)), f)
@@ -1699,7 +1706,7 @@ def cmd_status(args):
 
 def _tell(text):
     """A notification on the phone. Each one takes the place of the one before."""
-    shell("cmd notification post -S bigtext -t Claude phone-pilot " + shlex.quote(text) + " >/dev/null 2>&1")
+    shell("cmd notification post -S bigtext -t Claude tapopus " + shlex.quote(text) + " >/dev/null 2>&1")
 
 
 def cmd_start(args):
@@ -1781,7 +1788,7 @@ def cmd_allow(args):
         log("ALLOWED to keep the code of the lock")
     elif what == "unlock":
         if not _code():
-            raise Problem("NO CODE is saved, so you cannot open the lock. The user saves it in Termux, with: phone-pilot unlock  "
+            raise Problem("NO CODE is saved, so you cannot open the lock. The user saves it in Termux, with: tapopus unlock  "
                           "If they wrote it in this chat already: phone allow code=<the code>")
         _set("UNLOCK", "always")
         log("ALLOWED always: to open the lock")
@@ -2301,7 +2308,7 @@ def cmd__end(args):
     _state("task", "")
     keep_awake(False)
     if rooted() or is_ready(serial()):
-        shell("rm -f " + GUARD)
+        shell("rm -f " + GUARD + " " + OLD_GUARD)
 
 
 def cmd__note(args):
@@ -2310,7 +2317,7 @@ def cmd__note(args):
 
 
 def cmd__port(args):
-    """The fixed port, if adb listens on it now. It is "ours" if it closes together with phone-pilot."""
+    """The fixed port, if adb listens on it now. It is "ours" if it closes together with tapopus."""
     port = fixed_port()
     if port and speaks_adb(port):
         show("%s %d" % ("ours" if _closing() else "other", port))
@@ -2450,7 +2457,7 @@ def cmd__check(args):
     if _code():
         tries("unlock", known)
     if _state("running"):
-        tries("guard", lambda: _keep_guard() or read("pgrep -f '[p]hone-pilot-guard %s'" % _state("guard")).strip())
+        tries("guard", lambda: _keep_guard() or read("pgrep -f '[t]apopus-guard %s'" % _state("guard")).strip())
     week = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time() - 7 * 86400))
     rows = [row for row in _closings() if row[0] > week]
     if rows:
@@ -2523,7 +2530,7 @@ def main():
         sys.exit(1)
     except (OSError, ValueError) as e:
         _failed(name, "could not reach the phone (%s)" % e)
-        show("could not reach the phone (%s). Try again, or ask the user to run phone-pilot in Termux." % e)
+        show("could not reach the phone (%s). Try again, or ask the user to run tapopus in Termux." % e)
         sys.exit(1)
 
 
@@ -2541,7 +2548,7 @@ write_boot() {  # Termux:Boot runs the files in this folder when the phone has s
   local file=$HOME/.termux/boot/$ID
   if [ "$(setting BOOT)" = yes ]; then
     mkdir -p "$HOME/.termux/boot"
-    printf '#!%s/bin/sh\nexec %s/bin/phone-pilot boot\n' "$PREFIX" "$PREFIX" >"$file" && chmod 700 "$file"
+    printf '#!%s/bin/sh\nexec %s/bin/tapopus boot\n' "$PREFIX" "$PREFIX" >"$file" && chmod 700 "$file"
   else
     rm -f "$file"
   fi
@@ -2777,10 +2784,10 @@ install_linux() {
   info "Это долгий шаг. Лучше не выключать экран."
   if ! box -- true 2>/dev/null; then
     retry busy proot-distro install --name "$(box_name "$linux")" "$image" ||
-      die "Не удалось скачать $image. Проверьте подключение к интернету и запустите снова. Выбрать другой Linux: phone-pilot_settings"
+      die "Не удалось скачать $image. Проверьте подключение к интернету и запустите снова. Выбрать другой Linux: tapopus_settings"
   fi
   retry busy box -- sh -c "$PREPARE" ||
-    die "Не удалось установить в этом Linux всё, что нужно. Запустите снова или выберите другой Linux: phone-pilot_settings"
+    die "Не удалось установить в этом Linux всё, что нужно. Запустите снова или выберите другой Linux: tapopus_settings"
   retry busy box -- bash -c 'set -o pipefail; curl -fsSL https://claude.ai/install.sh | bash'
   box -- test -x /root/.local/bin/claude || die "Не удалось установить Claude Code. Запустите снова."
   good "Claude Code установлен."
@@ -2837,7 +2844,7 @@ All conversations share one screen, so `phone start` waits for its turn. After S
 - `phone set` turns the internet on again when it would have cut off this conversation. `--anyway` prevents that, and is only for a user who knows that the conversation will stop.
 - `phone shell "command"` runs any Android command, such as `dumpsys`, `settings`, `pm`, `am` or `content`.
 MD
-  echo "- Programs that you start in this Linux end when phone-pilot stops. What has to keep running, such as a bot, start with \`phone termux \"command\"\`. If it should also start again after the phone closed Termux, put the command into the script \`$STATE/on-return.sh\` there, and make that executable."
+  echo "- Programs that you start in this Linux end when tapopus stops. What has to keep running, such as a bot, start with \`phone termux \"command\"\`. If it should also start again after the phone closed Termux, put the command into the script \`$STATE/on-return.sh\` there, and make that executable."
   if [ "$(setting CONTROL)" = full ]; then
     cat <<'MD'
 - What does not need the screen also works without `phone start`, and while the phone is locked.
@@ -2862,7 +2869,7 @@ MD
 MD
   fi
   cat <<'MD'
-- Opening the lock, after PHONE LOCKED: `phone start --unlock "<task>"` uses the code that the user saved in Termux with `phone-pilot unlock`, and `--unlock=CODE` one that they wrote in this chat
+- Opening the lock, after PHONE LOCKED: `phone start --unlock "<task>"` uses the code that the user saved in Termux with `tapopus unlock`, and `--unlock=CODE` one that they wrote in this chat
 - Opening an app, after BLOCKED APP: `phone start --with "<app>" "<task>"`
 - Entering a PIN, password, card number or one-time code. It is safest when the user types it on the phone themselves, because this chat is kept. When they write it here, use it and do not repeat it
 - Turning off debugging or the only internet connection, turning on airplane mode, stopping or removing Termux. Say first that this conversation ends with it
@@ -2913,7 +2920,7 @@ sign_in() {
   info "Если браузер показывает код, скопируйте его, нажмите здесь и удерживайте, выберите Paste и нажмите Enter."
   pause "Нажмите Enter, чтобы продолжить."
   box -e BROWSER=/usr/local/bin/xdg-open -- /root/.local/bin/claude auth login --claudeai </dev/tty
-  signed_in || die "Вход не завершён. Запустите снова: phone-pilot"
+  signed_in || die "Вход не завершён. Запустите снова: tapopus"
   good "Аккаунт подключён."
 }
 
@@ -3062,7 +3069,7 @@ run_claude() {
   if [ "$1" = chat ]; then chat; return; fi
   come_back
   phone _closed      # for the diary: did the phone close Termux since the last time?
-  note "phone-pilot $VERSION starts Claude"
+  note "tapopus $VERSION starts Claude"
   info "Если появится вопрос с y/n, ответьте y (латинской буквой)."
   name=$(phone_name)
   info "Затем откройте приложение Claude, перейдите на вкладку Code и выберите чат «${name// /_}». Там напишите, что нужно сделать."
@@ -3070,7 +3077,7 @@ run_claude() {
   echo
   if ! keep_going 4 && [ -z "$stopped" ]; then
     warn "Claude завершился несколько раз подряд. Ошибка показана выше."
-    info "Проверить всё: phone-pilot_check. Можно также говорить с Claude прямо здесь, без приложения: phone-pilot_chat"
+    info "Проверить всё: tapopus_check. Можно также говорить с Claude прямо здесь, без приложения: tapopus_chat"
   fi
 }
 
@@ -3084,11 +3091,11 @@ say_stopped() {  # Claude has stopped. What is still open?
   local port
   port=$(phone _port 2>/dev/null)
   case $port in
-    '') good "Claude остановлен, подключение выключено. Запустить снова: phone-pilot" ;;
-    *) good "Claude остановлен. Запустить снова: phone-pilot" ;;
+    '') good "Claude остановлен, подключение выключено. Запустить снова: tapopus" ;;
+    *) good "Claude остановлен. Запустить снова: tapopus" ;;
   esac
   case $port in
-    ours*) info "Постоянное подключение к телефону остаётся открытым. Закрыть его: phone-pilot_stop" ;;
+    ours*) info "Постоянное подключение к телефону остаётся открытым. Закрыть его: tapopus_stop" ;;
     other*)
       info "На телефоне остаётся открытым постоянный порт ADB (${port#* }). Этот скрипт его не открывал, поэтому и не закрывает. Порт закроется, когда телефон выключат и включат."
       ;;
@@ -3124,7 +3131,7 @@ leave() {  # when the script ends before Claude started
   rm -f "$STATE/pid"
   [ -z "$connected" ] || {      # Ctrl+C leaves the cursor inside a line
     echo
-    info "Подключение к телефону ещё включено. Выключить его: phone-pilot_stop"
+    info "Подключение к телефону ещё включено. Выключить его: tapopus_stop"
   }
 }
 
@@ -3140,10 +3147,10 @@ start() {
       exec tmux -L $ID attach
     fi
     good "Claude уже работает в другом окне Termux."
-    info "Остановить его: phone-pilot_stop"
+    info "Остановить его: tapopus_stop"
     return
   fi
-  ! claude_runs || die "Claude ещё работает, но окно, из которого его запустили, закрыто. Сначала остановите его, а потом запустите снова: phone-pilot_stop"
+  ! claude_runs || die "Claude ещё работает, но окно, из которого его запустили, закрыто. Сначала остановите его, а потом запустите снова: tapopus_stop"
   check_phone
   stamp $$ >"$STATE/pid"
   trap leave EXIT
@@ -3184,8 +3191,8 @@ come_back() {  # from now on Claude should run
   boot_id >"$STATE/running"
   mkdir -p "$PREFIX/etc/profile.d"
   # Only a window, and not every program that starts a shell
-  echo "case \$- in *i*) [ ! -f $STATE/running ] || $PREFIX/bin/phone-pilot again ;; esac" >"$PREFIX/etc/profile.d/$ID.sh"
-  printf '#!%s/bin/sh\nexec %s/bin/phone-pilot again\n' "$PREFIX" "$PREFIX" >"$STATE/again.sh" && chmod 700 "$STATE/again.sh"
+  echo "case \$- in *i*) [ ! -f $STATE/running ] || $PREFIX/bin/tapopus again ;; esac" >"$PREFIX/etc/profile.d/$ID.sh"
+  printf '#!%s/bin/sh\nexec %s/bin/tapopus again\n' "$PREFIX" "$PREFIX" >"$STATE/again.sh" && chmod 700 "$STATE/again.sh"
   # Without "--network none", because Termux:API before version 0.54.1 cannot cancel a job that has it
   job --script "$STATE/again.sh" --period-ms 900000 --persisted true --battery-not-low false
 }
@@ -3209,19 +3216,19 @@ again() {
     rm -f "$STATE/returns"
     note "the phone closed Termux 7 times within an hour, so Claude does not start again by itself"
     tell "$(words "Claude остановился")" \
-      "$(words "Телефон снова и снова закрывал Termux. Чтобы запустить Claude, откройте Termux и введите: phone-pilot")"
-    warn "Телефон закрыл Termux 7 раз за час, поэтому Claude больше не запускается сам. Запустить его: phone-pilot"
+      "$(words "Телефон снова и снова закрывал Termux. Чтобы запустить Claude, откройте Termux и введите: tapopus")"
+    warn "Телефон закрыл Termux 7 раз за час, поэтому Claude больше не запускается сам. Запустить его: tapopus"
     return 1
   fi
   boot $how || return 0
   good "Работа Claude прервалась, и сейчас он снова запускается в фоне."
-  info "Посмотреть на него: phone-pilot"
-  info "Остановить его: phone-pilot_stop"
+  info "Посмотреть на него: tapopus"
+  info "Остановить его: tapopus_stop"
 }
 
 boot() {  # boot [again]: runs Claude in a window that nobody sees. Nobody is there to answer questions either, so everything must be ready
   [ -f "$STATE/settings" ] && [ -f "$STATE/termux-ready" ] && ! alive pid || return 0
-  tmux -L $ID new-session -d -s $ID "$PREFIX/bin/phone-pilot service ${1:-}" 2>/dev/null
+  tmux -L $ID new-session -d -s $ID "$PREFIX/bin/tapopus service ${1:-}" 2>/dev/null
 }
 
 service() {  # service [again]: what runs in that window
@@ -3233,7 +3240,7 @@ service() {  # service [again]: what runs in that window
   fi
   trim_log
   write_tools
-  note "phone-pilot $VERSION starts Claude in the background${1:+, because the phone closed Termux}"
+  note "tapopus $VERSION starts Claude in the background${1:+, because the phone closed Termux}"
   start_service
   hold_awake
   if phone _connect; then
@@ -3308,7 +3315,7 @@ change_settings() {
     rm -f "$STATE/restart"
     start start
   else
-    info "Новые настройки действуют со следующего запуска: phone-pilot"
+    info "Новые настройки действуют со следующего запуска: tapopus"
   fi
 }
 
@@ -3320,10 +3327,10 @@ connected_for() {  # connected_for COMMAND...: runs it with the helper in Termux
 }
 
 unlock() {  # may Claude open the lock, and with which code? This counts right away, also while Claude is running
-  [ -f "$STATE/phone.py" ] && [ -f "$STATE/settings" ] || die "Ещё ничего не установлено. Сначала запустите: phone-pilot"
+  [ -f "$STATE/phone.py" ] && [ -f "$STATE/settings" ] || die "Ещё ничего не установлено. Сначала запустите: tapopus"
   # After an update the helper of the previous version stays until the next start, and it may not know what a code is
   grep -qF 'def cmd__code(' "$STATE/phone.py" ||
-    die "Сначала запустите новую версию: phone-pilot_stop, а затем phone-pilot"
+    die "Сначала запустите новую версию: tapopus_stop, а затем tapopus"
   ask_unlock
   save UNLOCK "$UNLOCK"
   connected_for ask_code again
@@ -3336,8 +3343,8 @@ unlock() {  # may Claude open the lock, and with which code? This counts right a
 
 check() {
   local name result control link ours=''
-  [ -f "$STATE/phone.py" ] || die "Ещё ничего не установлено. Сначала запустите: phone-pilot"
-  step "Проверка phone-pilot $VERSION"
+  [ -f "$STATE/phone.py" ] || die "Ещё ничего не установлено. Сначала запустите: tapopus"
+  step "Проверка tapopus $VERSION"
   info "$(getprop ro.product.manufacturer) $(getprop ro.product.model), Android $(getprop ro.build.version.release)"
   case $(setting CONTROL) in full) control=$(words "полный контроль") ;; *) control=$(words "подтверждение каждой задачи") ;; esac
   case $(setting LINK) in
@@ -3372,7 +3379,7 @@ check() {
   fi
   if signed_in; then good "Работает: Claude Code и вход в аккаунт"; else warn "Не работает: Claude Code или вход в аккаунт"; fi
   [ -z "$ours" ] || stop_service
-  info "Если что-то не работает, снова запустите phone-pilot и ответьте на его вопросы."
+  info "Если что-то не работает, снова запустите tapopus и ответьте на его вопросы."
 }
 
 show_log() {
@@ -3397,9 +3404,9 @@ update() {  # brings the newest version from the page of the project
   rm -f "$new"
   good "Версия $version установлена."
   if alive pid; then
-    info "Claude работает с прежней версией, пока его не перезапустят: phone-pilot_stop, а затем phone-pilot"
+    info "Claude работает с прежней версией, пока его не перезапустят: tapopus_stop, а затем tapopus"
   else
-    info "Запустить: phone-pilot"
+    info "Запустить: tapopus"
   fi
 }
 
@@ -3418,7 +3425,7 @@ uninstall() {
       [ ! -f "$STATE/our-whitelist" ] || phone _shell 'cmd deviceidle whitelist -com.termux' >/dev/null 2>&1
       forget_autostart
       # Reading the screen makes Android leave an empty cache folder there
-      phone _shell 'cd /data/local/tmp && rm -f claude-phone-* phone-pilot-* && rmdir dalvik-cache/* dalvik-cache
+      phone _shell 'cd /data/local/tmp && rm -f claude-phone-* phone-pilot-* tapopus-* && rmdir dalvik-cache/* dalvik-cache
         [ "$(getprop ro.build.version.sdk)" -gt 32 ] || device_config delete activity_manager max_phantom_processes' >/dev/null 2>&1
       phone _close
     else
@@ -3435,7 +3442,8 @@ uninstall() {
   for linux in debian "$(setting LINUX)"; do proot-distro remove --image "$(linux_image "$linux")" >/dev/null 2>&1; done
   adb kill-server >/dev/null 2>&1
   [ ! -f "$STATE/made-adb-key" ] || rm -f "$HOME/.android/adbkey" "$HOME/.android/adbkey.pub"
-  rm -rf "$STATE" "$HOME/.termux/boot/$ID" "$PREFIX/etc/profile.d/$ID.sh" "$PREFIX/bin/phone" "$PREFIX/bin/$ID" "$PREFIX/bin/phone-pilot"
+  rm -rf "$STATE" "$HOME/.termux/boot/$ID" "$PREFIX/etc/profile.d/$ID.sh" "$PREFIX/bin/phone" "$PREFIX/bin/tapopus"
+  for name in $OLD_NAMES; do ! is_ours "$PREFIX/bin/$name" || rm -f "$PREFIX/bin/$name"; done
   if [ -n "$(our_boxes)" ]; then
     warn "Некоторые файлы не удалены. Закройте все окна Termux, откройте его снова и выполните: proot-distro_remove_$(our_boxes | head -n 1)"
     return 1
@@ -3445,20 +3453,21 @@ uninstall() {
 }
 
 usage() {
-  step "phone-pilot $VERSION"
-  info "phone-pilot - запустить Claude"
-  info "phone-pilot_settings - заново ответить на вопросы: какой контроль, какое подключение, какой Linux"
-  info "phone-pilot_unlock - можно ли Claude снимать блокировку с кодом, и с каким кодом"
-  info "phone-pilot_chat - говорить с Claude здесь, без приложения"
-  info "phone-pilot_check - проверить, всё ли работает"
-  info "phone-pilot_log - что Claude делал на телефоне и что пошло не так"
-  info "phone-pilot_update - скачать самую новую версию"
-  info "phone-pilot_stop - всё остановить"
-  info "phone-pilot_uninstall - удалить и вернуть прежние настройки"
+  step "tapopus $VERSION"
+  info "tapopus - запустить Claude"
+  info "tapopus_settings - заново ответить на вопросы: какой контроль, какое подключение, какой Linux"
+  info "tapopus_unlock - можно ли Claude снимать блокировку с кодом, и с каким кодом"
+  info "tapopus_chat - говорить с Claude здесь, без приложения"
+  info "tapopus_check - проверить, всё ли работает"
+  info "tapopus_log - что Claude делал на телефоне и что пошло не так"
+  info "tapopus_update - скачать самую новую версию"
+  info "tapopus_stop - всё остановить"
+  info "tapopus_uninstall - удалить и вернуть прежние настройки"
 }
 
 main() {
   mkdir -p "$STATE" && chmod 700 "$STATE"
+  [ "$(readlink -f "$0")" != "$PREFIX/bin/phone-pilot" ] || put_command "$0"      # the update of version 2.5 saved this file under the old name
   case ${1:-start} in
     start | chat) start "${1:-start}" ;;
     settings) change_settings ;;
