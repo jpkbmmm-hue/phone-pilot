@@ -22,9 +22,9 @@ TERMUX, API, WHERE = "https://f-droid.org/packages/com.termux/", "https://f-droi
 T = {}
 T["en"] = dict(
     title="Claude controls your Android phone, no PC needed | Tapopus",
-    description="Free, open-source script: Claude becomes an AI agent on your Android phone. Write what you want, and it taps, types and changes settings. No computer, no root.",
+    description="Tapopus is a free, open-source script that turns Claude into an AI agent on your Android phone: it opens apps, taps, types and changes settings. No PC, no root.",
     h1="Let Claude operate your Android phone",
-    lead="Write what you want in the Claude app. Claude opens apps, taps, types, reads the screen and changes settings. It all runs on the phone itself: no computer, and root is optional.",
+    lead="Tapopus is a free script that turns Claude into an AI agent on your Android phone. Write what you want in the Claude app, and Claude opens apps, taps, types, reads the screen and changes settings. It all runs on the phone itself: no computer, and root is optional.",
     start="To start, paste this line into Termux:", copy="Copy", copied="Copied", free="Free and open source.", first="What you need first",
     ask="Turn on dark mode and set a timer for 8 minutes",
     steps=["Turns on dark mode", "Reads the screen", "Turns the minutes to 8", "Starts the timer"],
@@ -69,9 +69,9 @@ T["en"] = dict(
     foot_note="Tapopus is an independent project. It is not made by Anthropic or connected to it. It used to be called phone-pilot.")
 T["he"] = dict(
     title="Claude מפעיל את הטלפון שלך, בלי מחשב | Tapopus",
-    description="סקריפט חינמי לאנדרואיד שהופך את Claude לסוכן AI בטלפון: כותבים מה לעשות, והוא פותח אפליקציות, לוחץ, מקליד ומשנה הגדרות. בלי מחשב, ורוט הוא לא חובה.",
+    description="Tapopus הוא סקריפט חינמי לאנדרואיד שהופך את Claude לסוכן AI בטלפון: כותבים מה לעשות, והוא פותח אפליקציות, לוחץ, מקליד ומשנה הגדרות. בלי מחשב, ורוט הוא לא חובה.",
     h1="Claude מפעיל את הטלפון שלך",
-    lead="כותבים באפליקציית Claude מה לעשות, והוא פותח אפליקציות, לוחץ, מקליד, קורא את המסך ומשנה הגדרות. הכול רץ על הטלפון עצמו: בלי מחשב, ורוט הוא לא חובה.",
+    lead="Tapopus הוא סקריפט חינמי שהופך את Claude לסוכן AI בטלפון האנדרואיד שלך. כותבים באפליקציית Claude מה לעשות, והוא פותח אפליקציות, לוחץ, מקליד, קורא את המסך ומשנה הגדרות. הכול רץ על הטלפון עצמו: בלי מחשב, ורוט הוא לא חובה.",
     start="כדי להתחיל, מדביקים את השורה הזו ב-Termux:", copy="העתקה", copied="הועתק", free="חינם ובקוד פתוח.", first="מה צריך לפני זה",
     ask="תפעיל מצב כהה ותשים טיימר ל-8 דקות",
     steps=["מפעיל מצב כהה", "קורא את המסך", "מסובב את הדקות ל-8", "מפעיל את הטיימר"],
@@ -116,9 +116,9 @@ T["he"] = dict(
     foot_note="Tapopus הוא פרויקט עצמאי. הוא לא של Anthropic ולא קשור אליה. בעבר הוא נקרא phone-pilot.")
 T["ru"] = dict(
     title="Claude управляет телефоном на Android без компьютера | Tapopus",
-    description="Бесплатный скрипт: Claude становится ИИ-агентом на телефоне Android. Вы пишете, что сделать, а он нажимает, вводит текст и меняет настройки. Без компьютера и root.",
+    description="Tapopus — это бесплатный скрипт, который делает Claude ИИ-агентом на телефоне Android: Claude нажимает, вводит текст и меняет настройки. Без компьютера и root.",
     h1="Claude управляет вашим телефоном на Android",
-    lead="Вы пишете в приложении Claude, что нужно сделать, а Claude открывает приложения, нажимает, вводит текст, читает экран и меняет настройки. Всё работает на самом телефоне: компьютер не нужен, root необязателен.",
+    lead="Tapopus — это бесплатный скрипт, который делает Claude ИИ-агентом на вашем телефоне Android. Вы пишете в приложении Claude, что нужно сделать, а Claude открывает приложения, нажимает, вводит текст, читает экран и меняет настройки. Всё работает на самом телефоне: компьютер не нужен, root необязателен.",
     start="Чтобы начать, вставьте эту строку в Termux:", copy="Копировать", copied="Готово", free="Бесплатно, с открытым кодом.", first="Что понадобится",
     ask="Включи тёмную тему и поставь таймер на 8 минут",
     steps=["Включает тёмную тему", "Читает экран", "Ставит 8 минут", "Запускает таймер"],
@@ -163,9 +163,9 @@ T["ru"] = dict(
     foot_note="Tapopus: независимый проект. Он не создан компанией Anthropic и не связан с ней. Раньше он назывался phone-pilot.")
 T["zh"] = dict(
     title="让 Claude 操作你的安卓手机，不需要电脑 | Tapopus",
-    description="免费开源脚本，让 Claude 成为 Android（安卓）手机上的 AI 智能体：写下要做的事，它就会打开应用、点击、输入、更改设置。不需要电脑，也不一定需要 root。",
+    description="Tapopus 是一个免费开源脚本，让 Claude 成为 Android（安卓）手机上的 AI 智能体：写下要做的事，它就会打开应用、点击、输入、更改设置。不需要电脑，也不一定需要 root。",
     h1="让 Claude 操作你的安卓手机",
-    lead="在 Claude 应用里写下要做的事，Claude 就会打开应用、点击、输入文字、读取屏幕、更改设置。一切都在手机本身运行：不需要电脑，也不一定需要 root。",
+    lead="Tapopus 是一个免费脚本，让 Claude 成为你安卓手机上的 AI 智能体。在 Claude 应用里写下要做的事，Claude 就会打开应用、点击、输入文字、读取屏幕、更改设置。一切都在手机本身运行：不需要电脑，也不一定需要 root。",
     start="把这一行粘贴到 Termux 里就可以开始：", copy="复制", copied="已复制", free="免费，开源。", first="需要什么",
     ask="打开深色模式，再设一个 8 分钟的计时器",
     steps=["打开深色模式", "读取屏幕", "把分钟拨到 8", "启动计时器"],
